@@ -23,7 +23,11 @@ export async function generateMetadata({ params }) {
   try {
     // `meta_title` is the editorially written search title from the Django
     // admin; it was never read, so editing it there changed nothing.
-    const title = blog.meta_title?.trim() || `${blog.title} | NavPrana Blog`;
+    // A meta_title over ~70 chars is a paste mistake (an excerpt once went live
+    // as the <title>); Google rewrites those, so fall back to the post title.
+    const metaTitle = blog.meta_title?.trim();
+    const title =
+      metaTitle && metaTitle.length <= 70 ? metaTitle : `${blog.title} | NavPrana`;
     // `excerpt` is the blog-card copy; use the editorially written SEO
     // description for search and social snippets when the CMS provides one.
     const description = blog.meta_description || blog.excerpt || `Read about ${blog.title} on the NavPrana Organics blog. Insights on ghee and traditional food wisdom.`;
