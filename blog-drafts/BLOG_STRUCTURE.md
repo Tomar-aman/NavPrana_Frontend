@@ -538,6 +538,7 @@ Traffic
 23. Ghee with Warm Water at Night (draft — `blog-33-ghee-with-warm-water-at-night.json`) — owns the night version; the morning/empty-stomach version stays with `blog-3`. Link blog-3 and blog-6 back to it
 24. खाली पेट घी खाने के फायदे (draft — `blog-34-khali-pet-ghee-khane-ke-fayde.json`) — Hindi sibling of `blog-3`; owns all Hindi/Hinglish "khali pet ghee" queries (Search Console showed ~400 weekly impressions landing on the English post at position 8-11). `blog-3` keeps the English query. Link blog-3 to it. Needs a doctor/BAMS reviewer
 25. Best Buffalo Ghee in India (draft — `blog-35-best-buffalo-ghee-in-india.json`) — commercial buying guide; owns "best buffalo ghee in india", "best buffalo ghee brands in india", "a2 buffalo ghee". Names no competitor prices on purpose (unverifiable, change often). Price band must match `blog-32`. Link `blog-1` and `why-is-buffalo-ghee-white` to it
+26. खांसी में घी खाना चाहिए या नहीं (draft — `blog-36-khansi-me-ghee-khana-chahiye-ya-nahi.json`) — Hindi sibling of `blog-30`; owns all Hindi/Hinglish khansi/jukam/sardi queries (moved off `blog-30`). Claims kept identical to `blog-30`. Needs a doctor/BAMS reviewer
 
 **Retrofit needed:** drafts 1–6 were written before this voice and sourcing standard existed.
 They are structurally sound but they all need: em-dash reduction, external citations added,
