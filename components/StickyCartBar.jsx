@@ -31,20 +31,20 @@ const StickyCartBar = ({ product, isInCart, onAddToCart, onGoToCart, onBuyNow })
 
       {/* Sticky bar */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-primary-border shadow-[0_-4px_20px_rgba(0,0,0,0.1)] transition-transform duration-300 ${isVisible ? "translate-y-0" : "translate-y-full"
+        className={`fixed bottom-0 left-0 right-0 z-50 bg-[#fffdf8]/90 backdrop-blur-md border-t border-[#b8913a]/30 shadow-[0_-20px_44px_-28px_rgba(60,45,20,0.5)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ${isVisible ? "translate-y-0" : "translate-y-full"
           }`}
       >
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 sm:gap-4">
           {/* Product info */}
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-foreground text-sm truncate">
+            <p className="font-semibold tracking-tight text-[#1b261b] text-[13px] sm:text-sm truncate">
               {product.name}
             </p>
-            <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-primary font-bold text-lg">₹{Math.round(Number(product.price))}</span>
+            <div className="flex items-baseline gap-2 mt-0.5">
+              <span className="text-[#1b261b] font-bold text-lg tracking-tight tabular-nums">₹{Math.round(Number(product.price))}</span>
               {/* MRP is dropped on the narrowest phones, where it ran under the cart button. */}
               {product.max_price && (
-                <span className="hidden min-[380px]:inline line-through text-muted-foreground text-sm">
+                <span className="hidden min-[380px]:inline line-through decoration-[#b8913a]/60 text-[#a39a85] text-sm tabular-nums">
                   ₹{Math.round(Number(product.max_price))}
                 </span>
               )}
@@ -56,17 +56,17 @@ const StickyCartBar = ({ product, isInCart, onAddToCart, onGoToCart, onBuyNow })
             {isInCart ? (
               <button
                 onClick={onGoToCart}
-                className="flex items-center gap-2 border border-primary text-primary px-4 py-2.5 rounded-xl font-semibold hover:bg-primary/5 transition cursor-pointer whitespace-nowrap"
+                className="flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3 sm:px-5 rounded-full border border-[#1b3324]/55 text-[#1b3324] text-[0.68rem] font-semibold uppercase tracking-[0.14em] hover:bg-[#1b3324] hover:text-[#fbf5e6] transition cursor-pointer whitespace-nowrap"
               >
-                <ShoppingCart size={18} />
+                <ShoppingCart size={17} />
                 <span className="hidden sm:inline">Go to Cart</span>
               </button>
             ) : (
               <button
                 onClick={() => onAddToCart(product.id)}
-                className="flex items-center gap-2 border border-primary text-primary px-4 py-2.5 rounded-xl font-semibold hover:bg-primary/5 transition cursor-pointer whitespace-nowrap"
+                className="flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3 sm:px-5 rounded-full border border-[#1b3324]/55 text-[#1b3324] text-[0.68rem] font-semibold uppercase tracking-[0.14em] hover:bg-[#1b3324] hover:text-[#fbf5e6] transition cursor-pointer whitespace-nowrap"
               >
-                <ShoppingCart size={18} />
+                <ShoppingCart size={17} />
                 <span className="hidden sm:inline">Add to Cart</span>
               </button>
             )}
@@ -74,9 +74,9 @@ const StickyCartBar = ({ product, isInCart, onAddToCart, onGoToCart, onBuyNow })
             {onBuyNow && (
               <button
                 onClick={onBuyNow}
-                className="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition cursor-pointer whitespace-nowrap"
+                className="np-btn-primary np-btn-sm min-h-[44px] cursor-pointer whitespace-nowrap"
               >
-                <Zap size={18} />
+                <Zap size={16} />
                 Buy Now
               </button>
             )}

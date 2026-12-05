@@ -55,7 +55,7 @@ const CodSuccessPage = () => {
   return (
     <PrivateRoute>
       <PaymentSuccess
-        title="Order Placed! 🎉"
+        title="Order Placed!"
         subtitle="Your Cash on Delivery order has been confirmed"
         transactionId={transactionId}
         onRedirect={handleRedirect}

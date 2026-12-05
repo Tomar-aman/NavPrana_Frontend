@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import { fetchPricingServer } from "@/lib/pricing";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
@@ -18,14 +18,10 @@ import "slick-carousel/slick/slick-theme.css";
 import "swiper/css";
 import "swiper/css/pagination";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 // Generated rather than static so the free-shipping figure follows the
@@ -240,7 +236,7 @@ export default async function RootLayout({ children }) {
   const products = await getProducts();
 
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* NOTE: Google Tag Manager is NOT loaded here any more. It used to be
             an inline dangerouslySetInnerHTML script in <head>, which blocks the
@@ -278,7 +274,7 @@ export default async function RootLayout({ children }) {
         </noscript>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.className} ${inter.variable} antialiased`}
         suppressHydrationWarning
       >
         {/* Google Tag Manager (noscript) */}

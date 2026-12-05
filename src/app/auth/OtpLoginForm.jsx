@@ -13,20 +13,20 @@ import NavPranaLoader from "../../../components/NavPranaLoader";
 const RESEND_SECONDS = 60;
 
 const inputClass = (hasError) =>
-  `w-full pl-14 pr-4 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${hasError ? "border-red-400" : "border-gray-200"}`;
+  `np-input pl-14 pr-4 ${hasError ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""}`;
 
 const Field = ({ label, icon: Icon, error, children }) => (
   <div>
-    <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+    <label className="np-label">
       {label}
     </label>
     <div className="relative">
-      <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-        <Icon size={15} className="text-gray-500" />
+      <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+        <Icon size={15} className="text-[#8a6820]" />
       </div>
       {children}
     </div>
-    {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+    {error && <p className="text-xs text-[#9f2d20] mt-1.5">{error}</p>}
   </div>
 );
 
@@ -109,24 +109,26 @@ const OtpLoginForm = ({ onSuccess, onUsePassword }) => {
     <button
       onClick={onClick}
       disabled={loading}
-      className="w-full py-3 rounded-xl bg-primary text-primary-foreground flex items-center justify-center gap-2 text-sm disabled:opacity-70 hover:bg-primary/90 transition font-medium cursor-pointer shadow-sm"
+      className="np-btn-primary np-btn-block cursor-pointer"
     >
       {label}<ArrowRight size={16} />
     </button>
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+    <div className="np-card relative p-6 sm:p-8">
       {loading && <NavPranaLoader />}
-      <h2 className="text-xl font-semibold text-foreground mb-1">
+      {/* gold hairline accent */}
+      <div aria-hidden="true" className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#b8913a]/70 to-transparent" />
+      <h2 className="np-display text-2xl sm:text-[1.75rem] mb-2">
         {step === "details" ? "Almost there" : "Continue with phone number"}
       </h2>
-      <p className="text-sm text-muted-foreground mb-6">
+      <p className="text-sm text-[#5f6b5c] leading-relaxed mb-7">
         {step === "phone" && "Enter your mobile number to get an OTP."}
         {step === "code" && (
           <span className="inline-flex flex-wrap items-center gap-1.5">
             <WhatsAppIcon size={16} /> OTP sent on your WhatsApp
-            <span className="font-medium text-foreground">+91 {normalizePhone(phone)}</span>
+            <span className="font-semibold text-[#1b261b] tabular-nums">+91 {normalizePhone(phone)}</span>
           </span>
         )}
         {step === "details" && "Tell us your name to create your account. Add an email if you want order updates and invoices by mail."}
@@ -164,21 +166,21 @@ const OtpLoginForm = ({ onSuccess, onUsePassword }) => {
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 onKeyDown={(e) => e.key === "Enter" && submit(false)}
-                className={`${inputClass(errors.code)} tracking-[0.3em] font-semibold`}
+                className={`${inputClass(errors.code)} tracking-[0.3em] font-semibold tabular-nums`}
               />
             </Field>
             {primaryButton("Verify & continue", () => submit(false))}
-            <div className="flex justify-between text-xs">
+            <div className="flex items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.14em]">
               <button
                 onClick={() => { setStep("phone"); setErrors({}); }}
-                className="flex items-center gap-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                className="flex items-center gap-1.5 min-h-10 text-[#6b5a35] hover:text-[#1b261b] transition cursor-pointer"
               >
                 <ArrowLeft size={13} /> Change number
               </button>
               {cooldown > 0 ? (
-                <span className="text-muted-foreground">Resend in {cooldown}s</span>
+                <span className="text-[#8a7a55] tabular-nums">Resend in {cooldown}s</span>
               ) : (
-                <button onClick={sendCode} className="font-medium text-primary hover:text-primary/80 cursor-pointer">
+                <button onClick={sendCode} className="min-h-10 text-[#1b4d23] hover:text-[#8a6820] transition cursor-pointer">
                   Resend OTP
                 </button>
               )}
@@ -188,7 +190,7 @@ const OtpLoginForm = ({ onSuccess, onUsePassword }) => {
 
         {step === "details" && (
           <>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-3">
               <Field label="First name" icon={User} error={errors.firstName}>
                 <input
                   autoComplete="given-name"
@@ -223,7 +225,7 @@ const OtpLoginForm = ({ onSuccess, onUsePassword }) => {
 
         <button
           onClick={onUsePassword}
-          className="w-full text-center text-xs font-medium text-muted-foreground hover:text-foreground transition cursor-pointer"
+          className="w-full min-h-10 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b5a35] hover:text-[#1b261b] transition cursor-pointer"
         >
           Sign in with email & password instead
         </button>

@@ -10,6 +10,7 @@ import { getCart, updateCart, deleteCart } from "@/redux/features/cartSlice";
 import { useRouter } from "next/navigation";
 import { generateSlug } from "@/utils/slug";
 import { calculateShipping, usePricing } from "@/hooks/usePricing";
+import PageHero from "../../../components/premium/PageHero";
 
 const getFeaturedImage = (images = []) => {
   return (
@@ -73,44 +74,44 @@ const Page = () => {
   const total = subtotal + shipping;
 
   return (
-      <div className="min-h-screen bg-background mt-20">
-        <main className="max-w-5xl mx-auto px-4 py-8">
-          {/* Header */}
-          <div className="mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary uppercase tracking-wider mb-3">
-              <ShoppingBag size={14} />
-              Shopping Cart
-            </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-              Your Cart
+      <div className="np-page">
+        <PageHero
+          tone="light"
+          size="sm"
+          eyebrow="Shopping Cart"
+          title={
+            <>
+              Your <em>Cart</em>
               {mergedCartItems.length > 0 && (
-                <span className="text-muted-foreground text-lg font-normal ml-2">
+                <span className="block sm:inline mt-2 sm:mt-0 sm:ml-3 text-base md:text-lg font-medium tracking-normal text-[#8a7a55]">
                   ({mergedCartItems.length} item{mergedCartItems.length !== 1 ? "s" : ""})
                 </span>
               )}
-            </h1>
-          </div>
+            </>
+          }
+        />
 
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14">
           {/* Empty Cart */}
           {mergedCartItems.length === 0 && !loading ? (
-            <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center">
-              <div className="mx-auto w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-4">
-                <ShoppingBag className="h-7 w-7 text-muted-foreground" />
+            <div className="np-card px-6 py-12 md:p-14 text-center max-w-xl mx-auto">
+              <div className="np-medallion mx-auto w-16 h-16 mb-6">
+                <ShoppingBag className="h-6 w-6" strokeWidth={1.6} />
               </div>
-              <h2 className="text-xl font-semibold mb-1">Your cart is empty</h2>
-              <p className="text-sm text-muted-foreground mb-5">
+              <h2 className="np-display text-2xl md:text-3xl mb-3">Your cart is empty</h2>
+              <p className="text-[15px] text-[#5f6b5c] leading-relaxed mb-8">
                 Add some products to get started
               </p>
-              <Link href="/products">
-                <button className="px-5 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-primary/90 transition">
+              <Link href="/products" className="inline-block">
+                <button className="np-btn-primary cursor-pointer">
                   Browse Products
                 </button>
               </Link>
             </div>
           ) : (
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
               {/* Cart Items */}
-              <div className="lg:col-span-2 space-y-3">
+              <div className="lg:col-span-2 space-y-4">
                 {mergedCartItems.map((item) => {
                   if (!item.product) return null;
                   const imageUrl = getFeaturedImage(item.product.images);
@@ -118,12 +119,12 @@ const Page = () => {
                   return (
                     <div
                       key={item.id}
-                      className="bg-white rounded-2xl border border-gray-100 p-4 hover:border-gray-200 transition"
+                      className="np-card p-4 sm:p-5 hover:border-[#b8913a]/45"
                     >
-                      <div className="flex gap-4">
+                      <div className="flex gap-3.5 sm:gap-5">
                         {/* Image */}
                         <div
-                          className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-gray-50 cursor-pointer"
+                          className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl overflow-hidden bg-[#f7f2e7] ring-1 ring-[#b8913a]/20 cursor-pointer"
                           onClick={() =>
                             router.push(`/products/${generateSlug(item.product.name)}`)
                           }
@@ -136,7 +137,7 @@ const Page = () => {
                             className="object-cover"
                           />
                           {item.product.discount_precent && (
-                            <span className="absolute top-1 left-1 bg-primary text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
+                            <span className="absolute top-1.5 left-1.5 bg-[#12201a] text-[#f0d790] ring-1 ring-[#e2c47a]/40 text-[9px] font-semibold tracking-[0.06em] px-1.5 py-0.5 rounded-full">
                               {parseInt(item.product.discount_precent)}%
                             </span>
                           )}
@@ -145,52 +146,52 @@ const Page = () => {
                         {/* Content */}
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between gap-2">
-                            <div className="min-w-0">
+                            <div className="min-w-0 pt-0.5">
                               <h3
-                                className="text-sm font-semibold text-foreground truncate cursor-pointer hover:text-primary transition"
+                                className="text-[15px] font-semibold tracking-tight text-[#1b261b] truncate cursor-pointer hover:text-[#8a6820] transition-colors"
                                 onClick={() =>
                                   router.push(`/products/${generateSlug(item.product.name)}`)
                                 }
                               >
                                 {item.product.name}
                               </h3>
-                              <p className="text-xs text-muted-foreground mt-0.5">
-                                Size: <span className="font-medium text-foreground">{item.product.size}</span>
+                              <p className="text-[11px] uppercase tracking-[0.14em] text-[#8a7a55] mt-1">
+                                Size: <span className="font-semibold text-[#1b261b]">{item.product.size}</span>
                               </p>
                             </div>
                             <button
                               onClick={() => handleDelete(item.id)}
-                              className="text-muted-foreground hover:text-red-500 transition shrink-0 p-1"
+                              className="-mt-1.5 -mr-1.5 w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-[#8a7a55] hover:text-[#9f2d20] hover:bg-[#9f2d20]/5 transition-colors cursor-pointer"
                             >
-                              <Trash2 size={15} />
+                              <Trash2 size={15} strokeWidth={1.7} />
                             </button>
                           </div>
 
-                          <div className="flex items-center justify-between mt-3">
+                          <div className="flex items-center justify-between gap-2 mt-3">
                             {/* Quantity */}
-                            <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                            <div className="flex items-center gap-0.5 rounded-full ring-1 ring-[#b8913a]/30 bg-[#fffdf8] p-0.5">
                               <button
                                 onClick={() => handleDecrease(item)}
-                                className="px-2.5 py-1.5 hover:bg-gray-50 transition"
+                                className="w-10 h-10 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#1b3324] hover:bg-[#f3e6c2]/50 transition-colors cursor-pointer"
                               >
-                                <Minus size={12} />
+                                <Minus size={13} />
                               </button>
-                              <span className="px-3 text-sm font-semibold">{item.quantity}</span>
+                              <span className="min-w-[1.75rem] text-center text-sm font-semibold tabular-nums text-[#1b261b]">{item.quantity}</span>
                               <button
                                 onClick={() => handleIncrease(item)}
-                                className="px-2.5 py-1.5 hover:bg-gray-50 transition"
+                                className="w-10 h-10 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#1b3324] hover:bg-[#f3e6c2]/50 transition-colors cursor-pointer"
                               >
-                                <Plus size={12} />
+                                <Plus size={13} />
                               </button>
                             </div>
 
                             {/* Price */}
                             <div className="text-right">
-                              <p className="text-sm font-semibold text-foreground">
+                              <p className="text-base sm:text-lg font-bold tracking-tight tabular-nums text-[#1b261b]">
                                 ₹{item.product.price * item.quantity}
                               </p>
                               {item.product.max_price && (
-                                <p className="text-[11px] text-muted-foreground line-through">
+                                <p className="text-[11px] tabular-nums text-[#8a7a55] line-through">
                                   ₹{item.product.max_price * item.quantity}
                                 </p>
                               )}
@@ -205,50 +206,51 @@ const Page = () => {
 
               {/* Order Summary */}
               <div className="lg:col-span-1">
-                <div className="bg-white rounded-2xl border border-gray-100 p-5 sticky top-24">
-                  <h2 className="text-base font-semibold mb-4">Order Summary</h2>
+                <div className="np-panel p-5 sm:p-6 sticky top-28">
+                  <div className="np-eyebrow np-eyebrow--left mb-2">Your Order</div>
+                  <h2 className="np-display text-xl md:text-2xl mb-5">Order Summary</h2>
 
-                  <div className="space-y-2.5 text-sm">
+                  <div className="space-y-3 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">MRP Total</span>
-                      <span className="line-through text-muted-foreground">₹{mrpSubtotal}</span>
+                      <span className="text-[#5f6b5c]">MRP Total</span>
+                      <span className="line-through tabular-nums text-[#8a7a55]">₹{mrpSubtotal}</span>
                     </div>
-                    <div className="flex justify-between text-green-600 font-medium">
+                    <div className="flex justify-between text-[#1b4d23] font-medium">
                       <span>Discount</span>
-                      <span>-₹{discountTotal}</span>
+                      <span className="tabular-nums">-₹{discountTotal}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Shipping</span>
-                      <span>
+                      <span className="text-[#5f6b5c]">Shipping</span>
+                      <span className="tabular-nums text-[#1b261b]">
                         {shipping === 0 ? (
-                          <span className="text-green-600 font-medium">Free</span>
+                          <span className="text-[#1b4d23] font-medium">Free</span>
                         ) : (
                           `₹${shipping}`
                         )}
                       </span>
                     </div>
-                    <div className="border-t border-gray-100 pt-2.5 flex justify-between text-base font-bold">
-                      <span>Total</span>
-                      <span className="text-foreground">₹{total}</span>
+                    <div className="border-t border-[#b8913a]/25 pt-4 mt-1 flex items-baseline justify-between gap-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b5a35]">Total</span>
+                      <span className="text-3xl font-bold tracking-tight tabular-nums text-[#1b261b]">₹{total}</span>
                     </div>
                   </div>
 
                   {discountTotal > 0 && (
-                    <p className="text-xs text-green-700 font-semibold bg-green-50 rounded-lg px-2.5 py-1.5 mt-2">
-                      🎉 You save ₹{discountTotal}
+                    <p className="text-xs text-[#1b4d23] font-semibold bg-[#1b4d23]/8 ring-1 ring-[#1b4d23]/15 rounded-xl px-3 py-2 mt-4">
+                      You save ₹{discountTotal}
                     </p>
                   )}
 
                   <button
-                    className="w-full mt-4 flex items-center justify-center gap-2 py-2.5 bg-primary text-white text-sm font-medium rounded-xl hover:bg-primary/90 transition cursor-pointer"
+                    className="np-btn-primary np-btn-block px-5 mt-6 cursor-pointer"
                     onClick={() => router.push("/checkout")}
                   >
                     Proceed to Checkout
                     <ArrowRight size={15} />
                   </button>
 
-                  <Link href="/products">
-                    <button className="w-full mt-2 py-2.5 border border-gray-200 text-sm font-medium rounded-xl hover:bg-gray-50 transition cursor-pointer">
+                  <Link href="/products" className="block">
+                    <button className="np-btn-outline np-btn-block px-5 mt-3 cursor-pointer">
                       Continue Shopping
                     </button>
                   </Link>
@@ -257,7 +259,7 @@ const Page = () => {
             </div>
           )}
         </main>
-      </div >
+      </div>
   );
 };
 

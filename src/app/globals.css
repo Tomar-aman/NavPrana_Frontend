@@ -1,5 +1,44 @@
 @import "tailwindcss";
+/* components/ lives outside src/, so name both explicitly for Turbopack. */
+@source "../../components";
+@source "../../src";
 @plugin "@tailwindcss/typography";
+
+@layer base {
+    /* Premium palette, site-wide. Same values the homepage (.np-home) set
+       locally, lifted to :root so every page can use the np-* classes. */
+    :root {
+        --np-cream: #faf6ee;
+        --np-cream-deep: #f2eadb;
+        --np-ivory: #fffdf8;
+        --np-ink: #1b261b;
+        --np-body: #526050;
+        --np-forest: #12201a;
+        --np-forest-2: #1b3324;
+        --np-gold: #b8913a;
+        --np-gold-light: #e2c47a;
+        --np-gold-deep: #8a6820;
+        --np-hairline: rgba(184, 145, 58, 0.24);
+    }
+
+    html,
+    body {
+        font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--np-cream);
+        color: var(--np-ink);
+    }
+
+    ::selection {
+        background: rgba(226, 196, 122, 0.45);
+        color: var(--np-ink);
+    }
+}
 
 /* iOS Safari zooms the page when a form field under 16px is focused, which
    throws the checkout layout sideways. Unlayered, so it beats the text-sm
@@ -12,115 +51,169 @@
     }
 }
 
-/* Blog Content Styles */
+/* Blog Content Styles — premium palette (ink headings, warm body copy,
+   gold rules). The HTML comes from the CMS, so only element selectors. */
 .blog-content {
-    line-height: 1.8;
-    color: #333;
+    line-height: 1.85;
+    color: #3d4a3c;
 }
 
 .blog-content h2 {
-    font-size: 1.5rem;
+    font-size: 1.65rem;
     font-weight: 700;
-    margin-top: 2.5rem;
+    letter-spacing: -0.025em;
+    margin-top: 3rem;
     margin-bottom: 1rem;
-    color: #1a1a1a;
-    line-height: 1.3;
+    color: #1b261b;
+    line-height: 1.25;
+}
+
+.blog-content h2::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 1px;
+    margin-bottom: 1.1rem;
+    background: #b8913a;
 }
 
 .blog-content h3 {
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-top: 2rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    margin-top: 2.25rem;
     margin-bottom: 0.75rem;
-    color: #2a2a2a;
+    color: #1b261b;
     line-height: 1.4;
 }
 
 .blog-content p {
-    margin-bottom: 1rem;
-    font-size: 0.95rem;
-    color: #555;
-    line-height: 1.8;
+    margin-bottom: 1.15rem;
+    font-size: 1.02rem;
+    color: #4a5848;
+    line-height: 1.85;
 }
 
 .blog-content ul {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-    margin-bottom: 1rem;
+    list-style-type: none;
+    padding-left: 1.4rem;
+    margin-bottom: 1.25rem;
+}
+
+.blog-content ul > li {
+    position: relative;
+}
+
+.blog-content ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.1rem;
+    top: 0.75em;
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: #b8913a;
 }
 
 .blog-content ol {
     list-style-type: decimal;
     padding-left: 1.5rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.blog-content ol > li::marker {
+    color: #8a6820;
+    font-weight: 600;
 }
 
 .blog-content li {
-    margin-bottom: 0.4rem;
-    font-size: 0.95rem;
-    color: #555;
-    line-height: 1.7;
+    margin-bottom: 0.5rem;
+    font-size: 1.02rem;
+    color: #4a5848;
+    line-height: 1.75;
 }
 
 .blog-content strong {
     font-weight: 700;
-    color: #1a1a1a;
+    color: #1b261b;
 }
 
 .blog-content a {
-    color: #265926;
+    color: #1b4d23;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-color: rgba(184, 145, 58, 0.6);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
 .blog-content a:hover {
-    color: #1a3d1a;
+    color: #8a6820;
+    text-decoration-color: currentColor;
 }
 
 .blog-content blockquote {
-    border-left: 4px solid #265926;
-    padding-left: 1rem;
-    margin: 1.5rem 0;
-    color: #555;
+    position: relative;
+    margin: 2rem 0;
+    padding: 1.4rem 1.6rem 1.4rem 1.75rem;
+    border-left: 2px solid #b8913a;
+    border-radius: 0 1rem 1rem 0;
+    background: #f2eadb;
+    color: #3d4a3c;
+    font-size: 1.08rem;
     font-style: italic;
-    background: #f9faf8;
-    padding: 1rem 1.25rem;
-    border-radius: 0 0.5rem 0.5rem 0;
 }
 
 .blog-content img {
-    border-radius: 0.75rem;
-    margin: 1.5rem 0;
+    border-radius: 1.25rem;
+    margin: 2rem 0;
     max-width: 100%;
     height: auto;
+    box-shadow: 0 30px 60px -36px rgba(60, 45, 20, 0.55);
 }
 
 .blog-content table {
     width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 2rem 0;
+    overflow: hidden;
+    border: 1px solid rgba(184, 145, 58, 0.28);
+    border-radius: 1rem;
+    background: #fffdf8;
 }
 
 .blog-content th,
 .blog-content td {
-    border: 1px solid #e5e7eb;
-    padding: 0.75rem;
+    border-bottom: 1px solid rgba(184, 145, 58, 0.18);
+    padding: 0.85rem 1rem;
     text-align: left;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
+}
+
+.blog-content tr:last-child td {
+    border-bottom: none;
 }
 
 .blog-content th {
-    background: #f3f4f6;
+    background: #12201a;
+    color: #f3e6c2;
+    font-size: 0.72rem;
     font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 .blog-content hr {
     border: none;
-    border-top: 1px solid #e5e7eb;
-    margin: 2rem 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(184, 145, 58, 0.5), transparent);
+    margin: 2.5rem 0;
 }
 
 @theme {
+    --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --color-primary: #265926;
     --color-secondary: #cfdbbd;
     --color-gradient-warm: #eef1ea;
@@ -260,4 +353,540 @@
     .np-flame, .np-bulb, .np-star, .np-rangoli, .np-diya-glow::before { animation: none; }
     .np-bulb { opacity: 1; }
     .np-lantern, .np-spark { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Premium homepage layer (scoped classes, all prefixed np-). Visual only.
+   Lives in the components layer so Tailwind utilities can still override it.
+   ------------------------------------------------------------------------- */
+@layer components {
+    .np-home {
+        --np-cream: #faf6ee;
+        --np-cream-deep: #f2eadb;
+        --np-ivory: #fffdf8;
+        --np-ink: #1b261b;
+        --np-forest: #12201a;
+        --np-forest-2: #1b3324;
+        --np-gold: #b8913a;
+        --np-gold-light: #e2c47a;
+        --np-gold-deep: #8a6820;
+        --np-hairline: rgba(184, 145, 58, 0.24);
+        background: var(--np-cream);
+        color: var(--np-ink);
+    }
+
+    /* ---------- type ---------- */
+    .np-display {
+        font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        color: var(--np-ink, #1b261b);
+    }
+    .np-display em,
+    .np-display .text-gradient {
+        font-style: normal;
+        font-weight: 700;
+        background: linear-gradient(105deg, #1b4d23 0%, #8a6820 55%, #c9a148 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        padding-right: 0.04em;
+    }
+    .np-on-dark .np-display { color: #f7f0de; }
+    .np-on-dark .np-display em {
+        background: linear-gradient(100deg, #fae7b2 0%, #d9b25a 50%, #f7e09e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    .np-lead {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #526050;
+    }
+    @media (min-width: 768px) { .np-lead { font-size: 1.125rem; } }
+    .np-on-dark .np-lead { color: rgba(239, 230, 208, 0.78); }
+
+    .np-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--np-gold-deep, #8a6820);
+        margin-bottom: 1rem;
+    }
+    .np-eyebrow::before,
+    .np-eyebrow::after {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.5;
+    }
+    .np-eyebrow--left::after { display: none; }
+    .np-on-dark .np-eyebrow { color: var(--np-gold-light, #e2c47a); }
+
+    .np-numeral {
+        font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1;
+        background: linear-gradient(180deg, #e6c878 0%, #b8913a 55%, #8a6820 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    /* ---------- surfaces ---------- */
+    .np-surface { background: var(--np-cream, #faf6ee); position: relative; }
+    .np-surface-alt {
+        position: relative;
+        background:
+            radial-gradient(1100px 420px at 50% 0%, rgba(226, 196, 122, 0.28), transparent 70%),
+            var(--np-cream-deep, #f2eadb);
+    }
+    .np-surface-dark {
+        position: relative;
+        color: #f3ecdd;
+        background:
+            radial-gradient(900px 500px at 10% 0%, rgba(184, 145, 58, 0.20), transparent 60%),
+            radial-gradient(800px 500px at 100% 100%, rgba(45, 110, 60, 0.35), transparent 65%),
+            linear-gradient(180deg, #13231a 0%, #0e1a13 100%);
+    }
+
+    /* film grain — keeps flat colour from looking digital */
+    .np-grain { position: relative; isolation: isolate; }
+    .np-grain::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.08;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .np-surface-dark.np-grain::after { mix-blend-mode: screen; opacity: 0.06; }
+
+    /* ---------- cards & frames ---------- */
+    .np-card {
+        background: var(--np-ivory, #fffdf8);
+        border: 1px solid var(--np-hairline, rgba(184, 145, 58, 0.24));
+        border-radius: 1.5rem;
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.9) inset,
+            0 24px 50px -34px rgba(60, 45, 20, 0.45);
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease, border-color 0.6s ease;
+    }
+    .np-card-hover:hover {
+        transform: translateY(-6px);
+        border-color: rgba(184, 145, 58, 0.5);
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.9) inset,
+            0 40px 70px -36px rgba(60, 45, 20, 0.55);
+    }
+    .np-glass {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(226, 196, 122, 0.16);
+        border-radius: 1.5rem;
+        backdrop-filter: blur(6px);
+        transition: border-color 0.5s ease, background 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .np-glass:hover {
+        border-color: rgba(226, 196, 122, 0.45);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    }
+
+    /* image with an offset gold frame behind it */
+    .np-frame { position: relative; }
+    .np-frame::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translate(12px, 12px);
+        border: 1px solid rgba(184, 145, 58, 0.5);
+        border-radius: inherit;
+        pointer-events: none;
+    }
+    @media (min-width: 768px) {
+        .np-frame::before {
+            transform: translate(16px, 16px);
+        }
+    }
+
+    .np-medallion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: 9999px;
+        color: var(--np-gold-deep, #8a6820);
+        background: radial-gradient(circle at 30% 25%, #fffaf0, #f1e3bf);
+        box-shadow: 0 0 0 1px rgba(184, 145, 58, 0.3), 0 10px 22px -12px rgba(184, 145, 58, 0.7);
+    }
+    .np-medallion--dark {
+        color: var(--np-gold-light, #e2c47a);
+        background: radial-gradient(circle at 30% 25%, rgba(226, 196, 122, 0.18), rgba(226, 196, 122, 0.04));
+        box-shadow: 0 0 0 1px rgba(226, 196, 122, 0.35);
+    }
+
+    .np-ornament {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        color: var(--np-gold, #b8913a);
+        font-size: 0.8rem;
+    }
+    .np-ornament::before,
+    .np-ornament::after {
+        content: "";
+        height: 1px;
+        width: 72px;
+        background: linear-gradient(90deg, transparent, currentColor);
+    }
+    .np-ornament::after { transform: scaleX(-1); }
+
+    .np-rule {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(184, 145, 58, 0.45), transparent);
+    }
+
+    /* ---------- buttons & links ---------- */
+    .np-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 1.05rem 2.1rem;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #2d6e2d 0%, #173d1d 100%);
+        color: #fbf5e6;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        box-shadow: 0 18px 36px -18px rgba(23, 61, 29, 0.9), inset 0 0 0 1px rgba(226, 196, 122, 0.3);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .np-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 24px 44px -18px rgba(23, 61, 29, 0.95), inset 0 0 0 1px rgba(226, 196, 122, 0.6);
+    }
+    .np-btn-gold {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 1.05rem 2.1rem;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #f0d790 0%, #c9a148 55%, #a7822f 100%);
+        color: #15231a;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        box-shadow: 0 18px 40px -16px rgba(226, 196, 122, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .np-btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 26px 48px -16px rgba(226, 196, 122, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .np-link {
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+        padding-bottom: 3px;
+        border-bottom: 1px solid rgba(184, 145, 58, 0.55);
+        transition: color 0.3s ease, border-color 0.3s ease, gap 0.3s ease;
+    }
+    .np-link:hover {
+        color: var(--np-gold-deep, #8a6820);
+        border-color: currentColor;
+        gap: 0.7rem;
+    }
+    .np-on-dark .np-link { color: var(--np-gold-light, #e2c47a); }
+
+    /* ---------- ribbon marquee ---------- */
+    .np-ribbon-track {
+        display: flex;
+        width: max-content;
+        animation: np-ribbon 38s linear infinite;
+    }
+    .np-ribbon:hover .np-ribbon-track { animation-play-state: paused; }
+
+    /* ---------- scroll reveal (safe, never hides content or breaks sticky) ---------- */
+    .np-reveal {
+        opacity: 1;
+    }
+}
+
+@keyframes np-ribbon {
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .np-card, .np-glass, .np-btn-primary, .np-btn-gold { transition: none; }
+    .np-card-hover:hover, .np-btn-primary:hover, .np-btn-gold:hover { transform: none; }
+    .np-ribbon-track { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   Premium inner-page layer. Same palette as the homepage; these classes are
+   what every page other than / is built from. Components layer, so a Tailwind
+   utility on the same element still wins — remove a conflicting utility
+   (bg-white, border-gray-200, rounded-xl…) rather than fighting it.
+   ------------------------------------------------------------------------- */
+@layer components {
+    /* page shell */
+    .np-page {
+        position: relative;
+        min-height: 100vh;
+        background: var(--np-cream);
+        color: var(--np-ink);
+    }
+    /* for a page that does not open with <PageHero>: clears the fixed header */
+    .np-page-offset { padding-top: 7.5rem; }
+    @media (min-width: 768px) { .np-page-offset { padding-top: 8.5rem; } }
+
+    /* quieter panel: summaries, info boxes, sidebars */
+    .np-panel {
+        background: var(--np-cream-deep);
+        border: 1px solid var(--np-hairline);
+        border-radius: 1.25rem;
+    }
+
+    /* small caps label for form fields and data keys */
+    .np-label {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6b5a35;
+        margin-bottom: 0.5rem;
+    }
+
+    /* form controls */
+    .np-input {
+        width: 100%;
+        background: var(--np-ivory);
+        border: 1px solid rgba(184, 145, 58, 0.3);
+        border-radius: 0.9rem;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+        color: var(--np-ink);
+        outline: none;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .np-input::placeholder { color: #a39a85; }
+    .np-input:hover { border-color: rgba(184, 145, 58, 0.5); }
+    .np-input:focus,
+    .np-input:focus-visible {
+        border-color: var(--np-gold);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(226, 196, 122, 0.25);
+    }
+    .np-input:disabled { opacity: 0.6; cursor: not-allowed; background: var(--np-cream-deep); }
+    .np-input[aria-invalid="true"] { border-color: #9f2d20; box-shadow: 0 0 0 3px rgba(159, 45, 32, 0.08); }
+
+    /* pills */
+    .np-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(184, 145, 58, 0.3);
+        background: rgba(255, 253, 248, 0.7);
+        color: #6b5a35;
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+    .np-on-dark .np-chip {
+        border-color: rgba(226, 196, 122, 0.3);
+        background: rgba(255, 255, 255, 0.04);
+        color: #ecdcb0;
+    }
+    .np-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.8rem;
+        border-radius: 9999px;
+        background: var(--np-forest);
+        color: #f0d790;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        box-shadow: inset 0 0 0 1px rgba(226, 196, 122, 0.4);
+    }
+
+    /* outline button, the quiet partner of np-btn-primary */
+    .np-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 1rem 2rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(27, 51, 36, 0.55);
+        background: transparent;
+        color: var(--np-forest-2);
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+    }
+    .np-btn-outline:hover {
+        background: var(--np-forest-2);
+        border-color: var(--np-forest-2);
+        color: #fbf5e6;
+    }
+    .np-on-dark .np-btn-outline {
+        border-color: rgba(226, 196, 122, 0.5);
+        color: #f3e6c2;
+    }
+    .np-on-dark .np-btn-outline:hover {
+        background: rgba(226, 196, 122, 0.12);
+        border-color: var(--np-gold-light);
+        color: #fff8e6;
+    }
+
+    /* compact size for any np-btn-* (forms, cards, toolbars) */
+    .np-btn-sm {
+        padding: 0.75rem 1.4rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+    }
+    .np-btn-block { display: flex; width: 100%; justify-content: center; }
+
+    .np-btn-primary:disabled,
+    .np-btn-gold:disabled,
+    .np-btn-outline:disabled,
+    .np-btn-primary[aria-disabled="true"],
+    .np-btn-gold[aria-disabled="true"] {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* long-form text: policies, guides, answers */
+    .np-prose {
+        color: #4a5848;
+        font-size: 1rem;
+        line-height: 1.85;
+    }
+    .np-prose h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+        color: var(--np-ink);
+        margin: 2.75rem 0 1rem;
+    }
+    .np-prose h2:first-child { margin-top: 0; }
+    .np-prose h3 {
+        font-size: 1.15rem;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+        color: var(--np-ink);
+        margin: 2rem 0 0.6rem;
+    }
+    .np-prose p { margin-bottom: 1.1rem; }
+    .np-prose strong { color: var(--np-ink); font-weight: 650; }
+    .np-prose a {
+        color: #1b4d23;
+        text-decoration: underline;
+        text-decoration-color: rgba(184, 145, 58, 0.6);
+        text-underline-offset: 3px;
+    }
+    .np-prose a:hover { color: var(--np-gold-deep); text-decoration-color: currentColor; }
+    .np-prose ul { list-style: none; padding-left: 1.4rem; margin-bottom: 1.25rem; }
+    .np-prose ul > li { position: relative; margin-bottom: 0.55rem; }
+    .np-prose ul > li::before {
+        content: "";
+        position: absolute;
+        left: -1.1rem;
+        top: 0.78em;
+        width: 6px;
+        height: 6px;
+        transform: rotate(45deg);
+        background: var(--np-gold);
+    }
+    .np-prose ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+    .np-prose ol > li { margin-bottom: 0.55rem; }
+    .np-prose ol > li::marker { color: var(--np-gold-deep); font-weight: 600; }
+
+    /* data tables */
+    .np-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border: 1px solid rgba(184, 145, 58, 0.28);
+        border-radius: 1.1rem;
+        background: var(--np-ivory);
+        font-size: 0.9rem;
+    }
+    .np-table th {
+        background: var(--np-forest);
+        color: #f3e6c2;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-align: left;
+        padding: 0.9rem 1rem;
+    }
+    .np-table td {
+        padding: 0.85rem 1rem;
+        border-top: 1px solid rgba(184, 145, 58, 0.16);
+        color: #3d4a3c;
+        vertical-align: top;
+    }
+    .np-table tbody tr:nth-child(even) td { background: rgba(242, 234, 219, 0.45); }
+
+    /* modal surface (pair with a dark scrim: bg-[#12201a]/60 backdrop-blur-sm) */
+    .np-modal {
+        background: var(--np-ivory);
+        border: 1px solid var(--np-hairline);
+        border-radius: 1.75rem;
+        box-shadow: 0 40px 90px -30px rgba(18, 32, 26, 0.55);
+    }
+
+    /* gold hairline tab / segmented control */
+    .np-tab {
+        padding: 0.65rem 1.1rem;
+        border-radius: 9999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #6b5a35;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+    .np-tab:hover { color: var(--np-ink); background: rgba(226, 196, 122, 0.14); }
+    .np-tab[aria-selected="true"],
+    .np-tab.is-active {
+        background: var(--np-forest);
+        color: #f3e6c2;
+        box-shadow: inset 0 0 0 1px rgba(226, 196, 122, 0.35);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .np-btn-outline, .np-input, .np-tab { transition: none; }
 }

@@ -49,21 +49,23 @@ const LoginForm = memo(
     };
 
     return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-1">Welcome back</h2>
-        <p className="text-sm text-muted-foreground mb-6">
+      <div className="np-card relative p-6 sm:p-8">
+        {/* gold hairline accent */}
+        <div aria-hidden="true" className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#b8913a]/70 to-transparent" />
+        <h2 className="np-display text-2xl sm:text-[1.75rem] mb-2">Welcome <em>back</em></h2>
+        <p className="text-sm text-[#5f6b5c] mb-7">
           Sign in to your account to continue
         </p>
 
         <div className="space-y-4">
           {/* Email */}
           <div>
-            <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+            <label className="np-label">
               Email or phone number
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-                <Mail size={15} className="text-gray-500" />
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+                <Mail size={15} className="text-[#8a6820]" />
               </div>
               <input
                 type="text"
@@ -74,23 +76,23 @@ const LoginForm = memo(
                   setForm({ ...form, email: e.target.value });
                   if (errors.email) setErrors({ ...errors, email: "" });
                 }}
-                className={`w-full pl-14 pr-4 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${errors.email ? "border-red-400" : "border-gray-200"
+                className={`np-input pl-14 pr-4 ${errors.email ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
                   }`}
               />
             </div>
             {errors.email && (
-              <p className="text-xs text-red-500 mt-1">{errors.email}</p>
+              <p className="text-xs text-[#9f2d20] mt-1.5">{errors.email}</p>
             )}
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+            <label className="np-label">
               Password
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-                <Lock size={15} className="text-gray-500" />
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+                <Lock size={15} className="text-[#8a6820]" />
               </div>
               <input
                 type={showPassword ? "text" : "password"}
@@ -100,13 +102,13 @@ const LoginForm = memo(
                   setForm({ ...form, password: e.target.value });
                   if (errors.password) setErrors({ ...errors, password: "" });
                 }}
-                className={`w-full pl-14 pr-12 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${errors.password ? "border-red-400" : "border-gray-200"
+                className={`np-input pl-14 pr-12 ${errors.password ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
                   }`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 transition"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full text-[#8a7a55] hover:text-[#1b261b] transition"
               >
                 {showPassword ? (
                   <EyeOff size={16} />
@@ -116,15 +118,15 @@ const LoginForm = memo(
               </button>
             </div>
             {errors.password && (
-              <p className="text-xs text-red-500 mt-1">{errors.password}</p>
+              <p className="text-xs text-[#9f2d20] mt-1.5">{errors.password}</p>
             )}
           </div>
 
           {/* Forgot password */}
-          <div className="flex justify-end">
+          <div className="flex justify-end -mt-2">
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-primary hover:text-primary/80 transition"
+              className="inline-flex items-center min-h-10 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1b4d23] hover:text-[#8a6820] transition"
             >
               Forgot password?
             </Link>
@@ -132,8 +134,8 @@ const LoginForm = memo(
 
           {/* API Error */}
           {error && (
-            <div className="bg-red-50 border border-red-100 text-red-600 text-sm rounded-xl px-4 py-3 flex items-center gap-2">
-              <div className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+            <div className="bg-[#9f2d20]/[0.06] border border-[#9f2d20]/20 text-[#9f2d20] text-sm rounded-2xl px-4 py-3 flex items-center gap-2">
+              <div className="w-5 h-5 rounded-full bg-[#9f2d20]/10 flex items-center justify-center shrink-0">
                 <span className="text-xs font-bold">!</span>
               </div>
               {error}
@@ -144,9 +146,7 @@ const LoginForm = memo(
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-primary text-primary-foreground
-              flex items-center justify-center gap-2 text-sm
-              disabled:opacity-70 hover:bg-primary/90 transition font-medium cursor-pointer shadow-sm"
+            className="np-btn-primary np-btn-block cursor-pointer"
           >
             {loading ? (
               <>
@@ -164,9 +164,9 @@ const LoginForm = memo(
           <button
             type="button"
             onClick={onUseOtp}
-            className="w-full py-3 rounded-xl border border-gray-200 text-foreground flex items-center justify-center gap-2 text-sm font-medium hover:bg-gray-50 transition cursor-pointer"
+            className="np-btn-outline np-btn-sm np-btn-block min-h-11 px-4 cursor-pointer"
           >
-            <Phone size={16} className="text-primary" />
+            <Phone size={16} className="text-[#b8913a]" />
             Continue with phone number
           </button>
 

@@ -24,7 +24,7 @@ const TextField = ({ id, label, value, onChange, error, hint, ...rest }) => (
   <div>
     <label
       htmlFor={id}
-      className="block text-[11px] uppercase tracking-wider font-medium text-muted-foreground mb-1.5"
+      className="np-label"
     >
       {label}
     </label>
@@ -32,15 +32,15 @@ const TextField = ({ id, label, value, onChange, error, hint, ...rest }) => (
       id={id}
       value={value || ""}
       onChange={onChange}
-      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition focus:ring-1 ${
+      className={`np-input ${
         error
-          ? "border-red-300 focus:border-red-400 focus:ring-red-200"
-          : "border-gray-200 focus:border-primary focus:ring-primary/20"
-      } ${rest.readOnly ? "bg-gray-50/80 text-gray-600" : ""}`}
+          ? "border-[#9f2d20]/60 hover:border-[#9f2d20]/70 focus:border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]"
+          : ""
+      } ${rest.readOnly ? "bg-[#f2eadb]/70 focus:bg-[#f2eadb]/70 text-[#5f6b5c]" : ""}`}
       {...rest}
     />
     {error ? (
-      <p className="text-red-500 text-[11px] mt-1">{error}</p>
+      <p className="text-[#9f2d20] text-[11px] mt-1.5">{error}</p>
     ) : (
       hint || null
     )}
@@ -113,7 +113,7 @@ const GuestDetailsForm = ({
   };
 
   const okHint = (text) => (
-    <p className="flex items-center gap-1 text-green-600 text-[11px] mt-1">
+    <p className="flex items-center gap-1 text-[#1b4d23] text-[11px] mt-1.5">
       <CheckCircle2 size={11} />
       {text}
     </p>
@@ -136,27 +136,27 @@ const GuestDetailsForm = ({
   const pinHint = () => {
     if (pinStatus === "loading")
       return (
-        <p className="flex items-center gap-1 text-gray-500 text-[11px] mt-1">
+        <p className="flex items-center gap-1 text-[#8a7a55] text-[11px] mt-1.5">
           Checking PIN code…
         </p>
       );
     if (pinStatus === "resolved")
       return (
-        <p className="flex items-center gap-1 text-green-600 text-[11px] mt-1">
+        <p className="flex items-center gap-1 text-[#1b4d23] text-[11px] mt-1.5">
           <CheckCircle2 size={11} />
           {pinDetails.city}, {pinDetails.state}
         </p>
       );
     if (pinStatus === "not_found")
       return (
-        <p className="flex items-center gap-1 text-red-500 text-[11px] mt-1">
+        <p className="flex items-center gap-1 text-[#9f2d20] text-[11px] mt-1.5">
           <AlertTriangle size={11} />
           This PIN code does not exist
         </p>
       );
     if (pinStatus === "unreachable")
       return (
-        <p className="flex items-center gap-1 text-amber-600 text-[11px] mt-1">
+        <p className="flex items-center gap-1 text-[#8a6820] text-[11px] mt-1.5">
           <AlertTriangle size={11} />
           Could not verify — fill city and state yourself
         </p>
@@ -165,28 +165,28 @@ const GuestDetailsForm = ({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 md:space-y-6">
       {/* Contact */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
-              <User size={15} className="text-primary" />
+      <div className="np-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-1.5">
+          <div className="flex items-center gap-3">
+            <div className="np-medallion w-10 h-10">
+              <User size={16} strokeWidth={1.7} />
             </div>
-            <h2 className="text-base font-semibold">Your Details</h2>
+            <h2 className="np-display text-lg md:text-xl">Your Details</h2>
           </div>
           <Link
             href="/signin"
-            className="text-xs font-medium text-primary hover:underline"
+            className="text-xs font-semibold text-[#1b4d23] underline decoration-[#b8913a]/60 underline-offset-4 hover:text-[#8a6820] hover:decoration-current transition-colors"
           >
             Have an account? Sign in
           </Link>
         </div>
-        <p className="text-xs text-muted-foreground mb-4 sm:ml-10">
+        <p className="text-[13px] text-[#5f6b5c] mb-5 sm:ml-[3.25rem]">
           No account needed — we&apos;ll email your order confirmation.
         </p>
 
-        <div className="grid sm:grid-cols-2 gap-3">
+        <div className="grid sm:grid-cols-2 gap-4">
           <TextField
             {...fieldProps("first_name", "guest-first-name", "First Name", {
               placeholder: "Aman",
@@ -238,15 +238,15 @@ const GuestDetailsForm = ({
       </div>
 
       {/* Address */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-5">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
-            <MapPin size={15} className="text-green-600" />
+      <div className="np-card p-5 sm:p-6">
+        <div className="flex items-center gap-3 mb-5">
+          <div className="np-medallion w-10 h-10">
+            <MapPin size={16} strokeWidth={1.7} />
           </div>
-          <h2 className="text-base font-semibold">Delivery Address</h2>
+          <h2 className="np-display text-lg md:text-xl">Delivery Address</h2>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           <TextField
             {...fieldProps("address_line1", "guest-addr1", "Address Line 1", {
               placeholder: "House / street",
@@ -261,7 +261,7 @@ const GuestDetailsForm = ({
           />
           {/* PIN first — city and state are filled from it, out of the India
               Post directory, so the address matches what the courier reads. */}
-          <div className="grid sm:grid-cols-3 gap-3">
+          <div className="grid sm:grid-cols-3 gap-4">
             <TextField
               {...fieldProps("postal_code", "guest-pin", "PIN Code", {
                 placeholder: "476001",

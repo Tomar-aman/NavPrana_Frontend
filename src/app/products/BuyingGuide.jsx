@@ -4,6 +4,9 @@
  * too thin to compete on commercial ghee queries.
  */
 
+import { Scale } from "lucide-react";
+import SectionHeading from "../../../components/premium/SectionHeading";
+
 const comparison = [
   {
     label: "Texture & colour",
@@ -79,107 +82,130 @@ export default function BuyingGuide() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <section className="container mx-auto px-4 md:px-15 pb-16 max-w-4xl">
-        <div className="prose prose-neutral max-w-none">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">
-            How to choose your bilona ghee
-          </h2>
-          <p className="text-muted-foreground leading-relaxed mb-4">
-            Every jar on this page is made the same way — cultured overnight,
-            hand-churned, then slow-simmered in small batches at our unit in
-            Morena, Madhya Pradesh. The only two decisions you need to make are
-            which milk and which size.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            We work with farmers along the Chambal river who keep indigenous cow
-            breeds and native breed buffaloes on open grazing. Milk is collected
-            twice daily and cultured the same evening, because curd made from
-            milk more than a few hours old never churns the same way. Nothing is
-            added at any stage — no palm oil, no vanaspati, no colour, no
-            preservative, no synthetic flavour. Each batch is FSSAI certified and
-            lab tested before it is filled.
-          </p>
-        </div>
+      <section className="np-surface py-16 md:py-24 px-4 sm:px-6">
+        <div className="container mx-auto max-w-4xl">
+          <SectionHeading
+            eyebrow="Buying Guide"
+            title={
+              <>
+                How to choose your <em>bilona ghee</em>
+              </>
+            }
+          />
+          <div className="np-prose max-w-3xl mx-auto">
+            <p>
+              Every jar on this page is made the same way — cultured overnight,
+              hand-churned, then slow-simmered in small batches at our unit in
+              Morena, Madhya Pradesh. The only two decisions you need to make are
+              which milk and which size.
+            </p>
+            <p className="mb-0">
+              We work with farmers along the Chambal river who keep indigenous cow
+              breeds and native breed buffaloes on open grazing. Milk is collected
+              twice daily and cultured the same evening, because curd made from
+              milk more than a few hours old never churns the same way. Nothing is
+              added at any stage — no palm oil, no vanaspati, no colour, no
+              preservative, no synthetic flavour. Each batch is FSSAI certified and
+              lab tested before it is filled.
+            </p>
+          </div>
 
-        {/* Cow vs buffalo */}
-        <div className="mt-10">
-          <h3 className="text-xl md:text-2xl font-bold mb-2">
-            A2 desi cow ghee or A2 buffalo ghee?
-          </h3>
-          <p className="text-muted-foreground leading-relaxed mb-5">
-            Neither is better in general — they behave differently, and plenty of
-            households keep both. The short version: cow ghee is the lighter,
-            everyday one; buffalo ghee is the richer, heavier one.
-          </p>
+          {/* Cow vs buffalo */}
+          <div className="mt-14 md:mt-20">
+            <div className="np-eyebrow np-eyebrow--left">Cow or Buffalo</div>
+            <h3 className="np-display text-2xl md:text-3xl mb-3">
+              A2 desi cow ghee or <em>A2 buffalo ghee?</em>
+            </h3>
+            <p className="text-[15px] md:text-base text-[#526050] leading-relaxed mb-7 max-w-3xl">
+              Neither is better in general — they behave differently, and plenty of
+              households keep both. The short version: cow ghee is the lighter,
+              everyday one; buffalo ghee is the richer, heavier one.
+            </p>
 
-          <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white">
-            <table className="w-full text-sm min-w-[34rem]">
-              <caption className="sr-only">
-                A2 desi cow ghee compared with A2 buffalo bilona ghee
-              </caption>
-              <thead>
-                <tr className="bg-gray-50 text-left">
-                  <th scope="col" className="px-4 py-3 font-semibold w-40">
-                    &nbsp;
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    A2 Desi Cow Ghee
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    A2 Buffalo Ghee
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.map((row) => (
-                  <tr key={row.label} className="border-t border-gray-100">
-                    <th
-                      scope="row"
-                      className="px-4 py-3 font-medium text-foreground align-top"
-                    >
-                      {row.label}
+            <div className="overflow-x-auto rounded-[1.1rem] shadow-[0_24px_50px_-34px_rgba(60,45,20,0.45)]">
+              <table className="np-table min-w-[34rem]">
+                <caption className="sr-only">
+                  A2 desi cow ghee compared with A2 buffalo bilona ghee
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className="w-40">
+                      &nbsp;
                     </th>
-                    <td className="px-4 py-3 text-muted-foreground align-top">
-                      {row.cow}
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground align-top">
-                      {row.buffalo}
-                    </td>
+                    <th scope="col">
+                      A2 Desi Cow Ghee
+                    </th>
+                    <th scope="col">
+                      A2 Buffalo Ghee
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {comparison.map((row) => (
+                    <tr key={row.label}>
+                      <th
+                        scope="row"
+                        className="align-top bg-[#f3e6c2]/40 text-[#6b5a35] border-t border-[#b8913a]/15"
+                      >
+                        {row.label}
+                      </th>
+                      <td>
+                        {row.cow}
+                      </td>
+                      <td>
+                        {row.buffalo}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Sizing */}
+          <div className="mt-14 md:mt-20 np-panel p-7 md:p-10 flex flex-col sm:flex-row gap-5 sm:gap-7 items-start">
+            <div className="np-medallion w-14 h-14">
+              <Scale className="h-5 w-5" strokeWidth={1.6} />
+            </div>
+            <div>
+              <div className="np-eyebrow np-eyebrow--left">Choosing a size</div>
+              <h3 className="np-display text-2xl md:text-3xl mb-3">
+                500 ml or <em>1 litre?</em>
+              </h3>
+              <p className="text-[15px] md:text-base text-[#526050] leading-relaxed">
+                A 500 ml jar is the right first purchase — enough to cook with for
+                six to eight weeks in a family of four, and small enough to finish
+                while the aroma is at its best. The 1 litre jar costs less per 100 ml
+                and makes sense once you know which milk you prefer, or if you cook
+                sweets and fry regularly. Both sizes come from the same batch; only
+                the fill differs.
+              </p>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Sizing */}
-        <div className="mt-10">
-          <h3 className="text-xl md:text-2xl font-bold mb-2">
-            500 ml or 1 litre?
-          </h3>
-          <p className="text-muted-foreground leading-relaxed">
-            A 500 ml jar is the right first purchase — enough to cook with for
-            six to eight weeks in a family of four, and small enough to finish
-            while the aroma is at its best. The 1 litre jar costs less per 100 ml
-            and makes sense once you know which milk you prefer, or if you cook
-            sweets and fry regularly. Both sizes come from the same batch; only
-            the fill differs.
-          </p>
-        </div>
-
-        {/* FAQ */}
-        <div className="mt-10">
-          <h3 className="text-xl md:text-2xl font-bold mb-5">
-            Questions people ask before ordering
-          </h3>
-          <div className="space-y-4">
+      {/* FAQ */}
+      <section className="np-surface-alt np-grain py-16 md:py-24 px-4 sm:px-6">
+        <div className="container mx-auto max-w-5xl">
+          <SectionHeading
+            as="h3"
+            eyebrow="Good to Know"
+            title={
+              <>
+                Questions people ask <em>before ordering</em>
+              </>
+            }
+          />
+          <div className="grid md:grid-cols-2 gap-5 md:gap-6">
             {faqs.map((f) => (
               <div
                 key={f.q}
-                className="bg-white rounded-2xl border border-gray-100 p-5"
+                className="np-card p-6 md:p-8"
               >
-                <h4 className="font-semibold text-foreground mb-1.5">{f.q}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <div aria-hidden="true" className="mb-4 h-px w-10 bg-[#b8913a]/60" />
+                <h4 className="text-base md:text-[17px] font-semibold tracking-tight text-[#1b261b] mb-2.5">{f.q}</h4>
+                <p className="text-sm md:text-[15px] text-[#5f6b5c] leading-relaxed">
                   {f.a}
                 </p>
               </div>

@@ -50,36 +50,36 @@ export default function BilonaProcess() {
     <section
       id="how-its-made"
       aria-labelledby="bilona-heading"
-      className="py-12 md:py-16 md:px-15 bg-gray-50/80"
+      className="np-surface-dark np-on-dark np-grain py-16 md:py-24 px-4 sm:px-6 lg:px-10 overflow-hidden"
     >
-      <div className="container mx-auto px-4 max-w-5xl">
-        <div className="text-center mb-8 md:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary uppercase tracking-wider mb-4">
-            The bilona method
-          </div>
+      {/* soft golden halo behind the headline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#e2c47a]/10 blur-3xl"
+      />
+      <div className="relative container mx-auto max-w-6xl">
+        <div className="np-reveal text-center mb-12 md:mb-16">
+          <div className="np-eyebrow">The bilona method</div>
           <h2
             id="bilona-heading"
-            className="text-3xl md:text-5xl font-bold mb-3 md:mb-4"
+            className="np-display text-3xl sm:text-4xl md:text-5xl mb-4 md:mb-5"
           >
-            Why it costs <span className="text-gradient">what it costs</span>
+            Why it costs <em>what it costs</em>
           </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="np-lead max-w-2xl mx-auto">
             Most ghee is made by spinning cream out of milk in a centrifuge — fast
             and cheap. Bilona takes the long road, and there is no shortcut in it.
           </p>
         </div>
 
         {/* The three numbers that explain the price */}
-        <div className="grid grid-cols-3 gap-3 md:gap-4 mb-8 md:mb-10">
+        <div className="np-reveal grid grid-cols-3 border-y border-[#e2c47a]/20 divide-x divide-[#e2c47a]/20 mb-14 md:mb-20">
           {FACTS.map((f) => (
-            <div
-              key={f.label}
-              className="bg-white rounded-2xl border border-gray-100 p-4 md:p-5 text-center"
-            >
-              <div className="text-2xl md:text-4xl font-bold text-gradient mb-1 tabular-nums">
+            <div key={f.label} className="py-7 md:py-10 px-2 text-center">
+              <div className="np-numeral text-3xl sm:text-5xl md:text-6xl mb-2.5 tabular-nums">
                 {f.figure}
               </div>
-              <div className="text-[11px] md:text-sm text-muted-foreground leading-snug">
+              <div className="text-[10px] md:text-xs uppercase tracking-[0.18em] text-[#e9e1cc]/70 leading-snug max-w-[14rem] mx-auto">
                 {f.label}
               </div>
             </div>
@@ -87,26 +87,26 @@ export default function BilonaProcess() {
         </div>
 
         {/* Ordered list — the sequence is real information, not decoration */}
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ol className="relative">
           {STEPS.map((step, i) => {
             const Icon = BILONA_ICONS[i];
             return (
               <li
                 key={step.n}
-                className="bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-md hover:border-primary/30 transition-all duration-300"
+                className="np-reveal group grid grid-cols-[auto_1fr] md:grid-cols-12 gap-x-5 md:gap-x-10 gap-y-3 items-start py-7 md:py-9 border-b border-[#e2c47a]/15 first:border-t"
               >
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                    <Icon className="w-7 h-7" />
+                <span className="np-numeral md:col-span-2 text-3xl sm:text-4xl md:text-5xl tabular-nums transition-transform duration-500 group-hover:-translate-y-1">
+                  {step.n}
+                </span>
+                <div className="md:col-span-4 flex items-center gap-4 self-center">
+                  <div className="np-medallion np-medallion--dark w-12 h-12 md:w-14 md:h-14 transition-transform duration-500 group-hover:scale-110">
+                    <Icon className="w-6 h-6 md:w-7 md:h-7" />
                   </div>
-                  <span className="text-xs font-bold text-primary/40 tabular-nums">
-                    {step.n}
-                  </span>
+                  <h3 className="np-display text-xl md:text-2xl">
+                    {step.title}
+                  </h3>
                 </div>
-                <h3 className="text-base font-semibold text-foreground leading-snug mb-1.5">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="col-span-2 md:col-span-6 text-[15px] md:text-base text-[#e9e1cc]/70 leading-relaxed md:self-center">
                   {step.body}
                 </p>
               </li>
@@ -114,11 +114,8 @@ export default function BilonaProcess() {
           })}
         </ol>
 
-        <div className="text-center mt-8">
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary/90 transition shadow-sm"
-          >
+        <div className="np-reveal text-center mt-14 md:mt-20">
+          <Link href="/products" className="np-btn-gold">
             Shop the ghee
             <ArrowRight size={16} />
           </Link>

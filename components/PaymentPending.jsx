@@ -30,26 +30,31 @@ const PaymentPending = () => {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-yellow-500/5 to-background px-4 py-12">
-      <div className="text-center max-w-md mx-auto">
+    <div className="np-page np-page-offset np-grain overflow-hidden flex items-center justify-center px-4 pb-16 md:pb-24">
+      {/* soft golden halo behind the card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full blur-3xl bg-[#e2c47a]/25"
+      />
+      <div className="np-card relative w-full text-center max-w-lg mx-auto px-6 py-10 sm:px-10 sm:py-12">
         {/* ⏳ Pending Icon */}
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 200, damping: 15 }}
-          className="relative mx-auto w-32 h-32 mb-8"
+          className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 mb-8"
         >
           <motion.div
-            className="absolute inset-0 bg-yellow-500/20 rounded-full"
+            className="absolute inset-0 bg-[#e2c47a]/35 rounded-full"
             animate={{ scale: [1, 1.15, 1] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           />
-          <div className="relative w-full h-full bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center shadow-lg shadow-yellow-500/30">
+          <div className="relative w-full h-full bg-gradient-to-br from-[#f0d790] via-[#c9a148] to-[#8a6820] rounded-full flex items-center justify-center ring-1 ring-[#b8913a]/40 shadow-[0_24px_48px_-20px_rgba(138,104,32,0.75)]">
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
             >
-              <Clock className="w-16 h-16 text-white" />
+              <Clock className="w-12 h-12 sm:w-14 sm:h-14 text-[#fffdf8]" strokeWidth={1.6} />
             </motion.div>
           </div>
         </motion.div>
@@ -60,27 +65,28 @@ const PaymentPending = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <h1 className="text-3xl sm:text-4xl font-bold mb-3">
-            Payment Pending
+          <div className="np-eyebrow">Payment Status</div>
+          <h1 className="np-display text-3xl sm:text-4xl mb-4">
+            Payment <em>Pending</em>
           </h1>
-          <p className="text-lg text-gray-600 mb-2">
+          <p className="np-lead mb-2">
             Your payment is being processed
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[#5f6b5c]">
             Please wait while we confirm the transaction
           </p>
         </motion.div>
 
         {/* 🔄 Processing Status (NEW) */}
         <motion.div
-          className="mt-8 p-6 bg-yellow-500/10 border border-yellow-500/20 rounded-xl text-left"
+          className="np-panel mt-8 p-5 sm:p-6 text-left"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
           <div className="flex items-center gap-2 mb-4">
-            <Clock className="w-5 h-5 text-yellow-600" />
-            <span className="text-sm font-medium text-yellow-700">
+            <Clock className="w-4 h-4 text-[#8a6820]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a6820]">
               Checking payment status
             </span>
           </div>
@@ -89,12 +95,12 @@ const PaymentPending = () => {
             {steps.map((step, index) => (
               <motion.li
                 key={index}
-                className="flex items-center gap-2 text-gray-600"
+                className="flex items-center gap-2.5 text-[#526050]"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.6 + index * 0.2 }}
               >
-                <CheckCircle2 className="w-4 h-4 text-yellow-500" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#b8913a]" strokeWidth={1.8} />
                 {step}
               </motion.li>
             ))}
@@ -103,14 +109,14 @@ const PaymentPending = () => {
 
         {/* 🧾 Transaction Info */}
         <motion.div
-          className="mt-6 p-4 bg-gray-100 rounded-xl"
+          className="mt-4 rounded-[1.25rem] border border-[#b8913a]/20 bg-[#faf6ee] px-4 py-3.5"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
         >
-          <p className="text-sm text-gray-600">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b5a35]">
             Transaction ID:{" "}
-            <span className="font-mono font-medium text-black">
+            <span className="font-mono text-sm font-medium normal-case tracking-normal break-all text-[#1b261b]">
               TXN{Date.now().toString().slice(-8)}
             </span>
           </p>
@@ -125,7 +131,7 @@ const PaymentPending = () => {
         >
           <button
             onClick={() => navigate("/payment-pending")}
-            className="inline-flex items-center justify-center gap-2 bg-yellow-600 hover:bg-yellow-700 text-white py-3 px-6 rounded-lg font-medium transition"
+            className="np-btn-gold np-btn-sm justify-center cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh Status
@@ -133,7 +139,7 @@ const PaymentPending = () => {
 
           <Link
             href="/"
-            className="inline-flex text-black items-center justify-center gap-2 border border-gray-300 py-3 px-6 rounded-lg hover:bg-gray-100 transition"
+            className="np-btn-outline np-btn-sm justify-center"
           >
             <HomeIcon className="w-4 h-4" />
             Go to Home
@@ -142,7 +148,7 @@ const PaymentPending = () => {
 
         {/* ℹ️ Help */}
         <motion.p
-          className="mt-6 text-xs text-gray-500"
+          className="mt-6 text-xs leading-relaxed text-[#8a7a55]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}

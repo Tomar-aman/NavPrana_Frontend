@@ -28,10 +28,15 @@ export function InlineProductCard({ product, blog, placement = "inline_card" }) 
     <aside
       data-cta-placement={placement}
       aria-label="Featured product"
-      className="my-8 flex items-center gap-4 rounded-2xl border border-primary/20 bg-primary/5 p-4"
+      className="np-card relative my-10 md:my-12 flex items-center gap-4 sm:gap-5 overflow-hidden p-4 sm:p-5"
     >
+      {/* gold top accent */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#b8913a] to-transparent"
+      />
       {image && (
-        <div className="relative w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-white">
+        <div className="relative w-20 h-20 shrink-0 rounded-[1rem] overflow-hidden bg-[#f7f2e7] ring-1 ring-[#b8913a]/20">
           <Image
             src={image}
             alt={`${product.name} — pure bilona ghee by NavPrana Organics`}
@@ -42,26 +47,26 @@ export function InlineProductCard({ product, blog, placement = "inline_card" }) 
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a6820] mb-1.5">
           {copy.eyebrow}
         </p>
-        <p className="text-sm font-semibold leading-snug">{familyName(product)}</p>
-        <p className="text-xs text-muted-foreground mt-0.5">{copy.line}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-sm font-bold">
+        <p className="text-[15px] font-semibold leading-snug text-[#1b261b]">{familyName(product)}</p>
+        <p className="text-xs text-[#5f6b5c] leading-relaxed mt-0.5">{copy.line}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2">
+          <span className="text-base font-bold tracking-tight tabular-nums text-[#1b261b]">
             ₹{Math.round(Number(product.price))}
           </span>
           {save && (
             <>
-              <span className="text-xs text-muted-foreground line-through">₹{save.mrp}</span>
-              <span className="text-[11px] font-bold text-red-600 bg-red-50 px-1.5 py-0.5 rounded">
+              <span className="text-xs text-[#8a7a55] line-through">₹{save.mrp}</span>
+              <span className="np-badge">
                 {copy.ui.save} {save.pct}%
               </span>
             </>
           )}
           <Link
             href={href}
-            className="ml-auto inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary/90 transition"
+            className="ml-auto np-btn-primary np-btn-sm"
           >
             {copy.ui.shop} <ArrowRight size={12} />
           </Link>
@@ -132,20 +137,20 @@ export function StickyShopBar({ product, blog }) {
     <div
       data-cta-placement="sticky_bar"
       aria-hidden={!visible}
-      className={`fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-transform duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-40 bg-[linear-gradient(180deg,#13231a_0%,#0e1a13_100%)] border-t border-[#e2c47a]/30 shadow-[0_-18px_44px_-22px_rgba(18,32,26,0.65)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <div className="max-w-3xl mx-auto px-4 py-2.5 flex items-center gap-3">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2.5 sm:gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-primary truncate">{blogCtaCopy(blog).eyebrow}</p>
-          <p className="text-sm font-semibold truncate">{familyName(product)}</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e2c47a] truncate">{blogCtaCopy(blog).eyebrow}</p>
+          <p className="text-sm font-semibold text-[#f7f0de] truncate">{familyName(product)}</p>
+          <p className="text-xs text-[#e9e1cc]/70">
             ₹{Math.round(Number(product.price))}
             {savings(product) && (
               <>
-                {" "}<span className="line-through">₹{savings(product).mrp}</span>{" "}
-                <span className="font-bold text-red-600">{blogCtaCopy(blog).ui.save} {savings(product).pct}%</span>
+                {" "}<span className="line-through text-[#e9e1cc]/50">₹{savings(product).mrp}</span>{" "}
+                <span className="font-bold text-[#f0d790]">{blogCtaCopy(blog).ui.save} {savings(product).pct}%</span>
               </>
             )}
             {" "}· Free shipping above ₹{Math.round(pricing.free_shipping_threshold)}
@@ -154,7 +159,7 @@ export function StickyShopBar({ product, blog }) {
         <Link
           href={href}
           tabIndex={visible ? 0 : -1}
-          className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 transition"
+          className="shrink-0 np-btn-gold np-btn-sm gap-2 px-4 sm:px-[1.4rem]"
         >
           {blogCtaCopy(blog).ui.shop} <ArrowRight size={14} />
         </Link>
@@ -163,7 +168,7 @@ export function StickyShopBar({ product, blog }) {
           onClick={dismiss}
           tabIndex={visible ? 0 : -1}
           aria-label="Hide"
-          className="shrink-0 p-1.5 text-muted-foreground hover:text-foreground cursor-pointer"
+          className="shrink-0 -mr-2 p-3 rounded-full text-[#e9e1cc]/60 hover:text-[#f7f0de] hover:bg-white/5 transition-colors cursor-pointer"
         >
           <X size={16} />
         </button>

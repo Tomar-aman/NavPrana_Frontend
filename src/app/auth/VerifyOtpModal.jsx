@@ -85,37 +85,37 @@ const VerifyOtpModal = ({ isOpen, email, onClose, onVerify, onResend }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl w-full max-w-sm p-6 relative shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#12201a]/60 backdrop-blur-sm p-4">
+      <div className="np-modal w-full max-w-sm p-5 pt-8 sm:p-8 relative">
         {verifying && <NavPranaLoader />}
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition cursor-pointer"
+          className="absolute right-3 top-3 w-10 h-10 flex items-center justify-center rounded-full ring-1 ring-[#b8913a]/30 text-[#6b5a35] hover:text-[#1b261b] hover:bg-[#f3e6c2]/50 transition cursor-pointer"
         >
           <X size={18} />
         </button>
 
         {/* Icon */}
-        <div className="flex justify-center mb-4">
-          <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-            <ShieldCheck size={28} className="text-primary" />
+        <div className="flex justify-center mb-5">
+          <div className="np-medallion w-14 h-14">
+            <ShieldCheck size={24} strokeWidth={1.6} />
           </div>
         </div>
 
-        <h2 className="text-lg font-semibold text-center text-foreground mb-1">
-          Verify your email
+        <h2 className="np-display text-2xl text-center mb-2">
+          Verify your <em>email</em>
         </h2>
 
-        <p className="text-sm text-center text-muted-foreground mb-6">
+        <p className="text-sm text-center text-[#5f6b5c] leading-relaxed mb-6">
           We sent a 6-digit code to<br />
-          <span className="font-medium text-foreground">{email}</span>
+          <span className="font-semibold text-[#1b261b] break-all">{email}</span>
           <br />
-          <span className="text-xs">Can&apos;t find it? Check your spam folder.</span>
+          <span className="text-xs text-[#8a7a55]">Can&apos;t find it? Check your spam folder.</span>
         </p>
 
         {/* OTP Inputs */}
-        <div className="flex justify-center gap-2.5 mb-5" onPaste={handlePaste}>
+        <div className="flex justify-center gap-2 sm:gap-2.5 mb-6" onPaste={handlePaste}>
           {otp.map((digit, index) => (
             <input
               key={index}
@@ -126,17 +126,15 @@ const VerifyOtpModal = ({ isOpen, email, onClose, onVerify, onResend }) => {
               value={digit}
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
-              className="w-11 h-12 border border-gray-200 rounded-xl text-center text-lg font-semibold outline-none transition
-                focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="w-full max-w-11 min-w-0 h-12 sm:h-14 bg-[#fffdf8] border border-[#b8913a]/30 rounded-xl text-center text-lg font-semibold text-[#1b261b] tabular-nums outline-none transition
+                hover:border-[#b8913a]/50 focus:border-[#b8913a] focus:bg-white focus:ring-4 focus:ring-[#e2c47a]/30"
             />
           ))}
         </div>
 
         {/* Verify */}
         <button
-          className="w-full py-3 bg-primary text-primary-foreground rounded-xl text-sm font-medium
-            hover:bg-primary/90 transition flex items-center justify-center gap-2 cursor-pointer
-            disabled:opacity-70"
+          className="np-btn-primary np-btn-block cursor-pointer"
           onClick={handleVerify}
           disabled={otpString.length < 6 || verifying}
         >
@@ -144,15 +142,15 @@ const VerifyOtpModal = ({ isOpen, email, onClose, onVerify, onResend }) => {
         </button>
 
         {/* Resend OTP */}
-        <div className="text-center mt-4">
+        <div className="text-center mt-4 min-h-10 flex items-center justify-center">
           {cooldown > 0 ? (
-            <p className="text-xs text-muted-foreground">
-              Resend code in <span className="font-medium text-foreground">{cooldown}s</span>
+            <p className="text-xs text-[#8a7a55]">
+              Resend code in <span className="font-semibold text-[#1b261b] tabular-nums">{cooldown}s</span>
             </p>
           ) : (
             <button
               onClick={handleResend}
-              className="text-xs font-medium text-primary hover:text-primary/80 transition cursor-pointer"
+              className="min-h-10 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1b4d23] hover:text-[#8a6820] transition cursor-pointer"
             >
               Resend OTP
             </button>

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, Leaf, Award, Truck, ArrowRight } from "lucide-react";
+import { Check, Leaf, Award, Truck, ArrowRight } from "lucide-react";
 import { SITE_URL, getProducts, milkType, featuredImage } from "@/lib/site";
 import { generateSlug } from "@/utils/slug";
 import { fetchPricingServer } from "@/lib/pricing";
+import PageHero from "../../../components/premium/PageHero";
+import SectionHeading from "../../../components/premium/SectionHeading";
 
 /*
  * =============================================================================
@@ -204,298 +206,389 @@ export default async function Page() {
         />
       )}
 
-      <div className="min-h-screen bg-background mt-20">
-        <main className="container mx-auto px-4 md:px-15 py-10 max-w-4xl">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="text-xs md:text-sm text-muted-foreground mb-8">
-            <ol className="flex items-center gap-2.5">
-              <li>
-                <Link href="/" className="hover:text-primary transition">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-gray-300">/</li>
-              <li className="text-foreground font-semibold" aria-current="page">
-                A2 Desi Cow Ghee
-              </li>
-            </ol>
-          </nav>
-
-          {/* Hero */}
-          <header className="mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary uppercase tracking-wider mb-4">
-              <Leaf size={14} />
-              Bilona Method
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-[1.1]">
-              A2 Desi Cow Ghee, churned by hand
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Made from the milk of {BREED_LINE} kept on open grazing along the
-              Chambal river. Cultured overnight, hand-churned the next morning,
-              then slow-simmered in small batches at our unit in Morena, Madhya
-              Pradesh. One ingredient, and nothing else.
-            </p>
-
-            <div className="flex flex-wrap gap-2 mt-6">
+      <div className="np-page">
+        <main>
+          {/* Hero — breadcrumb, h1 and trust chips */}
+          <PageHero
+            tone="dark"
+            eyebrow="Bilona Method"
+            breadcrumbs={[
+              { label: "Home", href: "/" },
+              { label: "A2 Desi Cow Ghee" },
+            ]}
+            title={
+              <>
+                A2 Desi Cow Ghee, <em>churned by hand</em>
+              </>
+            }
+            lead={
+              <>
+                Made from the milk of {BREED_LINE} kept on open grazing along the
+                Chambal river. Cultured overnight, hand-churned the next morning,
+                then slow-simmered in small batches at our unit in Morena, Madhya
+                Pradesh. One ingredient, and nothing else.
+              </>
+            }
+          >
+            <div className="flex flex-wrap justify-center gap-2">
               {[
                 { icon: Leaf, label: "Grass-fed, indigenous breeds" },
                 { icon: Award, label: "FSSAI certified" },
                 { icon: Truck, label: `Free shipping above ₹${Math.round(pricing.free_shipping_threshold)}` },
               ].map((item) => (
-                <span
-                  key={item.label}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-medium"
-                >
-                  <item.icon size={13} />
+                <span key={item.label} className="np-chip">
+                  <item.icon size={13} className="text-[#e2c47a]" />
                   {item.label}
                 </span>
               ))}
             </div>
-          </header>
+          </PageHero>
 
           {/* Products — the conversion point, and real crawlable links */}
           {products.length > 0 && (
-            <section className="mb-14" aria-labelledby="buy">
-              <h2 id="buy" className="text-2xl md:text-3xl font-bold mb-5">
-                Buy A2 desi cow ghee
-              </h2>
-              <div className="grid sm:grid-cols-2 gap-5">
-                {products.map((product) => {
-                  const slug = generateSlug(product.name);
-                  const image = featuredImage(product);
-                  return (
-                    <div
-                      key={product.id}
-                      className="group relative bg-white rounded-2xl border border-gray-100 hover:border-gray-200 shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col"
-                    >
-                      {image && (
-                        <div className="relative w-full aspect-square bg-gray-50">
-                          <Image
-                            src={image}
-                            alt={`${product.name} — pure A2 desi cow bilona ghee`}
-                            fill
-                            sizes="(max-width: 640px) 100vw, 50vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
-                        </div>
-                      )}
-                      <div className="p-5 flex flex-col flex-1">
-                        <h3 className="text-lg font-semibold leading-tight mb-2">
-                          <Link
-                            href={`/products/${slug}`}
-                            className="hover:text-primary transition before:absolute before:inset-0 before:content-['']"
-                          >
-                            {product.name}
-                          </Link>
-                        </h3>
-                        <div className="flex items-baseline gap-2 mb-4">
-                          <span className="text-xl font-bold">₹{product.price}</span>
-                          {product.max_price &&
-                            Number(product.max_price) > Number(product.price) && (
-                              <span className="text-sm text-muted-foreground line-through">
-                                ₹{product.max_price}
+            <section
+              className="np-surface py-16 md:py-24 px-4 sm:px-6"
+              aria-labelledby="buy"
+            >
+              <div className="container mx-auto max-w-4xl">
+                <SectionHeading
+                  id="buy"
+                  eyebrow="Shop the jar"
+                  title={
+                    <>
+                      Buy <em>A2 desi cow ghee</em>
+                    </>
+                  }
+                />
+                <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
+                  {products.map((product) => {
+                    const slug = generateSlug(product.name);
+                    const image = featuredImage(product);
+                    return (
+                      <div
+                        key={product.id}
+                        className="group relative np-card np-card-hover overflow-hidden flex flex-col"
+                      >
+                        {image && (
+                          <div className="relative w-full aspect-square bg-[#f7f2e7] border-b border-[#b8913a]/15 overflow-hidden">
+                            <Image
+                              src={image}
+                              alt={`${product.name} — pure A2 desi cow bilona ghee`}
+                              fill
+                              sizes="(max-width: 640px) 100vw, 50vw"
+                              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                          </div>
+                        )}
+                        <div className="p-6 md:p-7 flex flex-col flex-1">
+                          <h3 className="np-display text-lg md:text-xl leading-tight mb-3">
+                            <Link
+                              href={`/products/${slug}`}
+                              className="transition-colors hover:text-[#8a6820] before:absolute before:inset-0 before:content-['']"
+                            >
+                              {product.name}
+                            </Link>
+                          </h3>
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 mb-5">
+                            <span className="np-numeral text-2xl tabular-nums">₹{product.price}</span>
+                            {product.max_price &&
+                              Number(product.max_price) > Number(product.price) && (
+                                <span className="text-sm text-[#8a7a55] line-through tabular-nums">
+                                  ₹{product.max_price}
+                                </span>
+                              )}
+                            {product.size && (
+                              <span className="np-chip ml-auto">
+                                {product.size}
                               </span>
                             )}
-                          {product.size && (
-                            <span className="text-xs text-muted-foreground ml-auto bg-gray-50 px-2 py-0.5 rounded">
-                              {product.size}
-                            </span>
-                          )}
+                          </div>
+                          <span className="np-link inline-flex self-start mt-auto">
+                            View details
+                            <ArrowRight size={13} />
+                          </span>
                         </div>
-                        <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                          View details
-                          <ArrowRight size={14} />
-                        </span>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             </section>
           )}
 
           {/* What A2 means */}
-          <section className="mb-12" aria-labelledby="what-a2">
-            <h2 id="what-a2" className="text-2xl md:text-3xl font-bold mb-4">
-              What &ldquo;A2&rdquo; actually means
-            </h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                Cow&apos;s milk carries beta-casein protein in one of two
-                variants, A1 or A2, depending on the animal&apos;s genetics.
-                Indigenous Indian breeds produce predominantly A2. Many of the
-                high-yield crossbred cattle that supply industrial dairy produce
-                A1 instead, because those breeds were selected for volume rather
-                than for what the milk carries.
-              </p>
-              <p>
-                A lot of people who find ordinary dairy heavy report that A2
-                sits easier on them. The research on why is still being argued
-                over, and we are not going to overstate it — what we can say is
-                that A2 is the milk Indian households cooked with for
-                generations, and it is the only milk we buy.
-              </p>
-              <p>
-                &ldquo;Desi&rdquo; is the other half of the label. It refers to
-                the breed being native rather than crossbred. A jar marked A2
-                desi cow ghee should mean both things: native breed, and milk
-                that carries A2 beta-casein.
-              </p>
+          <section
+            className="np-surface-alt np-grain py-16 md:py-24 px-4 sm:px-6"
+            aria-labelledby="what-a2"
+          >
+            <div className="container mx-auto max-w-6xl grid lg:grid-cols-12 gap-8 lg:gap-16">
+              <div className="lg:col-span-5">
+                <div className="np-eyebrow np-eyebrow--left">The milk</div>
+                <h2 id="what-a2" className="np-display text-3xl sm:text-4xl md:text-[2.75rem]">
+                  What <em>&ldquo;A2&rdquo;</em> actually means
+                </h2>
+              </div>
+              <div className="lg:col-span-7 np-prose lg:border-l lg:border-[#b8913a]/20 lg:pl-12">
+                <p>
+                  Cow&apos;s milk carries beta-casein protein in one of two
+                  variants, A1 or A2, depending on the animal&apos;s genetics.
+                  Indigenous Indian breeds produce predominantly A2. Many of the
+                  high-yield crossbred cattle that supply industrial dairy produce
+                  A1 instead, because those breeds were selected for volume rather
+                  than for what the milk carries.
+                </p>
+                <p>
+                  A lot of people who find ordinary dairy heavy report that A2
+                  sits easier on them. The research on why is still being argued
+                  over, and we are not going to overstate it — what we can say is
+                  that A2 is the milk Indian households cooked with for
+                  generations, and it is the only milk we buy.
+                </p>
+                <p className="mb-0">
+                  &ldquo;Desi&rdquo; is the other half of the label. It refers to
+                  the breed being native rather than crossbred. A jar marked A2
+                  desi cow ghee should mean both things: native breed, and milk
+                  that carries A2 beta-casein.
+                </p>
+              </div>
             </div>
           </section>
 
           {/* How it's made */}
-          <section className="mb-12" aria-labelledby="how-made">
-            <h2 id="how-made" className="text-2xl md:text-3xl font-bold mb-3">
-              How our bilona cow ghee is made
-            </h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              Roughly 30 litres of milk go into one litre of ghee, and the whole
-              cycle takes about four times as long as the industrial route. That
-              is the entire reason bilona ghee costs what it does.
-            </p>
-            <ol className="space-y-4">
-              {process.map((item, i) => (
-                <li
-                  key={item.step}
-                  className="flex gap-4 bg-white rounded-2xl border border-gray-100 p-5"
-                >
-                  <span className="shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm flex items-center justify-center">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">
-                      {item.step}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {item.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="text-sm text-muted-foreground leading-relaxed mt-5">
-              We buy from {FARM_LINE}, which is why batches are small and why
-              stock occasionally runs out rather than being topped up from
-              somewhere else.
-            </p>
+          <section
+            className="np-surface-dark np-on-dark np-grain py-16 md:py-24 px-4 sm:px-6 overflow-hidden"
+            aria-labelledby="how-made"
+          >
+            {/* soft golden halo behind the heading */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#e2c47a]/10 blur-3xl"
+            />
+            <div className="relative container mx-auto max-w-5xl">
+              <SectionHeading
+                id="how-made"
+                eyebrow="The bilona method"
+                title={
+                  <>
+                    How our <em>bilona cow ghee</em> is made
+                  </>
+                }
+                lead={
+                  <>
+                    Roughly 30 litres of milk go into one litre of ghee, and the whole
+                    cycle takes about four times as long as the industrial route. That
+                    is the entire reason bilona ghee costs what it does.
+                  </>
+                }
+              />
+              <ol className="border-t border-[#e2c47a]/15">
+                {process.map((item, i) => (
+                  <li
+                    key={item.step}
+                    className="group grid grid-cols-[auto_1fr] gap-x-5 md:gap-x-10 items-start py-7 md:py-9 border-b border-[#e2c47a]/15"
+                  >
+                    <span className="np-numeral w-9 md:w-14 text-4xl md:text-5xl tabular-nums transition-transform duration-500 group-hover:-translate-y-1">
+                      {i + 1}
+                    </span>
+                    <div className="md:grid md:grid-cols-12 md:gap-10 md:items-baseline">
+                      <h3 className="np-display text-xl md:text-2xl mb-2 md:mb-0 md:col-span-4">
+                        {item.step}
+                      </h3>
+                      <p className="md:col-span-8 text-[15px] md:text-base text-[#e9e1cc]/70 leading-relaxed">
+                        {item.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="text-sm md:text-[15px] text-[#e9e1cc]/60 leading-relaxed mt-10 text-center max-w-2xl mx-auto">
+                We buy from {FARM_LINE}, which is why batches are small and why
+                stock occasionally runs out rather than being topped up from
+                somewhere else.
+              </p>
+            </div>
           </section>
 
           {/* Cow vs buffalo */}
-          <section className="mb-12" aria-labelledby="cow-vs-buffalo">
-            <h2 id="cow-vs-buffalo" className="text-2xl md:text-3xl font-bold mb-4">
-              Cow ghee or buffalo ghee?
-            </h2>
-            <p className="text-muted-foreground leading-relaxed mb-5">
-              We make both, and we will not pretend one is simply better. They
-              behave differently in the pan and on the plate.
-            </p>
-            <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white">
-              <table className="w-full text-sm min-w-[32rem]">
-                <caption className="sr-only">
-                  A2 desi cow ghee compared with A2 buffalo bilona ghee
-                </caption>
-                <thead>
-                  <tr className="bg-gray-50 text-left">
-                    <th scope="col" className="px-4 py-3 font-semibold w-36">&nbsp;</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">A2 Desi Cow Ghee</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">A2 Buffalo Ghee</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ["Colour", "Deep golden", "Pale ivory, almost white"],
-                    ["Texture", "Softer, grainy when set", "Denser, firmer at room temperature"],
-                    ["Weight on the stomach", "Lighter, easier to digest", "Heavier, more sustaining"],
-                    ["Fat content", "Slightly lower; more carotene", "Higher; more calcium and phosphorus"],
-                    ["Cooks best", "Dal, roti, khichdi, rice", "Halwa, laddoo, sweets, deep frying"],
-                    ["Traditionally used for", "Daily cooking, ayurvedic preparations", "Strength, cold weather, festive food"],
-                  ].map(([label, cow, buffalo]) => (
-                    <tr key={label} className="border-t border-gray-100">
-                      <th scope="row" className="px-4 py-3 font-medium text-foreground align-top">
-                        {label}
-                      </th>
-                      <td className="px-4 py-3 text-muted-foreground align-top">{cow}</td>
-                      <td className="px-4 py-3 text-muted-foreground align-top">{buffalo}</td>
+          <section
+            className="np-surface py-16 md:py-24 px-4 sm:px-6"
+            aria-labelledby="cow-vs-buffalo"
+          >
+            <div className="container mx-auto max-w-4xl">
+              <SectionHeading
+                id="cow-vs-buffalo"
+                eyebrow="Side by side"
+                title={
+                  <>
+                    Cow ghee or <em>buffalo ghee</em>?
+                  </>
+                }
+                lead={
+                  <>
+                    We make both, and we will not pretend one is simply better. They
+                    behave differently in the pan and on the plate.
+                  </>
+                }
+              />
+              <div className="overflow-x-auto rounded-[1.1rem] shadow-[0_24px_50px_-34px_rgba(60,45,20,0.45)]">
+                <table className="np-table min-w-[32rem]">
+                  <caption className="sr-only">
+                    A2 desi cow ghee compared with A2 buffalo bilona ghee
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className="w-36">&nbsp;</th>
+                      <th scope="col">A2 Desi Cow Ghee</th>
+                      <th scope="col">A2 Buffalo Ghee</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["Colour", "Deep golden", "Pale ivory, almost white"],
+                      ["Texture", "Softer, grainy when set", "Denser, firmer at room temperature"],
+                      ["Weight on the stomach", "Lighter, easier to digest", "Heavier, more sustaining"],
+                      ["Fat content", "Slightly lower; more carotene", "Higher; more calcium and phosphorus"],
+                      ["Cooks best", "Dal, roti, khichdi, rice", "Halwa, laddoo, sweets, deep frying"],
+                      ["Traditionally used for", "Daily cooking, ayurvedic preparations", "Strength, cold weather, festive food"],
+                    ].map(([label, cow, buffalo]) => (
+                      <tr key={label}>
+                        <th
+                          scope="row"
+                          className="bg-[#f6efdf] text-[#1b261b] text-sm font-semibold normal-case tracking-normal align-top border-t border-[#b8913a]/15"
+                        >
+                          {label}
+                        </th>
+                        <td>{cow}</td>
+                        <td>{buffalo}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-sm text-[#526050] leading-relaxed mt-6 text-center">
+                Want the buffalo one instead?{" "}
+                <Link
+                  href="/products"
+                  className="text-[#1b3324] font-semibold underline decoration-[#b8913a]/60 underline-offset-4 hover:decoration-[#b8913a] transition-colors"
+                >
+                  See the full range
+                </Link>
+                , or read{" "}
+                <Link
+                  href="/bilona-ghee"
+                  className="text-[#1b3324] font-semibold underline decoration-[#b8913a]/60 underline-offset-4 hover:decoration-[#b8913a] transition-colors"
+                >
+                  how to choose pure bilona ghee
+                </Link>
+                .
+              </p>
             </div>
-            <p className="text-sm text-muted-foreground mt-4">
-              Want the buffalo one instead?{" "}
-              <Link href="/products" className="text-primary font-medium hover:underline">
-                See the full range
-              </Link>
-              , or read{" "}
-              <Link href="/bilona-ghee" className="text-primary font-medium hover:underline">
-                how to choose pure bilona ghee
-              </Link>
-              .
-            </p>
           </section>
 
           {/* Using it */}
-          <section className="mb-12" aria-labelledby="using">
-            <h2 id="using" className="text-2xl md:text-3xl font-bold mb-4">
-              Using it, and keeping it
-            </h2>
-            <ul className="space-y-3">
-              {[
-                "A spoon into hot dal or over rice just before serving — this is where cow ghee is at its best, and where the aroma actually comes through.",
-                "For tempering, let the ghee melt fully and shimmer before the seeds go in. It handles the heat; it just should not be smoking.",
-                "Brush it on rotis and parathas straight off the tawa rather than into the dough — you use less and taste more.",
-                "Store the jar closed, away from sunlight, and always use a dry spoon. Water is the only thing that spoils ghee.",
-                "No refrigeration needed. Unopened it keeps 12 months; opened, use within about 6 months while it is aromatic.",
-              ].map((line) => (
-                <li key={line} className="flex gap-3 text-muted-foreground leading-relaxed">
-                  <CheckCircle2 size={18} className="text-primary shrink-0 mt-1" />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
+          <section
+            className="np-surface-alt np-grain py-16 md:py-24 px-4 sm:px-6"
+            aria-labelledby="using"
+          >
+            <div className="container mx-auto max-w-6xl grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+              <div className="lg:col-span-5">
+                <div className="np-eyebrow np-eyebrow--left">In the kitchen</div>
+                <h2 id="using" className="np-display text-3xl sm:text-4xl md:text-[2.75rem]">
+                  Using it, and <em>keeping it</em>
+                </h2>
+              </div>
+              <ul className="lg:col-span-7 np-card px-5 sm:px-7 md:px-9 py-2">
+                {[
+                  "A spoon into hot dal or over rice just before serving — this is where cow ghee is at its best, and where the aroma actually comes through.",
+                  "For tempering, let the ghee melt fully and shimmer before the seeds go in. It handles the heat; it just should not be smoking.",
+                  "Brush it on rotis and parathas straight off the tawa rather than into the dough — you use less and taste more.",
+                  "Store the jar closed, away from sunlight, and always use a dry spoon. Water is the only thing that spoils ghee.",
+                  "No refrigeration needed. Unopened it keeps 12 months; opened, use within about 6 months while it is aromatic.",
+                ].map((line) => (
+                  <li
+                    key={line}
+                    className="flex gap-4 py-5 border-b border-[#b8913a]/15 last:border-b-0 text-[15px] text-[#526050] leading-relaxed"
+                  >
+                    <span aria-hidden="true" className="np-medallion w-8 h-8 mt-0.5">
+                      <Check size={14} strokeWidth={2} />
+                    </span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           {/* FAQ */}
-          <section className="mb-12" aria-labelledby="faq">
-            <h2 id="faq" className="text-2xl md:text-3xl font-bold mb-5">
-              A2 desi cow ghee: common questions
-            </h2>
-            <div className="space-y-4">
-              {faqs.map((f) => (
-                <div key={f.q} className="bg-white rounded-2xl border border-gray-100 p-5">
-                  <h3 className="font-semibold text-foreground mb-1.5">{f.q}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
-                </div>
-              ))}
+          <section
+            className="np-surface py-16 md:py-24 px-4 sm:px-6"
+            aria-labelledby="faq"
+          >
+            <div className="container mx-auto max-w-6xl grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+              <div className="lg:col-span-4 lg:sticky lg:top-32">
+                <div className="np-eyebrow np-eyebrow--left">Good to know</div>
+                <h2 id="faq" className="np-display text-3xl sm:text-4xl">
+                  A2 desi cow ghee: <em>common questions</em>
+                </h2>
+              </div>
+              <div className="lg:col-span-8 border-t border-[#b8913a]/25">
+                {faqs.map((f) => (
+                  <div
+                    key={f.q}
+                    className="flex gap-4 md:gap-5 py-6 md:py-7 border-b border-[#b8913a]/20"
+                  >
+                    <span aria-hidden="true" className="text-[#b8913a] text-xs leading-7 shrink-0">
+                      ✦
+                    </span>
+                    <div>
+                      <h3 className="text-base md:text-lg font-semibold text-[#1b261b] leading-snug tracking-[-0.01em] mb-2">
+                        {f.q}
+                      </h3>
+                      <p className="text-[15px] text-[#526050] leading-relaxed">{f.a}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
           {/* Related reading — pushes authority from the blog into this page */}
-          <section aria-labelledby="reading" className="mb-6">
-            <h2 id="reading" className="text-xl font-bold mb-4">
-              Read next
-            </h2>
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {relatedReading.map((post) => (
-                <li key={post.href}>
-                  <Link
-                    href={post.href}
-                    className="block bg-white rounded-xl border border-gray-100 p-4 text-sm font-medium hover:border-primary/40 hover:text-primary transition"
-                  >
-                    {post.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <div className="np-surface-alt np-grain py-16 md:py-24 px-4 sm:px-6">
+            <div className="container mx-auto max-w-4xl">
+              <section aria-labelledby="reading">
+                <div className="text-center mb-8 md:mb-10">
+                  <div className="np-eyebrow">From the journal</div>
+                  <h2 id="reading" className="np-display text-2xl md:text-3xl">
+                    Read next
+                  </h2>
+                </div>
+                <ul className="grid sm:grid-cols-2 gap-4 md:gap-5">
+                  {relatedReading.map((post) => (
+                    <li key={post.href}>
+                      <Link
+                        href={post.href}
+                        className="group np-card np-card-hover flex items-center justify-between gap-4 h-full p-5 md:p-6 text-[15px] font-semibold text-[#1b261b] leading-snug hover:text-[#1b3324]"
+                      >
+                        <span>{post.title}</span>
+                        <span
+                          aria-hidden="true"
+                          className="np-medallion w-9 h-9 transition-transform duration-300 group-hover:translate-x-0.5"
+                        >
+                          <ArrowRight size={14} />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-          <p className="text-xs text-muted-foreground leading-relaxed border-t border-gray-100 pt-5">
-            Nothing on this page is medical advice. Ghee is a food, and how much
-            of it suits you depends on your own diet and health — talk to a
-            doctor or dietitian for anything specific to you.
-          </p>
+              <p className="text-xs text-[#8a7a55] leading-relaxed border-t border-[#b8913a]/20 pt-6 mt-14 md:mt-16 text-center max-w-2xl mx-auto">
+                Nothing on this page is medical advice. Ghee is a food, and how much
+                of it suits you depends on your own diet and health — talk to a
+                doctor or dietitian for anything specific to you.
+              </p>
+            </div>
+          </div>
         </main>
       </div>
     </>

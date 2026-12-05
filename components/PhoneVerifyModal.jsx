@@ -91,24 +91,24 @@ const PhoneVerifyModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl w-full max-w-sm p-6 relative shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#12201a]/60 backdrop-blur-sm p-4">
+      <div className="np-modal w-full max-w-sm p-6 sm:p-7 relative">
         {loading && <NavPranaLoader />}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition cursor-pointer"
+          className="absolute right-3 top-3 w-10 h-10 rounded-full flex items-center justify-center text-[#8a7a55] ring-1 ring-[#b8913a]/30 hover:bg-[#f3e6c2]/50 hover:text-[#1b261b] transition-colors cursor-pointer"
         >
           <X size={18} />
         </button>
 
-        <div className="flex justify-center mb-4">
-          <div className="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center">
+        <div className="flex justify-center mb-5">
+          <div className="w-16 h-16 rounded-full bg-[#25D366]/10 ring-1 ring-[#25D366]/25 shadow-[0_12px_26px_-14px_rgba(37,211,102,0.7)] flex items-center justify-center">
             <WhatsAppIcon size={30} />
           </div>
         </div>
 
-        <h2 className="text-lg font-semibold text-center text-foreground mb-1">{title}</h2>
-        <p className="text-sm text-center text-muted-foreground mb-5">
+        <h2 className="np-display text-xl md:text-2xl text-center mb-2">{title}</h2>
+        <p className="text-sm text-center text-[#5f6b5c] leading-relaxed mb-6">
           {step === "phone" ? (
             description
           ) : (
@@ -117,7 +117,7 @@ const PhoneVerifyModal = ({
                 <WhatsAppIcon size={15} /> OTP sent on your WhatsApp
               </span>
               <br />
-              <span className="font-medium text-foreground">+91 {normalizePhone(phone)}</span>
+              <span className="font-semibold tabular-nums text-[#1b261b]">+91 {normalizePhone(phone)}</span>
             </>
           )}
         </p>
@@ -131,7 +131,7 @@ const PhoneVerifyModal = ({
             value={phone}
             onChange={(e) => setPhone(sanitizePhoneInput(e.target.value))}
             onKeyDown={(e) => e.key === "Enter" && sendCode()}
-            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="np-input py-3.5"
           />
         ) : (
           <input
@@ -144,32 +144,32 @@ const PhoneVerifyModal = ({
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
             onKeyDown={(e) => e.key === "Enter" && verify()}
-            className="w-full px-4 py-3 border border-gray-200 rounded-xl text-center text-lg font-semibold tracking-[0.4em] outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="np-input py-3.5 text-center text-lg font-semibold tabular-nums tracking-[0.4em]"
           />
         )}
 
-        {error && <p className="text-xs text-red-500 mt-2 text-center">{error}</p>}
+        {error && <p className="text-xs text-[#9f2d20] mt-2.5 text-center">{error}</p>}
 
         <button
           onClick={step === "phone" ? sendCode : verify}
           disabled={loading}
-          className="w-full mt-4 py-3 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:bg-primary/90 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+          className="np-btn-primary np-btn-block mt-5 cursor-pointer"
         >
           {step === "phone" ? "Send OTP" : "Verify"}
         </button>
 
         {step === "code" && (
-          <div className="flex justify-between text-xs mt-4">
+          <div className="flex items-center justify-between text-xs mt-3">
             <button
               onClick={() => { setStep("phone"); setError(""); }}
-              className="flex items-center gap-1 text-muted-foreground hover:text-foreground cursor-pointer"
+              className="flex items-center gap-1.5 min-h-10 text-[#5f6b5c] hover:text-[#1b261b] transition-colors cursor-pointer"
             >
               <ArrowLeft size={13} /> Change number
             </button>
             {cooldown > 0 ? (
-              <span className="text-muted-foreground">Resend in {cooldown}s</span>
+              <span className="tabular-nums text-[#8a7a55]">Resend in {cooldown}s</span>
             ) : (
-              <button onClick={sendCode} className="font-medium text-primary hover:text-primary/80 cursor-pointer">
+              <button onClick={sendCode} className="min-h-10 font-semibold text-[#1b4d23] underline decoration-[#b8913a]/60 underline-offset-4 hover:text-[#8a6820] transition-colors cursor-pointer">
                 Resend OTP
               </button>
             )}

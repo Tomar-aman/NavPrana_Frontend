@@ -6,16 +6,17 @@ import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { Gift, Tag, RefreshCw, Trophy, Lock, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
+import PageHero from "../../../components/premium/PageHero";
 
 const WHEEL_SECTORS = [
-  { id: "free_500ml", label: "Free Ghee 500ml", color: "#d97706", textColor: "#ffffff" }, // Amber
-  { id: "try_again", label: "Better Luck", color: "#f3f4f6", textColor: "#4b5563" },     // Light Gray
-  { id: "free_shipping", label: "Free Shipping", color: "#16a34a", textColor: "#ffffff" }, // Green
-  { id: "discount_50", label: "₹50 OFF", color: "#2563eb", textColor: "#ffffff" },        // Blue
-  { id: "discount_10", label: "10% OFF", color: "#7c3aed", textColor: "#ffffff" },        // Purple
-  { id: "try_again", label: "Try Again", color: "#e5e7eb", textColor: "#4b5563" },        // Gray
-  { id: "discount_100", label: "₹100 OFF", color: "#db2777", textColor: "#ffffff" },       // Pink
-  { id: "try_again", label: "Better Luck", color: "#f3f4f6", textColor: "#4b5563" },      // Light Gray
+  { id: "free_500ml", label: "Free Ghee 500ml", color: "#b8913a", textColor: "#12201a" }, // Gold
+  { id: "try_again", label: "Better Luck", color: "#faf6ee", textColor: "#6b5a35" },     // Cream
+  { id: "free_shipping", label: "Free Shipping", color: "#1b3324", textColor: "#f3e6c2" }, // Forest
+  { id: "discount_50", label: "₹50 OFF", color: "#8a6820", textColor: "#fffdf8" },        // Deep gold
+  { id: "discount_10", label: "10% OFF", color: "#2d6e2d", textColor: "#fffdf8" },        // Green
+  { id: "try_again", label: "Try Again", color: "#f2eadb", textColor: "#6b5a35" },        // Cream deep
+  { id: "discount_100", label: "₹100 OFF", color: "#12201a", textColor: "#f0d790" },       // Dark forest
+  { id: "try_again", label: "Better Luck", color: "#faf6ee", textColor: "#6b5a35" },      // Cream
 ];
 
 export default function SpinPage() {
@@ -101,21 +102,21 @@ export default function SpinPage() {
       // Outer golden border rim
       ctx.beginPath();
       ctx.arc(radius, radius, radius - 5, 0, 2 * Math.PI);
-      ctx.strokeStyle = "#fbbf24"; // amber-400
+      ctx.strokeStyle = "#b8913a"; // brand gold
       ctx.lineWidth = 10;
       ctx.stroke();
 
       // Center Pin Cap (Wheel hub)
       ctx.beginPath();
       ctx.arc(radius, radius, 18, 0, 2 * Math.PI);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#fffdf8";
       ctx.shadowColor = "rgba(0,0,0,0.2)";
       ctx.shadowBlur = 10;
       ctx.fill();
       
       ctx.beginPath();
       ctx.arc(radius, radius, 10, 0, 2 * Math.PI);
-      ctx.fillStyle = "#fbbf24";
+      ctx.fillStyle = "#b8913a";
       ctx.fill();
     };
 
@@ -211,72 +212,73 @@ export default function SpinPage() {
 
   return (
     <PrivateRoute>
-      <main className="min-h-screen bg-gray-50/50 pt-28 pb-16 px-4">
-        <div className="max-w-4xl mx-auto space-y-8">
-          
-          {/* Header section */}
-          <div className="text-center space-y-2">
-            <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight sm:text-4xl flex items-center justify-center gap-2">
-              Lucky Spin Wheel 🎡
-            </h1>
-            <p className="text-sm text-gray-500 max-w-md mx-auto">
-              Try your luck once a day to win a premium 500ml Bilona Ghee or other exclusive checkout coupons!
-            </p>
-          </div>
+      <main className="np-page">
+        <PageHero
+          tone="dark"
+          title={
+            <>
+              Lucky Spin <em>Wheel</em>
+            </>
+          }
+          lead="Try your luck once a day to win a premium 500ml Bilona Ghee or other exclusive checkout coupons!"
+        />
 
-          <div className="grid md:grid-cols-5 gap-8 items-center bg-white rounded-3xl border border-gray-100 shadow-sm p-6 md:p-8">
-            
+        <section className="np-surface px-4 sm:px-6 py-12 md:py-20">
+        <div className="max-w-5xl mx-auto space-y-8">
+
+          <div className="np-card grid md:grid-cols-5 gap-8 md:gap-10 items-center p-5 sm:p-6 md:p-10">
+
             {/* Left: Instructions / Status Info */}
             <div className="md:col-span-2 space-y-5">
-              <div className="bg-primary/5 rounded-2xl p-5 border border-primary/10 space-y-3">
-                <div className="flex items-center gap-2 text-primary font-bold text-sm">
-                  <Trophy size={16} />
+              <div className="np-panel p-5 md:p-6 space-y-4">
+                <div className="flex items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#8a6820]">
+                  <Trophy size={16} strokeWidth={1.7} />
                   Spin & Win Rewards
                 </div>
-                <ul className="text-xs text-gray-600 space-y-2">
-                  <li className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    <b>Jackpot:</b> Free Buffalo Bilona Ghee 500ml
+                <ul className="text-[13px] text-[#526050] leading-snug space-y-2.5">
+                  <li className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#b8913a] shrink-0" />
+                    <span><b className="font-semibold text-[#1b261b]">Jackpot:</b> Free Buffalo Bilona Ghee 500ml</span>
                   </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <li className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#b8913a] shrink-0" />
                     10% Off Your Entire Cart Order
                   </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <li className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#b8913a] shrink-0" />
                     ₹100 and ₹50 Instant Cash Off
                   </li>
-                  <li className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <li className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#b8913a] shrink-0" />
                     Waived delivery charges via Free Shipping
                   </li>
                 </ul>
               </div>
 
-              <div className="border border-gray-100 rounded-2xl p-5 space-y-3 bg-gray-50/50">
-                <div className="text-xs text-gray-400 font-semibold uppercase tracking-wider">Your Spin Status</div>
+              <div className="rounded-[1.25rem] border border-[#b8913a]/20 bg-[#fffdf8] p-5 space-y-3">
+                <div className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#8a7a55]">Your Spin Status</div>
                 {loading ? (
-                  <div className="h-6 bg-gray-200 rounded animate-pulse w-32" />
+                  <div className="h-6 bg-[#efe5cf] rounded-full animate-pulse w-32" />
                 ) : (
                   <div className="flex items-center gap-2">
                     {canSpin ? (
-                      <span className="h-2 w-2 rounded-full bg-green-500 animate-ping" />
+                      <span className="h-2 w-2 rounded-full bg-[#2d6e2d] animate-ping" />
                     ) : (
-                      <Lock size={14} className="text-amber-500" />
+                      <Lock size={14} className="text-[#8a6820]" />
                     )}
-                    <span className={`text-sm font-semibold ${canSpin ? "text-green-600" : "text-amber-600"}`}>
+                    <span className={`text-sm font-semibold ${canSpin ? "text-[#1b4d23]" : "text-[#8a6820]"}`}>
                       {canSpin ? "Ready to Spin!" : "Locked / Already Spun"}
                     </span>
                   </div>
                 )}
-                <p className="text-xs text-gray-500">{statusMessage}</p>
+                <p className="text-xs text-[#5f6b5c] leading-relaxed">{statusMessage}</p>
               </div>
 
               {canSpin ? (
                 <button
                   onClick={handleSpin}
                   disabled={spinning}
-                  className="w-full bg-primary text-white py-3 rounded-2xl font-semibold shadow-md hover:bg-primary/95 transition duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="np-btn-gold np-btn-block cursor-pointer"
                 >
                   <RefreshCw size={16} className={spinning ? "animate-spin" : ""} />
                   {spinning ? "Spinning..." : "Spin the Wheel!"}
@@ -284,7 +286,7 @@ export default function SpinPage() {
               ) : (
                 <button
                   disabled
-                  className="w-full bg-gray-100 text-gray-400 py-3 rounded-2xl font-semibold border border-gray-200 flex items-center justify-center gap-2 cursor-not-allowed"
+                  className="np-btn-outline np-btn-block px-4"
                 >
                   Already Spun Today
                 </button>
@@ -293,15 +295,18 @@ export default function SpinPage() {
 
             {/* Right: The Interactive Canvas Wheel */}
             <div className="md:col-span-3 flex flex-col items-center justify-center relative py-6">
-              
+
+              {/* soft gold glow behind the wheel */}
+              <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square rounded-full bg-[#e2c47a]/25 blur-3xl" />
+
               {/* Wheel Pointer arrow indicator at top */}
               <div className="absolute top-1 z-20 flex flex-col items-center">
-                <div className="w-6 h-6 bg-yellow-500 rounded-full border-2 border-white shadow flex items-center justify-center text-xs">⭐</div>
-                <div className="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[18px] border-t-yellow-500 -mt-1 drop-shadow" />
+                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#f0d790] via-[#c9a148] to-[#8a6820] border-2 border-[#fffdf8] shadow flex items-center justify-center text-[10px] text-[#12201a]">✦</div>
+                <div className="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[18px] border-t-[#b8913a] -mt-1 drop-shadow" />
               </div>
 
               {/* Wheel Container circle */}
-              <div className="relative rounded-full shadow-2xl p-2 border-8 border-gray-800 bg-gray-900">
+              <div className="relative rounded-full p-2 border-8 border-[#1b3324] bg-[#12201a] ring-1 ring-[#e2c47a]/45 shadow-[0_40px_80px_-30px_rgba(18,32,26,0.75)]">
                 <canvas
                   ref={canvasRef}
                   width={340}
@@ -314,48 +319,50 @@ export default function SpinPage() {
 
           {/* Winning modal popup */}
           {prizeModal && (
-            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-              <div className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full border border-gray-100 shadow-2xl space-y-6 text-center transform scale-100 transition-all">
-                <div className="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold animate-bounce">
-                  🎉
+            <div className="fixed inset-0 bg-[#12201a]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+              <div className="np-modal relative overflow-hidden p-6 md:p-8 max-w-md w-full space-y-6 text-center">
+                {/* gold top accent */}
+                <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8a6820] via-[#e2c47a] to-[#8a6820]" />
+                <div className="np-medallion w-16 h-16 mx-auto">
+                  <Gift size={26} strokeWidth={1.5} />
                 </div>
-                <div className="space-y-2">
-                  <h2 className="text-2xl font-extrabold text-gray-900">Congratulations!</h2>
-                  <p className="text-sm text-gray-500">
+                <div className="space-y-3">
+                  <h2 className="np-display text-3xl">Congratulations!</h2>
+                  <p className="text-sm text-[#5f6b5c] leading-relaxed">
                     You have successfully spun the wheel and won a premium prize:
                   </p>
-                  <div className="text-lg font-bold text-primary bg-primary/5 px-4 py-2 rounded-xl border border-primary/10 inline-block mt-1">
+                  <div className="text-base font-semibold text-[#1b4d23] bg-[#f3e6c2]/50 px-5 py-2 rounded-full border border-[#b8913a]/30 inline-block mt-1">
                     {prizeModal.name}
                   </div>
                 </div>
 
-                <div className="bg-gray-50 border border-gray-100 rounded-2xl p-4 space-y-2">
-                  <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">Your Coupon Code</div>
-                  <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl px-3 py-2 font-mono font-bold text-gray-800 text-sm">
-                    <span>{prizeModal.code}</span>
+                <div className="np-panel p-4 space-y-2.5">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a7a55]">Your Coupon Code</div>
+                  <div className="flex items-center justify-between gap-3 bg-[#fffdf8] border border-dashed border-[#b8913a]/60 rounded-xl pl-4 pr-1.5 py-1.5 font-semibold uppercase tracking-[0.16em] tabular-nums text-[#1b261b] text-sm">
+                    <span className="break-all text-left">{prizeModal.code}</span>
                     <button
                       onClick={() => {
                         navigator.clipboard.writeText(prizeModal.code);
                         toast.success("Coupon code copied!");
                       }}
-                      className="p-1.5 hover:bg-gray-50 rounded-lg text-primary cursor-pointer border border-gray-100 shadow-sm"
+                      className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full ring-1 ring-[#b8913a]/30 text-[#8a6820] hover:bg-[#f3e6c2]/60 transition cursor-pointer"
                       title="Copy code"
                     >
-                      <Copy size={13} />
+                      <Copy size={14} />
                     </button>
                   </div>
-                  <p className="text-[10px] text-gray-400 mt-1">
+                  <p className="text-[11px] text-[#8a7a55] leading-relaxed mt-1">
                     This coupon is unique to you and will expire in 7 days. Apply it on checkout.
                   </p>
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <button
                     onClick={() => {
                       setPrizeModal(null);
                       router.push("/profile");
                     }}
-                    className="flex-1 border border-gray-200 hover:bg-gray-50 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer text-gray-700"
+                    className="flex-1 np-btn-outline np-btn-sm justify-center px-4 cursor-pointer"
                   >
                     View My Coupons
                   </button>
@@ -364,7 +371,7 @@ export default function SpinPage() {
                       setPrizeModal(null);
                       router.push("/products");
                     }}
-                    className="flex-1 bg-primary text-white py-2.5 rounded-xl text-xs font-semibold hover:bg-primary/95 transition cursor-pointer"
+                    className="flex-1 np-btn-primary np-btn-sm justify-center px-4 cursor-pointer"
                   >
                     Shop Now & Redeem
                   </button>
@@ -376,6 +383,7 @@ export default function SpinPage() {
 
 
         </div>
+        </section>
       </main>
     </PrivateRoute>
   );

@@ -46,63 +46,63 @@ const ResetPasswordModal = ({ isOpen, email, onClose, onSubmit }) => {
         >
           {/* Backdrop */}
           <motion.div
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#12201a]/60 backdrop-blur-sm"
             onClick={onClose}
           />
 
           {/* Modal card */}
           <motion.div
-            className="relative w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-10"
+            className="np-modal relative w-full max-w-sm overflow-hidden z-10"
             initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
           >
             {/* Top accent bar */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-primary via-primary/70 to-primary/40" />
+            <div className="h-1 w-full bg-gradient-to-r from-[#8a6820] via-[#e2c47a] to-[#8a6820]" />
 
-            <div className="p-7">
+            <div className="p-6 pt-9 sm:p-8 sm:pt-10">
               {/* Close button */}
               <button
                 onClick={onClose}
-                className="absolute right-4 top-4 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-gray-100 transition-all"
+                className="absolute right-3 top-4 w-10 h-10 flex items-center justify-center rounded-full ring-1 ring-[#b8913a]/30 text-[#6b5a35] hover:text-[#1b261b] hover:bg-[#f3e6c2]/50 transition-all cursor-pointer"
               >
                 <X size={16} />
               </button>
 
               {/* Icon + title */}
-              <div className="text-center mb-6">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 mb-3">
-                  <ShieldCheck size={22} className="text-primary" />
+              <div className="text-center mb-7">
+                <div className="np-medallion w-12 h-12 mx-auto mb-4">
+                  <ShieldCheck size={20} strokeWidth={1.6} />
                 </div>
-                <h2 className="text-xl font-bold text-foreground tracking-tight">
-                  Reset Password
+                <h2 className="np-display text-2xl">
+                  Reset <em>Password</em>
                 </h2>
-                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                <p className="text-xs text-[#5f6b5c] mt-2 leading-relaxed">
                   Setting new password for{" "}
-                  <span className="font-semibold text-foreground">{email}</span>
+                  <span className="font-semibold text-[#1b261b] break-all">{email}</span>
                 </p>
               </div>
 
               <div className="space-y-4">
                 {/* New Password */}
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1.5 uppercase tracking-wide">
+                  <label className="np-label">
                     New Password
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8a7a55]" />
                     <input
                       type={showPassword ? "text" : "password"}
                       placeholder="Min. 8 characters"
-                      className="w-full pl-10 pr-10 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all bg-gray-50 focus:bg-white"
+                      className="np-input pl-10 pr-10"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                      className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-[#8a7a55] hover:text-[#1b261b] transition-colors"
                     >
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -111,17 +111,17 @@ const ResetPasswordModal = ({ isOpen, email, onClose, onSubmit }) => {
 
                 {/* Confirm Password */}
                 <div>
-                  <label className="block text-xs font-semibold text-foreground mb-1.5 uppercase tracking-wide">
+                  <label className="np-label">
                     Confirm Password
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8a7a55]" />
                     <input
                       type={showConfirm ? "text" : "password"}
                       placeholder="Re-enter your password"
-                      className={`w-full pl-10 pr-10 py-3 border rounded-xl text-sm focus:outline-none focus:ring-2 transition-all bg-gray-50 focus:bg-white ${confirmPassword && confirmPassword !== password
-                          ? "border-red-300 focus:ring-red-200 focus:border-red-400"
-                          : "border-gray-200 focus:ring-primary/40 focus:border-primary"
+                      className={`np-input pl-10 pr-10 ${confirmPassword && confirmPassword !== password
+                          ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]"
+                          : ""
                         }`}
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
@@ -130,13 +130,13 @@ const ResetPasswordModal = ({ isOpen, email, onClose, onSubmit }) => {
                     <button
                       type="button"
                       onClick={() => setShowConfirm(!showConfirm)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                      className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-[#8a7a55] hover:text-[#1b261b] transition-colors"
                     >
                       {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
                   </div>
                   {confirmPassword && confirmPassword !== password && (
-                    <p className="text-xs text-red-500 mt-1">Passwords do not match</p>
+                    <p className="text-xs text-[#9f2d20] mt-1.5">Passwords do not match</p>
                   )}
                 </div>
 
@@ -144,7 +144,7 @@ const ResetPasswordModal = ({ isOpen, email, onClose, onSubmit }) => {
                 <button
                   onClick={handleSubmit}
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary/90 active:scale-[0.98] transition-all disabled:opacity-60 disabled:cursor-not-allowed shadow-sm mt-1"
+                  className="np-btn-primary np-btn-block cursor-pointer mt-1"
                 >
                   {loading ? (
                     <span className="animate-pulse">Resetting...</span>

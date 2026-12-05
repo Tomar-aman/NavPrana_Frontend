@@ -69,10 +69,16 @@ const Footer = ({ products = [] }) => {
   ];
 
   return (
-    <footer className="bg-foreground text-white md:px-15">
+    <footer className="np-surface-dark np-on-dark np-grain relative overflow-hidden text-[#f3ecdd] md:px-15">
+      {/* gold hairline + soft halo where the page meets the footer */}
+      <div aria-hidden="true" className="np-rule absolute inset-x-0 top-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-[#e2c47a]/8 blur-3xl"
+      />
       {/* Main Content */}
-      <div className="container mx-auto px-4 py-10 md:py-8">
-        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8">
+      <div className="relative container mx-auto px-4 pt-14 pb-10 md:pt-20 md:pb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 md:gap-10">
           {/* Brand Section — 4 cols */}
           <div className="lg:col-span-3 space-y-6">
             <Link href="/">
@@ -84,7 +90,7 @@ const Footer = ({ products = [] }) => {
                 height={60}
               />
             </Link>
-            <p className="text-sm text-white/60 leading-relaxed max-w-xs">
+            <p className="text-sm text-[#e9e1cc]/65 leading-relaxed max-w-xs">
               Pure A2 bilona ghee from the Chambal valley — 100% pure desi ghee made
               using traditional Bilona methods passed down through generations. Buy ghee online from NavPrana.
             </p>
@@ -101,7 +107,7 @@ const Footer = ({ products = [] }) => {
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white/70 hover:bg-primary hover:text-white transition-all"
+                        className="w-10 h-10 rounded-full ring-1 ring-[#e2c47a]/30 flex items-center justify-center text-[#e2c47a] hover:bg-[#e2c47a] hover:text-[#12201a] hover:ring-[#e2c47a] transition-all duration-300"
                         aria-label={item.platform_name}
                       >
                         {Icon ? <Icon size={16} /> : null}
@@ -111,7 +117,7 @@ const Footer = ({ products = [] }) => {
                 : [Facebook, Instagram, Twitter, Youtube].map((Icon, idx) => (
                     <span
                       key={idx}
-                      className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white/30"
+                      className="w-10 h-10 rounded-full ring-1 ring-[#e2c47a]/15 flex items-center justify-center text-[#e2c47a]/30"
                     >
                       <Icon size={16} />
                     </span>
@@ -122,7 +128,7 @@ const Footer = ({ products = [] }) => {
           {/* Quick Links — 3 cols, links in two columns so nine of them do
               not stretch the footer */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
+            <h4 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e2c47a] mb-5">
               Quick Links
             </h4>
             <div className="grid grid-cols-2 gap-x-6 gap-y-2.5">
@@ -130,7 +136,7 @@ const Footer = ({ products = [] }) => {
                 <Link
                   key={idx}
                   href={link.path}
-                  className="block text-sm text-white/70 hover:text-primary transition"
+                  className="block text-sm text-[#e9e1cc]/70 hover:text-[#f0d790] transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -140,7 +146,7 @@ const Footer = ({ products = [] }) => {
 
           {/* Contact — 3 cols */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
+            <h4 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e2c47a] mb-5">
               Contact Us
             </h4>
             <div className="space-y-3.5">
@@ -148,10 +154,10 @@ const Footer = ({ products = [] }) => {
                 href="tel:+917509531811"
                 className="flex items-center gap-3 group"
               >
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition">
-                  <Phone size={14} className="text-primary" />
+                <div className="np-medallion np-medallion--dark w-9 h-9 transition group-hover:ring-[#e2c47a]">
+                  <Phone size={14} />
                 </div>
-                <span className="text-sm text-white/70 group-hover:text-white transition">
+                <span className="text-sm text-[#e9e1cc]/75 group-hover:text-[#f0d790] transition-colors">
                   +91 7509531811
                 </span>
               </a>
@@ -159,18 +165,18 @@ const Footer = ({ products = [] }) => {
                 href="mailto:support@navprana.com"
                 className="flex items-center gap-3 group"
               >
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition">
-                  <Mail size={14} className="text-primary" />
+                <div className="np-medallion np-medallion--dark w-9 h-9 transition group-hover:ring-[#e2c47a]">
+                  <Mail size={14} />
                 </div>
-                <span className="text-sm text-white/70 group-hover:text-white transition">
+                <span className="text-sm text-[#e9e1cc]/75 group-hover:text-[#f0d790] transition-colors">
                   support@navprana.com
                 </span>
               </a>
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin size={14} className="text-primary" />
+                <div className="np-medallion np-medallion--dark w-9 h-9 mt-0.5">
+                  <MapPin size={14} />
                 </div>
-                <span className="text-sm text-white/60 leading-relaxed">
+                <span className="text-sm text-[#e9e1cc]/65 leading-relaxed">
                   L-232, Old H.B Colony,
                   <br />
                   Morena, Madhya Pradesh,
@@ -183,10 +189,10 @@ const Footer = ({ products = [] }) => {
 
           {/* Newsletter — 3 cols */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
+            <h4 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e2c47a] mb-5">
               Stay Updated
             </h4>
-            <p className="text-sm text-white/60 mb-4">
+            <p className="text-sm text-[#e9e1cc]/65 mb-4">
               Subscribe for exclusive offers, health tips & recipes.
             </p>
             <div className="space-y-2.5">
@@ -224,7 +230,7 @@ const Footer = ({ products = [] }) => {
                     type="email"
                     autoComplete="email"
                     placeholder="Your email address"
-                    className="w-full pl-4 pr-12 py-3 rounded-xl bg-white/10 border border-white/10 text-sm text-white placeholder:text-white/40 outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition"
+                    className="w-full pl-5 pr-14 py-3.5 rounded-full bg-white/[0.04] border border-[#e2c47a]/25 text-sm text-[#f7f0de] placeholder:text-[#e9e1cc]/40 outline-none focus:border-[#e2c47a] focus:ring-2 focus:ring-[#e2c47a]/20 transition"
                     value={subscribeEmail}
                     onChange={(e) => setSubscribeEmail(e.target.value)}
                   />
@@ -232,14 +238,14 @@ const Footer = ({ products = [] }) => {
                     type="submit"
                     disabled={subscribing}
                     aria-label="Subscribe to the NavPrana newsletter"
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-primary flex items-center justify-center hover:bg-primary/90 transition cursor-pointer disabled:opacity-50"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-[#f0d790] via-[#c9a148] to-[#a7822f] flex items-center justify-center hover:brightness-110 transition cursor-pointer disabled:opacity-50"
                   >
-                    <ArrowRight size={14} className="text-white" />
+                    <ArrowRight size={15} className="text-[#12201a]" />
                   </button>
                   {subscribing && <NavPranaLoader />}
                 </form>
               </div>
-              <p className="text-[11px] text-white/40">
+              <p className="text-[11px] text-[#e9e1cc]/40">
                 We respect your privacy. Unsubscribe anytime.
               </p>
             </div>
@@ -250,9 +256,9 @@ const Footer = ({ products = [] }) => {
         {productLinks.length > 0 && (
           <nav
             aria-label="Shop our ghee"
-            className="mt-8 pt-6 border-t border-white/10"
+            className="mt-12 pt-8 border-t border-[#e2c47a]/15"
           >
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
+            <h4 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e2c47a] mb-5">
               Shop Our Ghee
             </h4>
             <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2.5">
@@ -260,7 +266,7 @@ const Footer = ({ products = [] }) => {
                 <li key={link.path}>
                   <Link
                     href={link.path}
-                    className="text-sm text-white/70 hover:text-primary transition"
+                    className="text-sm text-[#e9e1cc]/70 hover:text-[#f0d790] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -272,20 +278,20 @@ const Footer = ({ products = [] }) => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-[#e2c47a]/15">
         <div className="container mx-auto px-4 py-5">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3">
-            <p className="text-xs text-white/40">
+            <p className="text-[11px] tracking-wide text-[#e9e1cc]/45">
               © {new Date().getFullYear()} NavPrana Organics. All rights
-              reserved. Made with ❤️ for traditional food lovers.
+              reserved. Hand-churned in the Chambal valley.
             </p>
 
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
               {legalLinks.map((link, idx) => (
                 <Link
                   key={idx}
                   href={link.path}
-                  className="text-xs text-white/40 hover:text-white/70 transition"
+                  className="text-[11px] tracking-wide text-[#e9e1cc]/45 hover:text-[#f0d790] transition-colors"
                 >
                   {link.label}
                 </Link>

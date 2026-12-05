@@ -1,3 +1,5 @@
+import PageHero from "../../../components/premium/PageHero";
+
 export const metadata = {
   title: "Privacy Policy",
   description:
@@ -15,20 +17,29 @@ export const metadata = {
 
 const Page = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-accent/5 my-20">
-      <main className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-card/30 rounded-3xl p-8 md:p-12">
-            <div className="mb-8">
-              <p className="text-muted-foreground">
-                Last updated: January 26, 2026
-              </p>
-            </div>
+    <div className="np-page">
+      <PageHero
+        tone="light"
+        size="sm"
+        eyebrow="Your privacy"
+        title={
+          <>
+            Privacy <em>Policy</em>
+          </>
+        }
+      >
+        <p className="np-chip">
+          Last updated: January 26, 2026
+        </p>
+      </PageHero>
 
-            <div className="prose prose-lg max-w-none space-y-8">
+      <main className="np-surface px-4 sm:px-6 py-14 md:py-20">
+        <div className="max-w-3xl mx-auto">
+          <div className="np-card px-5 py-9 sm:px-10 sm:py-12 md:px-14 md:py-14">
+            <div className="np-prose divide-y divide-[#b8913a]/15 [&>section]:py-10 [&>section:first-child]:pt-0 [&>section:last-child]:pb-0 [&>section>*:last-child]:mb-0">
               <section>
-                <h2 className="text-2xl font-bold mb-4">Introduction</h2>
-                <p className="text-muted-foreground leading-relaxed">
+                <h2>Introduction</h2>
+                <p>
                   NavPrana Organics ("we," "our," or "us") respects your privacy
                   and is committed to protecting your personal information. This
                   Privacy Policy explains how we collect, use, disclose, and
@@ -38,17 +49,17 @@ const Page = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">
+                <h2>
                   Information We Collect
                 </h2>
-                <h3 className="text-xl font-semibold mb-3">
+                <h3>
                   Personal Information
                 </h3>
-                <p className="text-muted-foreground leading-relaxed mb-4">
+                <p>
                   We may collect personal information that you voluntarily
                   provide to us when you:
                 </p>
-                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                <ul>
                   <li>Register for an account</li>
                   <li>Make a purchase</li>
                   <li>Subscribe to our newsletter</li>
@@ -56,10 +67,10 @@ const Page = () => {
                   <li>Participate in surveys or promotions</li>
                 </ul>
 
-                <h3 className="text-xl font-semibold mb-3 mt-6">
+                <h3>
                   Types of Personal Information
                 </h3>
-                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                <ul>
                   <li>Name and contact information (email, phone, address)</li>
                   <li>
                     Payment information (processed securely through third-party
@@ -71,14 +82,14 @@ const Page = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">
+                <h2>
                   How We Use Your Information
                 </h2>
-                <p className="text-muted-foreground leading-relaxed mb-4">
+                <p>
                   We use the information we collect for various purposes,
                   including:
                 </p>
-                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                <ul>
                   <li>Processing and fulfilling your orders</li>
                   <li>Providing customer service and support</li>
                   <li>Sending you updates about your orders</li>
@@ -92,13 +103,13 @@ const Page = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">Information Sharing</h2>
-                <p className="text-muted-foreground leading-relaxed mb-4">
+                <h2>Information Sharing</h2>
+                <p>
                   We do not sell, trade, or rent your personal information to
                   third parties. We may share your information only in the
                   following circumstances:
                 </p>
-                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                <ul>
                   <li>
                     <strong>Service Providers:</strong> With trusted third
                     parties who assist us in operating our website and
@@ -116,8 +127,8 @@ const Page = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">Data Security</h2>
-                <p className="text-muted-foreground leading-relaxed">
+                <h2>Data Security</h2>
+                <p>
                   We implement appropriate technical and organizational security
                   measures to protect your personal information against
                   unauthorized access, alteration, disclosure, or destruction.
@@ -127,32 +138,32 @@ const Page = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">
+                <h2>
                   Cookies and Tracking
                 </h2>
-                <p className="text-muted-foreground leading-relaxed mb-4">
+                <p>
                   We use cookies and similar tracking technologies to enhance
                   your browsing experience. These technologies help us:
                 </p>
-                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                <ul>
                   <li>Remember your preferences and settings</li>
                   <li>Analyze website traffic and usage patterns</li>
                   <li>Provide personalized content and advertisements</li>
                   <li>Improve our website functionality</li>
                 </ul>
-                <p className="text-muted-foreground leading-relaxed mt-4">
+                <p>
                   You can control cookie settings through your browser
                   preferences.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">Your Rights</h2>
-                <p className="text-muted-foreground leading-relaxed mb-4">
+                <h2>Your Rights</h2>
+                <p>
                   You have the following rights regarding your personal
                   information:
                 </p>
-                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                <ul>
                   <li>
                     <strong>Access:</strong> Request access to your personal
                     information
@@ -177,8 +188,8 @@ const Page = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">Children's Privacy</h2>
-                <p className="text-muted-foreground leading-relaxed">
+                <h2>Children's Privacy</h2>
+                <p>
                   Our website is not intended for children under 13 years of
                   age. We do not knowingly collect personal information from
                   children under 13. If you are a parent or guardian and believe
@@ -188,10 +199,10 @@ const Page = () => {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">
+                <h2>
                   Changes to This Policy
                 </h2>
-                <p className="text-muted-foreground leading-relaxed">
+                <p>
                   We may update this Privacy Policy from time to time. We will
                   notify you of any changes by posting the new Privacy Policy on
                   this Page and updating the "Last updated" date. Your continued

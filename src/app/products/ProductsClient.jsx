@@ -2,6 +2,8 @@
 
 import { Leaf, Award, Heart } from "lucide-react";
 import ProductCard from "../../../components/ProductCard";
+import PageHero from "../../../components/premium/PageHero";
+import SectionHeading from "../../../components/premium/SectionHeading";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "@/redux/features/product";
 import { useEffect } from "react";
@@ -74,94 +76,94 @@ const ProductsClient = ({ initialProducts = [] }) => {
   };
 
   return (
-    <div className="min-h-screen bg-background mt-20">
-      <main className="container mx-auto px-4 py-8 md:px-15">
-        {/* Header */}
-        <section className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary uppercase tracking-wider mb-3">
-            <Leaf size={14} />
-            Our Collection
-          </div>
-          <h1 className="text-3xl md:text-5xl font-bold mb-3">
-            Buy Pure A2 Desi{" "}
-            <span className="text-gradient">Cow &amp; Buffalo Bilona Ghee</span>
-          </h1>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-5">
-            Four sizes across two milk types — A2 desi cow ghee from indigenous
-            breeds, and A2 buffalo ghee from native breed buffaloes. Every jar is
-            hand-churned using the traditional bilona method in the Chambal
-            valley of Madhya Pradesh.
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {[
-              { icon: Leaf, label: "100% Natural" },
-              { icon: Award, label: "Premium Quality" },
-              { icon: Heart, label: "Made with Love" },
-            ].map((item, idx) => (
-              <span
-                key={idx}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gray-100 text-gray-600 text-xs font-medium"
-              >
-                <item.icon size={13} />
-                {item.label}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* Products Grid */}
-        <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              size="sm"
-              isInCart={cartItems.some((item) => item.product === product.id)}
-              onAddToCart={handleAddToCart}
-              onBuyNow={handleBuyNow}
-            />
+    <div className="np-page">
+      {/* Header */}
+      <PageHero
+        tone="dark"
+        eyebrow="Our Collection"
+        title={
+          <>
+            Buy Pure A2 Desi <em>Cow &amp; Buffalo Bilona Ghee</em>
+          </>
+        }
+        lead="Four sizes across two milk types — A2 desi cow ghee from indigenous breeds, and A2 buffalo ghee from native breed buffaloes. Every jar is hand-churned using the traditional bilona method in the Chambal valley of Madhya Pradesh."
+      >
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            { icon: Leaf, label: "100% Natural" },
+            { icon: Award, label: "Premium Quality" },
+            { icon: Heart, label: "Made with Love" },
+          ].map((item, idx) => (
+            <span key={idx} className="np-chip">
+              <item.icon size={13} strokeWidth={1.8} />
+              {item.label}
+            </span>
           ))}
-        </section>
+        </div>
+      </PageHero>
+
+      <main>
+        {/* Products Grid */}
+        <div className="np-surface py-14 md:py-20 px-4 sm:px-6">
+          <section className="container mx-auto max-w-6xl grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+            {products.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                size="sm"
+                isInCart={cartItems.some((item) => item.product === product.id)}
+                onAddToCart={handleAddToCart}
+                onBuyNow={handleBuyNow}
+              />
+            ))}
+          </section>
+        </div>
 
         {/* Why Choose */}
-        <section className="bg-white rounded-2xl border border-gray-100 p-6 md:p-8">
-          <h3 className="text-xl font-bold text-center mb-6">
-            Why Choose Our Ghee?
-          </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Leaf,
-                title: "100% Natural",
-                desc: "No chemicals, preservatives, or artificial additives. Pure nature in every drop.",
-                color: "bg-green-50",
-                iconColor: "text-green-600",
-              },
-              {
-                icon: Award,
-                title: "Traditional Methods",
-                desc: "Crafted using age-old bilona method for authentic taste and maximum nutrition.",
-                color: "bg-amber-50",
-                iconColor: "text-amber-600",
-              },
-              {
-                icon: Heart,
-                title: "Made with Love",
-                desc: "Each batch is prepared with care and dedication by our skilled artisans.",
-                color: "bg-red-50",
-                iconColor: "text-red-500",
-              },
-            ].map((item, idx) => (
-              <div key={idx} className="text-center">
+        <section className="np-surface-dark np-on-dark np-grain overflow-hidden py-16 md:py-24 px-4 sm:px-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#e2c47a]/10 blur-3xl"
+          />
+          <div className="relative container mx-auto max-w-6xl">
+            <SectionHeading
+              eyebrow="The NavPrana Promise"
+              title={
+                <>
+                  Why Choose <em>Our Ghee?</em>
+                </>
+              }
+            />
+            <div className="grid md:grid-cols-3 gap-5 md:gap-6">
+              {[
+                {
+                  icon: Leaf,
+                  title: "100% Natural",
+                  desc: "No chemicals, preservatives, or artificial additives. Pure nature in every drop.",
+                },
+                {
+                  icon: Award,
+                  title: "Traditional Methods",
+                  desc: "Crafted using age-old bilona method for authentic taste and maximum nutrition.",
+                },
+                {
+                  icon: Heart,
+                  title: "Made with Love",
+                  desc: "Each batch is prepared with care and dedication by our skilled artisans.",
+                },
+              ].map((item, idx) => (
                 <div
-                  className={`w-12 h-12 ${item.color} rounded-xl flex items-center justify-center mx-auto mb-3`}
+                  key={idx}
+                  className="np-glass p-7 md:p-8 text-center flex flex-col items-center"
                 >
-                  <item.icon className={`h-5 w-5 ${item.iconColor}`} />
+                  <div className="np-medallion np-medallion--dark w-14 h-14 mb-5">
+                    <item.icon className="h-5 w-5" strokeWidth={1.6} />
+                  </div>
+                  <h3 className="np-display text-lg md:text-xl mb-2.5">{item.title}</h3>
+                  <p className="text-sm text-[#e9e1cc]/70 leading-relaxed">{item.desc}</p>
                 </div>
-                <h4 className="text-sm font-semibold mb-1">{item.title}</h4>
-                <p className="text-xs text-muted-foreground">{item.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
       </main>

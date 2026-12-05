@@ -11,7 +11,14 @@ import { useDispatch } from "react-redux";
 import { loginUser, signupUser } from "@/redux/features/authSlice";
 import { setUserData, trackCompleteRegistration } from "@/lib/meta-pixel";
 import { normalizePhone } from "@/lib/validators";
-import { Leaf } from "lucide-react";
+import { Leaf, Sparkles, MapPin, ShieldCheck } from "lucide-react";
+
+// Decorative brand notes for the dark panel beside the form (desktop only).
+const BRAND_FACTS = [
+  { icon: Sparkles, text: "Hand-churned bilona" },
+  { icon: MapPin, text: "A2 milk, Chambal valley" },
+  { icon: ShieldCheck, text: "FSSAI certified" },
+];
 
 // Shared auth form — used by both /signin and /signup pages
 const AuthForm = ({ initialTab = "signin" }) => {
@@ -146,29 +153,71 @@ const AuthForm = ({ initialTab = "signin" }) => {
   };
 
   return (
-    <div className="flex flex-col">
-      <main className="flex-1 flex items-center justify-center pt-32 pb-20 px-4">
-        <div className="w-full max-w-md">
+    <div className="np-page np-page-offset flex flex-col">
+      {/* soft gold glow at the top of the page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(900px_420px_at_50%_0%,rgba(226,196,122,0.25),transparent_70%)]"
+      />
+      <main className="relative flex-1 flex items-center justify-center pb-20 md:pb-28 px-4 sm:px-6">
+        <div className="w-full max-w-md lg:max-w-5xl xl:max-w-6xl grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 xl:gap-x-14">
 
-          {/* Brand */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 mb-3">
-              <Leaf size={24} className="text-primary" />
-            </div>
-            <h1 className="text-2xl font-bold text-foreground">NavPrana</h1>
-            <p className="text-sm text-muted-foreground mt-1">Pure wellness, naturally delivered</p>
+          {/* Dark forest panel behind the brand block — desktop only */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-2 np-surface-dark np-grain overflow-hidden rounded-[2rem] shadow-[0_40px_90px_-40px_rgba(18,32,26,0.7)]"
+          >
+            <div className="pointer-events-none absolute -top-40 -left-24 w-[560px] h-[420px] rounded-full bg-[#e2c47a]/12 blur-3xl" />
+            <div className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-[#e2c47a]/15" />
           </div>
 
+          {/* Brand */}
+          <div className="relative z-10 text-center lg:text-left lg:col-start-1 lg:row-start-1 lg:px-12 lg:pt-14 xl:px-16 xl:pt-16">
+            <div className="np-medallion w-12 h-12 mx-auto mb-4 lg:hidden">
+              <Leaf size={20} strokeWidth={1.6} />
+            </div>
+            <div className="np-eyebrow hidden lg:inline-flex lg:text-[#e2c47a] lg:after:hidden">
+              Pure • Natural • Trusted
+            </div>
+            <h1 className="np-display text-3xl sm:text-4xl lg:text-6xl xl:text-7xl lg:text-[#f7f0de] lg:[&_em]:bg-[linear-gradient(100deg,#fae7b2_0%,#d9b25a_50%,#f7e09e_100%)]">
+              Nav<em>Prana</em>
+            </h1>
+            <div aria-hidden="true" className="np-ornament hidden lg:flex justify-start my-7">
+              ✦
+            </div>
+            <p className="text-sm text-[#5f6b5c] mt-2 lg:mt-0 lg:max-w-sm lg:text-lg lg:leading-relaxed lg:text-[#efe6d0]/80">
+              Pure wellness, naturally delivered
+            </p>
+          </div>
+
+          {/* Brand facts — desktop only */}
+          <ul className="hidden lg:block relative z-10 lg:col-start-1 lg:row-start-2 self-end max-w-md px-12 pt-10 pb-14 xl:px-16 xl:pb-16">
+            {BRAND_FACTS.map(({ icon: Icon, text }) => (
+              <li
+                key={text}
+                className="flex items-center gap-4 py-4 border-t border-[#e2c47a]/15 last:border-b"
+              >
+                <span className="np-medallion np-medallion--dark w-10 h-10">
+                  <Icon size={16} strokeWidth={1.6} />
+                </span>
+                <span className="text-[15px] font-medium text-[#f3ecdd]">{text}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* Form */}
+          <div className="w-full lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center lg:py-6">
+
           {/* Tabs */}
-          <div className="bg-gray-100 rounded-xl p-1 mb-6">
+          <div className="rounded-full border border-[#b8913a]/25 bg-[#fffdf8]/80 p-1 mb-6 shadow-[0_14px_30px_-24px_rgba(60,45,20,0.5)]">
             <div className="grid grid-cols-2 gap-1">
               {["signin", "signup"].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => handleTabChange(tab)}
-                  className={`relative py-2.5 text-sm font-medium rounded-lg transition-all cursor-pointer ${activeTab === tab
-                      ? "bg-white text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
+                  className={`np-tab relative w-full min-h-11 cursor-pointer ${activeTab === tab
+                      ? "is-active"
+                      : ""
                     }`}
                 >
                   {tab === "signin" ? "Sign In" : "Sign Up"}
@@ -229,13 +278,14 @@ const AuthForm = ({ initialTab = "signin" }) => {
                     setSigninMode("otp");
                     handleTabChange("signin");
                   }}
-                  className="w-full mt-3 text-center text-xs font-medium text-primary hover:text-primary/80 transition cursor-pointer"
+                  className="w-full mt-4 min-h-10 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1b4d23] hover:text-[#8a6820] transition cursor-pointer"
                 >
                   Sign up with phone number instead
                 </button>
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
         </div>
       </main>
     </div>

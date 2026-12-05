@@ -111,27 +111,29 @@ const SignupForm = memo(
     };
 
     return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-1">Create account</h2>
-        <p className="text-sm text-muted-foreground mb-6">
+      <div className="np-card relative p-6 sm:p-8">
+        {/* gold hairline accent */}
+        <div aria-hidden="true" className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#b8913a]/70 to-transparent" />
+        <h2 className="np-display text-2xl sm:text-[1.75rem] mb-2">Create <em>account</em></h2>
+        <p className="text-sm text-[#5f6b5c] mb-7">
           Join us to start your wellness journey
         </p>
 
         <div className="space-y-4">
           {/* First & Last Name */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-3">
             {/* First Name */}
             <div>
-              <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+              <label className="np-label">
                 First Name
               </label>
               <div className="relative">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-                  <User size={15} className="text-gray-500" />
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+                  <User size={15} className="text-[#8a6820]" />
                 </div>
                 <input
                   type="text"
-                  className={`w-full pl-14 pr-3 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${allErrors.firstName ? "border-red-400" : "border-gray-200"
+                  className={`np-input pl-14 pr-3 ${allErrors.firstName ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
                     }`}
                   placeholder="First name"
                   value={form.firstName}
@@ -143,23 +145,23 @@ const SignupForm = memo(
                 />
               </div>
               {allErrors.firstName && (
-                <p className="text-xs text-red-500 mt-1">{allErrors.firstName}</p>
+                <p className="text-xs text-[#9f2d20] mt-1.5">{allErrors.firstName}</p>
               )}
             </div>
 
             {/* Last Name */}
             <div>
-              <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+              <label className="np-label">
                 Last Name
               </label>
               <div className="relative">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-                  <User size={15} className="text-gray-500" />
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+                  <User size={15} className="text-[#8a6820]" />
                 </div>
                 <input
                   type="text"
                   placeholder="Last name"
-                  className={`w-full pl-14 pr-3 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${allErrors.lastName ? "border-red-400" : "border-gray-200"
+                  className={`np-input pl-14 pr-3 ${allErrors.lastName ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
                     }`}
                   value={form.lastName}
                   onBlur={() => markTouched("lastName")}
@@ -170,24 +172,24 @@ const SignupForm = memo(
                 />
               </div>
               {allErrors.lastName && (
-                <p className="text-xs text-red-500 mt-1">{allErrors.lastName}</p>
+                <p className="text-xs text-[#9f2d20] mt-1.5">{allErrors.lastName}</p>
               )}
             </div>
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+            <label className="np-label">
               Email
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-                <Mail size={15} className="text-gray-500" />
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+                <Mail size={15} className="text-[#8a6820]" />
               </div>
               <input
                 type="email"
                 placeholder="you@example.com"
-                className={`w-full pl-14 pr-4 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${allErrors.email ? "border-red-400" : "border-gray-200"
+                className={`np-input pl-14 pr-4 ${allErrors.email ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
                   }`}
                 value={form.email}
                 onBlur={handleEmailBlur}
@@ -198,18 +200,18 @@ const SignupForm = memo(
               />
             </div>
             {allErrors.email && (
-              <p className="text-xs text-red-500 mt-1">{allErrors.email}</p>
+              <p className="text-xs text-[#9f2d20] mt-1.5">{allErrors.email}</p>
             )}
           </div>
 
           {/* Phone */}
           <div>
-            <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+            <label className="np-label">
               Phone Number
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-                <Phone size={15} className="text-gray-500" />
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+                <Phone size={15} className="text-[#8a6820]" />
               </div>
               <input
                 placeholder="10-digit mobile number"
@@ -218,7 +220,7 @@ const SignupForm = memo(
                 // Wide enough for a country code typed in full ("+91 0987…");
                 // handlePhoneBlur strips it back to ten digits on the way out.
                 maxLength={14}
-                className={`w-full pl-14 pr-4 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${allErrors.phone ? "border-red-400" : "border-gray-200"
+                className={`np-input pl-14 pr-4 ${allErrors.phone ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
                   }`}
                 value={form.phone}
                 onBlur={handlePhoneBlur}
@@ -233,23 +235,23 @@ const SignupForm = memo(
               />
             </div>
             {allErrors.phone && (
-              <p className="text-xs text-red-500 mt-1">{allErrors.phone}</p>
+              <p className="text-xs text-[#9f2d20] mt-1.5">{allErrors.phone}</p>
             )}
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-[11px] font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+            <label className="np-label">
               Password
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center">
-                <Lock size={15} className="text-gray-500" />
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f6ecd2] ring-1 ring-[#b8913a]/25 flex items-center justify-center">
+                <Lock size={15} className="text-[#8a6820]" />
               </div>
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Minimum 8 characters"
-                className={`w-full pl-14 pr-12 py-3 border rounded-xl text-sm outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary ${allErrors.password ? "border-red-400" : "border-gray-200"
+                className={`np-input pl-14 pr-12 ${allErrors.password ? "border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
                   }`}
                 value={form.password}
                 onBlur={() => markTouched("password")}
@@ -261,7 +263,7 @@ const SignupForm = memo(
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 transition"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full text-[#8a7a55] hover:text-[#1b261b] transition"
               >
                 {showPassword ? (
                   <EyeOff size={16} />
@@ -271,7 +273,7 @@ const SignupForm = memo(
               </button>
             </div>
             {allErrors.password && (
-              <p className="text-xs text-red-500 mt-1">{allErrors.password}</p>
+              <p className="text-xs text-[#9f2d20] mt-1.5">{allErrors.password}</p>
             )}
           </div>
 
@@ -279,9 +281,7 @@ const SignupForm = memo(
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-primary text-primary-foreground
-              flex items-center justify-center gap-2 text-sm
-              disabled:opacity-70 hover:bg-primary/90 transition font-medium cursor-pointer shadow-sm"
+            className="np-btn-primary np-btn-block cursor-pointer"
           >
             {loading ? (
               <>
@@ -298,13 +298,13 @@ const SignupForm = memo(
           {/* Google Sign-In */}
           <GoogleSignInButton />
 
-          <p className="text-xs text-center text-muted-foreground">
+          <p className="text-xs text-center text-[#5f6b5c] leading-relaxed">
             By signing up, you agree to our{" "}
-            <Link href="/terms-of-service" className="text-primary hover:underline">
+            <Link href="/terms-of-service" className="font-medium text-[#1b4d23] underline decoration-[#b8913a]/60 underline-offset-[3px] hover:text-[#8a6820] hover:decoration-current">
               Terms
             </Link>{" "}
             &{" "}
-            <Link href="/privacy-policy" className="text-primary hover:underline">
+            <Link href="/privacy-policy" className="font-medium text-[#1b4d23] underline decoration-[#b8913a]/60 underline-offset-[3px] hover:text-[#8a6820] hover:decoration-current">
               Privacy Policy
             </Link>
           </p>

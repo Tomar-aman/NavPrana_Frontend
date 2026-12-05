@@ -62,19 +62,20 @@ const GoogleSignInButton = () => {
   return (
     <div className="w-full">
       {/* Divider */}
-      <div className="flex items-center gap-3 my-4">
-        <div className="flex-1 h-px bg-gray-200" />
-        <span className="text-xs text-muted-foreground font-medium">or continue with</span>
-        <div className="flex-1 h-px bg-gray-200" />
+      <div className="flex items-center gap-3 my-5">
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent to-[#b8913a]/40" />
+        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a7a55]">or continue with</span>
+        <div className="flex-1 h-px bg-gradient-to-l from-transparent to-[#b8913a]/40" />
       </div>
 
       {/* Google button */}
       <button
         type="button"
         onClick={handleClick}
-        className="w-full flex items-center justify-center gap-3 py-3 px-4
-          border border-gray-200 rounded-xl bg-white text-foreground
-          hover:bg-gray-50 hover:border-gray-300 transition-all text-sm font-medium cursor-pointer"
+        className="w-full min-h-12 flex items-center justify-center gap-3 py-3 px-5
+          rounded-full border border-[#b8913a]/35 bg-[#fffdf8] text-[#1b261b]
+          shadow-[0_12px_26px_-20px_rgba(60,45,20,0.55)]
+          hover:border-[#b8913a]/70 hover:bg-white transition-all text-[0.74rem] font-semibold uppercase tracking-[0.18em] cursor-pointer"
       >
         <svg viewBox="0 0 24 24" width="18" height="18">
           <path

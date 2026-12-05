@@ -84,6 +84,32 @@ export async function getBlogList({ revalidate = 3600 } = {}) {
 }
 
 /**
+ * Fetch active Instagram reels for server rendering on the homepage.
+ *
+ * Server-side fetch avoids browser CORS blocks on non-production origins
+ * (like localhost:3002) and ensures the community section renders in the
+ * initial HTML.
+ */
+export async function getReelsList({ revalidate = 3600 } = {}) {
+  try {
+    const res = await fetch(`${API_BASE}/api/v1/public/reels/`, {
+      next: { revalidate },
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) {
+      console.error(`getReelsList: HTTP ${res.status}`);
+      return [];
+    }
+    const data = await res.json();
+    const list = data.results || data || [];
+    return Array.isArray(list) ? list : [];
+  } catch (err) {
+    console.error("getReelsList: fetch failed", err);
+    return [];
+  }
+}
+
+/**
  * The image to lead with for a product.
  *
  * `images.find(i => i.is_feature)?.image || images[0]?.image` was written out by

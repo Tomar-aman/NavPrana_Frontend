@@ -98,36 +98,40 @@ const EditProfileModal = ({ isOpen, onClose, profile }) => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)", backdropFilter: "blur(2px)" }}
-    >
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#12201a]/60 backdrop-blur-sm">
+      <div className="np-modal w-full max-w-md max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 className="text-lg font-semibold text-foreground">Edit Profile</h2>
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-7 pt-6 pb-5 border-b border-[#b8913a]/15">
+          <div>
+            <div className="np-eyebrow np-eyebrow--left mb-2">My Account</div>
+            <h2 className="np-display text-2xl">Edit Profile</h2>
+          </div>
           <button
             onClick={handleClose}
-            className="p-1 rounded-full hover:bg-gray-100 transition cursor-pointer"
+            className="w-10 h-10 shrink-0 rounded-full ring-1 ring-[#b8913a]/30 flex items-center justify-center text-[#6b5a35] hover:bg-[#f3e6c2]/50 hover:text-[#1b261b] transition cursor-pointer"
           >
-            <X size={20} className="text-gray-400" />
+            <X size={18} />
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-5">
+        <div className="px-5 sm:px-7 py-6 space-y-5 overflow-y-auto">
           {/* Avatar */}
           <div className="flex justify-center">
             <div className="relative">
-              <div className="w-20 h-20 rounded-full bg-gray-100 border-2 border-gray-200 flex items-center justify-center text-xl font-bold overflow-hidden">
-                {preview ? (
-                  <img
-                    src={preview}
-                    alt="Profile"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="text-primary/60">{initials}</span>
-                )}
+              <div className="rounded-full p-[3px] bg-gradient-to-br from-[#f0d790] via-[#c9a148] to-[#8a6820]">
+                <div className="rounded-full p-[3px] bg-[#fffdf8]">
+                <div className="w-20 h-20 rounded-full bg-[#f2eadb] flex items-center justify-center text-xl font-bold overflow-hidden">
+                  {preview ? (
+                    <img
+                      src={preview}
+                      alt="Profile"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-[#8a6820]">{initials}</span>
+                  )}
+                </div>
+                </div>
               </div>
               <input
                 type="file"
@@ -138,9 +142,9 @@ const EditProfileModal = ({ isOpen, onClose, profile }) => {
               />
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="absolute -bottom-1 -right-1 bg-primary text-white p-1.5 rounded-full shadow-md hover:bg-primary/90 transition cursor-pointer"
+                className="absolute -bottom-1 -right-1 w-10 h-10 flex items-center justify-center rounded-full bg-gradient-to-br from-[#2d6e2d] to-[#173d1d] text-[#fbf5e6] ring-2 ring-[#fffdf8] shadow-[0_10px_22px_-10px_rgba(23,61,29,0.9)] hover:brightness-110 transition cursor-pointer"
               >
-                <Camera size={13} />
+                <Camera size={15} />
               </button>
             </div>
           </div>
@@ -148,40 +152,40 @@ const EditProfileModal = ({ isOpen, onClose, profile }) => {
           {/* Name row */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+              <label className="np-label">
                 First Name *
               </label>
-              <div className="relative mt-1">
+              <div className="relative">
                 <User
                   size={15}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b8913a]"
                 />
                 <input
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="First name"
-                  className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition ${errors.firstName ? "border-red-300" : "border-gray-200"
+                  className={`np-input pl-10 pr-3 ${errors.firstName ? "border-[#9f2d20]/60" : ""
                     }`}
                 />
               </div>
               {errors.firstName && (
-                <p className="text-red-500 text-xs mt-1">{errors.firstName}</p>
+                <p className="text-[#9f2d20] text-xs mt-1.5">{errors.firstName}</p>
               )}
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+              <label className="np-label">
                 Last Name
               </label>
-              <div className="relative mt-1">
+              <div className="relative">
                 <User
                   size={15}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b8913a]"
                 />
                 <input
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="Last name"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
+                  className="np-input pl-10 pr-3"
                 />
               </div>
             </div>
@@ -189,13 +193,13 @@ const EditProfileModal = ({ isOpen, onClose, profile }) => {
 
           {/* Email — read-only once set */}
           <div>
-            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <label className="np-label">
               Email
             </label>
-            <div className="relative mt-1">
+            <div className="relative">
               <Mail
                 size={15}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b8913a] z-10"
               />
               {canAddEmail ? (
                 <input
@@ -203,20 +207,20 @@ const EditProfileModal = ({ isOpen, onClose, profile }) => {
                   value={email}
                   placeholder="you@example.com"
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
+                  className="np-input pl-10 pr-3"
                 />
               ) : (
                 <input
                   value={email}
                   disabled
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-gray-50/80 text-gray-500 cursor-not-allowed"
+                  className="np-input pl-10 pr-3"
                 />
               )}
             </div>
             {errors.email ? (
-              <p className="text-[11px] text-red-500 mt-1">{errors.email}</p>
+              <p className="text-[11px] text-[#9f2d20] mt-1.5">{errors.email}</p>
             ) : (
-              <p className="text-[11px] text-muted-foreground mt-1">
+              <p className="text-[11px] text-[#8a7a55] mt-1.5">
                 {canAddEmail ? "Optional — for order updates and invoices. Can't be changed later." : "Email cannot be changed"}
               </p>
             )}
@@ -224,41 +228,41 @@ const EditProfileModal = ({ isOpen, onClose, profile }) => {
 
           {/* Phone */}
           <div>
-            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <label className="np-label">
               Phone Number *
             </label>
-            <div className="relative mt-1">
+            <div className="relative">
               <Phone
                 size={15}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b8913a]"
               />
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="10-digit phone number"
-                className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition ${errors.phone ? "border-red-300" : "border-gray-200"
+                className={`np-input pl-10 pr-3 ${errors.phone ? "border-[#9f2d20]/60" : ""
                   }`}
               />
             </div>
             {errors.phone && (
-              <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
+              <p className="text-[#9f2d20] text-xs mt-1.5">{errors.phone}</p>
             )}
           </div>
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 flex gap-3">
+        <div className="px-5 sm:px-7 py-4 border-t border-[#b8913a]/15 bg-[#faf6ee] flex flex-col sm:flex-row gap-2.5 sm:gap-3">
           <button
             onClick={handleClose}
             disabled={isSubmitting}
-            className="flex-1 py-2.5 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition cursor-pointer"
+            className="np-btn-outline np-btn-sm np-btn-block sm:flex-1 cursor-pointer disabled:cursor-not-allowed"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex-1 py-2.5 text-sm font-medium rounded-xl bg-primary text-white hover:bg-primary/90 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="np-btn-primary np-btn-sm np-btn-block sm:flex-1 cursor-pointer disabled:cursor-not-allowed"
           >
             {isSubmitting ? "Saving..." : "Save Changes"}
           </button>

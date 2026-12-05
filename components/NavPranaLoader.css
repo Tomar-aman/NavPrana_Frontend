@@ -3,7 +3,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(255, 255, 255, 0.92);
+    background:
+        radial-gradient(600px 360px at 50% 45%, rgba(226, 196, 122, 0.22), transparent 70%),
+        rgba(250, 246, 238, 0.94);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     position: fixed;
@@ -14,8 +16,8 @@
 
 .foliage-container {
     position: relative;
-    width: 150px;
-    height: 150px;
+    width: 168px;
+    height: 168px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -23,26 +25,44 @@
 }
 
 .center-text {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: #2d5a27;
     z-index: 10;
     animation: breathe 3s infinite ease-in-out;
 }
 
-.leaf {
+/* gold rings */
+.np-loader-ring {
     position: absolute;
-    font-size: 24px;
-    opacity: 0;
-    animation: float-around 4s infinite ease-in-out;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1px solid rgba(184, 145, 58, 0.22);
+    border-top-color: #b8913a;
+    animation: np-loader-spin 1.8s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+}
+.np-loader-ring--inner {
+    inset: 14px;
+    border-color: rgba(184, 145, 58, 0.14);
+    border-bottom-color: #e2c47a;
+    animation-duration: 2.6s;
+    animation-direction: reverse;
 }
 
-.leaf-1 { animation-delay: 0s; }
-.leaf-2 { animation-delay: 0.66s; }
-.leaf-3 { animation-delay: 1.33s; }
-.leaf-4 { animation-delay: 2s; }
-.leaf-5 { animation-delay: 2.66s; }
-.leaf-6 { animation-delay: 3.33s; }
+/* three gold motes orbiting the logo */
+.np-loader-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: #c9a148;
+    box-shadow: 0 0 8px 1px rgba(226, 196, 122, 0.7);
+    opacity: 0;
+    animation: float-around 3.6s infinite ease-in-out;
+}
+.np-loader-dot--2 { animation-delay: 1.2s; }
+.np-loader-dot--3 { animation-delay: 2.4s; }
+
+@keyframes np-loader-spin {
+    to { transform: rotate(360deg); }
+}
 
 @keyframes loaderFadeIn {
     from { opacity: 0; }
@@ -57,24 +77,28 @@
 @keyframes breathe {
     0%, 100% {
         transform: scale(1);
-        opacity: 0.8;
+        opacity: 0.85;
     }
     50% {
-        transform: scale(1.1);
+        transform: scale(1.06);
         opacity: 1;
-        text-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
     }
 }
 
 @keyframes float-around {
     0% {
-        transform: rotate(0deg) translateX(50px) rotate(0deg);
+        transform: rotate(0deg) translateX(96px) rotate(0deg);
         opacity: 0;
     }
     20% { opacity: 1; }
     80% { opacity: 1; }
     100% {
-        transform: rotate(360deg) translateX(50px) rotate(-360deg);
+        transform: rotate(360deg) translateX(96px) rotate(-360deg);
         opacity: 0;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .np-loader-ring, .np-loader-dot, .center-text { animation: none; }
+    .np-loader-dot { display: none; }
 }

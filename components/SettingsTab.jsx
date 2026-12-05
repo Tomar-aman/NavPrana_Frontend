@@ -8,51 +8,52 @@ import {
 
 const SettingsTab = ({ onChangePassword, onLogout }) => {
   return (
-    <div className="bg-white p-6 rounded-xl shadow space-y-6">
+    <div className="np-card p-5 sm:p-6 md:p-8 space-y-5">
       {/* Header */}
-      <div>
-        <p className="font-semibold">Account Settings</p>
-        <p className="text-sm text-gray-500">Manage your account preferences</p>
+      <div className="mb-1">
+        <div className="np-eyebrow np-eyebrow--left mb-2">Preferences</div>
+        <p className="np-display text-xl md:text-2xl">Account Settings</p>
+        <p className="text-sm text-[#5f6b5c] mt-1.5">Manage your account preferences</p>
       </div>
 
       {/* Change Password */}
-      <div className="flex justify-between items-center border border-primary-border p-4 rounded-lg">
+      <div className="np-panel flex justify-between items-center gap-4 p-4 sm:p-5">
         {/* Left */}
-        <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-gray-100 text-gray-700">
-            <KeyRound size={20} />
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="np-medallion w-11 h-11">
+            <KeyRound size={18} strokeWidth={1.7} />
           </div>
 
-          <div>
-            <p className="font-medium">Change Password</p>
-            <p className="text-sm text-gray-500">Update your password</p>
+          <div className="min-w-0">
+            <p className="font-semibold text-[#1b261b]">Change Password</p>
+            <p className="text-sm text-[#5f6b5c]">Update your password</p>
           </div>
         </div>
 
         {/* Right Button */}
         <button
           onClick={onChangePassword}
-          className="flex items-center gap-2 border border-primary-border px-3 py-2 rounded-lg hover:bg-gray-100 transition"
+          className="np-btn-outline np-btn-sm shrink-0 px-3.5 sm:px-5 cursor-pointer"
           title="Update Password"
         >
-          <span className="hidden sm:inline text-sm">Update</span>
-          <ChevronRight size={18} />
+          <span className="hidden sm:inline">Update</span>
+          <ChevronRight size={16} />
         </button>
       </div>
 
       {/* Delete Account Section */}
-      <div className="border border-red-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="rounded-[1.25rem] border border-[#9f2d20]/25 bg-[#9f2d20]/[0.03] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         {/* Left Content */}
-        <div className="flex items-start gap-3">
-          <div className="p-2 rounded-full bg-red-100 text-red-600">
-            <Trash2 size={20} /> {/* Change Icon */}
+        <div className="flex items-start gap-3.5">
+          <div className="w-11 h-11 shrink-0 rounded-full bg-[#9f2d20]/[0.07] ring-1 ring-[#9f2d20]/25 flex items-center justify-center text-[#9f2d20]">
+            <Trash2 size={18} strokeWidth={1.7} /> {/* Change Icon */}
           </div>
 
           <div>
-            <h3 className="font-semibold text-lg text-red-600">
+            <h3 className="np-display text-lg text-[#9f2d20]">
               Delete Account
             </h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-[#5f6b5c] mt-1 leading-relaxed">
               Permanently delete your account and all associated data. This
               action cannot be undone.
             </p>
@@ -62,9 +63,9 @@ const SettingsTab = ({ onChangePassword, onLogout }) => {
         {/* Delete Button */}
         <button
           onClick={onLogout}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-lg border border-red-400 text-red-600 font-medium hover:bg-red-100 transition"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-full border border-[#9f2d20]/50 text-[#9f2d20] text-[0.68rem] font-semibold uppercase tracking-[0.14em] hover:bg-[#9f2d20] hover:border-[#9f2d20] hover:text-[#fffdf8] transition shrink-0 cursor-pointer"
         >
-          <Trash2 size={18} />
+          <Trash2 size={15} />
           Delete Account
         </button>
       </div>

@@ -2,99 +2,24 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Instagram, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { getInstagramReels } from "@/services/social/reels";
+import InstagramPhone, { InstagramPhoneSkeleton } from "./InstagramPhone";
 
 const INSTAGRAM_PROFILE = "https://www.instagram.com/navprana/";
 
-// Convert Instagram URL to embed URL
-const getEmbedUrl = (url) => {
-  const cleanUrl = url.replace(/\/+$/, "");
-  return `${cleanUrl}/embed/`;
-};
-
-const ReelCard = ({ reel }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  return (
-    <div className="shrink-0 w-[280px] sm:w-[300px] md:w-[320px]">
-      {/* Card */}
-      <div className="relative rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-400 hover:-translate-y-1">
-        {/* Instagram gradient top accent */}
-        <div className="h-[3px] w-full bg-gradient-to-r from-[#f09433] via-[#e6683c] via-[#dc2743] via-[#cc2366] via-[#bc1888] to-[#833ab4]" />
-
-        {/* Iframe container — tall enough for reel content */}
-        <div className="relative w-full" style={{ height: "460px" }}>
-          {/* Loading skeleton */}
-          {!isLoaded && (
-            <div className="absolute inset-0 bg-gray-50 flex flex-col items-center justify-center gap-4 z-10">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#833ab4] flex items-center justify-center">
-                <Instagram size={24} className="text-white animate-pulse" />
-              </div>
-              <div className="space-y-2 w-3/4">
-                <div className="h-2.5 bg-gray-200 rounded-full animate-pulse" />
-                <div className="h-2.5 bg-gray-100 rounded-full animate-pulse w-2/3 mx-auto" />
-              </div>
-              <p className="text-xs text-gray-400">Loading reel...</p>
-            </div>
-          )}
-
-          <iframe
-            src={getEmbedUrl(reel.instagram_url)}
-            className="absolute inset-0 w-full h-full border-0"
-            loading="lazy"
-            scrolling="no"
-            allowtransparency="true"
-            allow="encrypted-media"
-            title={reel.caption || "Instagram Reel"}
-            onLoad={() => setIsLoaded(true)}
-            style={{ overflow: "hidden" }}
-          />
-        </div>
-      </div>
-
-      {/* Caption below the card */}
-      <div className="mt-3 px-1">
-        <p className="text-sm text-foreground font-medium leading-snug line-clamp-2">
-          {reel.caption}
-        </p>
-        <div className="flex items-center gap-1.5 mt-1.5">
-          <div className="w-4 h-4 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#833ab4] flex items-center justify-center">
-            <Instagram size={8} className="text-white" />
-          </div>
-          <p className="text-[11px] text-muted-foreground font-medium">@navprana</p>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// Skeleton loader
-const ReelSkeleton = () => (
-  <div className="shrink-0 w-[280px] sm:w-[300px] md:w-[320px]">
-    <div className="rounded-2xl overflow-hidden bg-white border border-gray-100">
-      <div className="h-[3px] w-full bg-gradient-to-r from-gray-200 to-gray-100" />
-      <div className="w-full" style={{ height: "460px" }}>
-        <div className="w-full h-full bg-gray-100 animate-pulse" />
-      </div>
-    </div>
-    <div className="mt-3 px-1 space-y-2">
-      <div className="h-3.5 bg-gray-100 rounded-full animate-pulse w-full" />
-      <div className="h-3 bg-gray-50 rounded-full animate-pulse w-2/3" />
-    </div>
-  </div>
-);
-
-const InstagramReels = () => {
-  const [reels, setReels] = useState([]);
-  const [loading, setLoading] = useState(true);
+const InstagramReels = ({ initialReels = [] }) => {
+  const [reels, setReels] = useState(initialReels);
+  const [loading, setLoading] = useState(initialReels.length === 0);
   const [error, setError] = useState(false);
   const scrollRef = useRef(null);
 
   useEffect(() => {
+    if (initialReels.length > 0) return;
     const fetchReels = async () => {
       try {
-        const data = await getInstagramReels();
-        setReels(data);
+        const res = await fetch("/api/reels");
+        const json = await res.json();
+        const data = json?.results || json || [];
+        setReels(Array.isArray(data) ? data : []);
       } catch (err) {
         console.error("Failed to fetch reels:", err);
         setError(true);
@@ -103,11 +28,11 @@ const InstagramReels = () => {
       }
     };
     fetchReels();
-  }, []);
+  }, [initialReels.length]);
 
   const scroll = (direction) => {
     if (!scrollRef.current) return;
-    const scrollAmount = 340;
+    const scrollAmount = 350;
     scrollRef.current.scrollBy({
       left: direction === "left" ? -scrollAmount : scrollAmount,
       behavior: "smooth",
@@ -120,24 +45,19 @@ const InstagramReels = () => {
   return (
     <section
       id="social-proof"
-      className="pt-6 pb-2 md:pt-10 md:pb-4 md:px-15 bg-gray-50/80"
+      className="np-surface-alt np-grain py-16 md:py-24 px-4 sm:px-6 lg:px-10 overflow-hidden"
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-8 md:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-[#f09433]/10 via-[#dc2743]/10 to-[#833ab4]/10 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
-            <Instagram size={14} className="text-[#dc2743]" />
-            <span className="bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#833ab4] bg-clip-text text-transparent">
-              From Our Community
-            </span>
-          </div>
+        <div className="np-reveal text-center mb-12 md:mb-14">
+          <div className="np-eyebrow">From Our Community</div>
           {/* "Real Results" implied a health outcome we cannot substantiate —
               these are Instagram reels, so say that instead. */}
-          <h2 className="text-3xl md:text-5xl font-bold mb-3 md:mb-4">
+          <h2 className="np-display text-3xl sm:text-4xl md:text-5xl mb-4 md:mb-5">
             From our{" "}
             <span className="text-gradient">kitchen and yours</span>
           </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="np-lead max-w-2xl mx-auto">
             Reels from the unit in Morena, and from people cooking with
             NavPrana ghee at home.
           </p>
@@ -148,7 +68,7 @@ const InstagramReels = () => {
           {/* Left arrow */}
           <button
             onClick={() => scroll("left")}
-            className="hidden md:flex absolute -left-5 top-[220px] z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 items-center justify-center text-gray-500 hover:text-primary hover:border-primary/30 transition-all opacity-0 group-hover/scroll:opacity-100 cursor-pointer"
+            className="hidden md:flex absolute -left-5 top-[340px] -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-[#fffdf8] ring-1 ring-[#b8913a]/30 shadow-[0_14px_30px_-14px_rgba(60,45,20,0.5)] items-center justify-center text-[#8a6820] hover:bg-[#12201a] hover:text-[#f0d790] transition-all opacity-0 group-hover/scroll:opacity-100 cursor-pointer"
             aria-label="Scroll left"
           >
             <ChevronLeft size={22} />
@@ -157,7 +77,7 @@ const InstagramReels = () => {
           {/* Right arrow */}
           <button
             onClick={() => scroll("right")}
-            className="hidden md:flex absolute -right-5 top-[220px] z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 items-center justify-center text-gray-500 hover:text-primary hover:border-primary/30 transition-all opacity-0 group-hover/scroll:opacity-100 cursor-pointer"
+            className="hidden md:flex absolute -right-5 top-[340px] -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-[#fffdf8] ring-1 ring-[#b8913a]/30 shadow-[0_14px_30px_-14px_rgba(60,45,20,0.5)] items-center justify-center text-[#8a6820] hover:bg-[#12201a] hover:text-[#f0d790] transition-all opacity-0 group-hover/scroll:opacity-100 cursor-pointer"
             aria-label="Scroll right"
           >
             <ChevronRight size={22} />
@@ -166,7 +86,7 @@ const InstagramReels = () => {
           {/* Scrollable row */}
           <div
             ref={scrollRef}
-            className="flex gap-5 md:gap-6 overflow-x-auto pb-4 scrollbar-hide justify-start md:justify-center"
+            className="flex gap-6 md:gap-9 overflow-x-auto pt-4 pb-10 px-2 scrollbar-hide justify-start"
             style={{
               scrollbarWidth: "none",
               msOverflowStyle: "none",
@@ -175,21 +95,25 @@ const InstagramReels = () => {
           >
             {loading
               ? Array.from({ length: 4 }).map((_, i) => (
-                <ReelSkeleton key={i} />
+                <InstagramPhoneSkeleton key={i} />
               ))
               : reels.map((reel) => (
-                <ReelCard key={reel.id} reel={reel} />
+                <InstagramPhone
+                  key={reel.id}
+                  url={reel.instagram_url}
+                  caption={reel.caption}
+                />
               ))}
           </div>
         </div>
 
         {/* Follow CTA */}
-        <div className="text-center mt-6">
+        <div className="text-center mt-14">
           <a
             href={INSTAGRAM_PROFILE}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] via-[#cc2366] to-[#833ab4] text-white font-semibold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 group"
+            className="np-btn-primary group"
           >
             <Instagram size={18} />
             Follow @navprana on Instagram
@@ -198,7 +122,7 @@ const InstagramReels = () => {
               className="group-hover:translate-x-0.5 transition-transform"
             />
           </a>
-          <p className="text-xs text-muted-foreground mt-3">
+          <p className="text-[10px] uppercase tracking-[0.22em] text-[#8a6820] font-semibold mt-5">
             Join our community of 5000+ health-conscious families
           </p>
         </div>

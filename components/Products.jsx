@@ -96,69 +96,68 @@ const Products = ({ initialProducts = [] }) => {
   ];
 
   return (
-    <section id="products" className="py-12 md:py-16 bg-background md:px-15">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center mb-8 md:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary uppercase tracking-wider mb-4">
-            <Leaf size={14} />
-            Our Products
+    <section id="products" className="np-surface np-grain py-16 md:py-24 px-4 sm:px-6 lg:px-10 overflow-hidden">
+      <div className="container mx-auto max-w-7xl">
+        {/* Editorial header: headline left, supporting copy right */}
+        <div className="np-reveal grid md:grid-cols-12 gap-6 md:gap-10 items-end mb-10 md:mb-14">
+          <div className="md:col-span-7">
+            <div className="np-eyebrow np-eyebrow--left">Our Products</div>
+            <h2 className="np-display text-3xl sm:text-4xl md:text-5xl">
+              Pure Desi <span className="text-gradient">Cow &amp; Buffalo Bilona Ghee</span>
+            </h2>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-3 md:mb-4">
-            Pure Desi <span className="text-gradient">Cow &amp; Buffalo Bilona Ghee</span>
-          </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            A2 desi cow ghee for light, everyday cooking, and A2 buffalo ghee for
-            richer, denser nutrition — both hand-churned using the traditional
-            bilona method, with nothing added.
-          </p>
+          <div className="md:col-span-5 md:pb-3">
+            <p className="np-lead mb-6">
+              A2 desi cow ghee for light, everyday cooking, and A2 buffalo ghee for
+              richer, denser nutrition — both hand-churned using the traditional
+              bilona method, with nothing added.
+            </p>
+            <Link href="/products" className="np-link inline-flex">
+              View all products
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
+
+        <div className="np-rule mb-12 md:mb-16" />
 
         {/* Product Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-24">
           {list.slice(0, 3).map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              size="lg"
-              isInCart={cartItems.some((item) => item.product === product.id)}
-              onAddToCart={handleAddToCart}
-              onBuyNow={handleBuyNow}
-            />
-          ))}
-        </div>
-
-        {/* View All */}
-        <div className="text-center mb-10">
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition"
-          >
-            View all products
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {trustItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex flex-col items-center gap-2 p-3 sm:p-4 bg-white rounded-xl border border-gray-100"
-            >
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                <item.icon size={18} className="text-primary" />
-              </div>
-              <div className="text-center">
-                <h4 className="font-semibold text-foreground text-xs sm:text-sm">
-                  {item.title}
-                </h4>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
-                  {item.desc}
-                </p>
-              </div>
+            <div key={product.id} className="np-reveal">
+              <ProductCard
+                product={product}
+                size="lg"
+                isInCart={cartItems.some((item) => item.product === product.id)}
+                onAddToCart={handleAddToCart}
+                onBuyNow={handleBuyNow}
+              />
             </div>
           ))}
+        </div>
+
+        {/* Trust Indicators — a dark band with gold hairline dividers */}
+        <div className="np-reveal np-surface-dark np-on-dark rounded-[2rem] overflow-hidden ring-1 ring-[#c9a148]/25 shadow-[0_40px_80px_-40px_rgba(18,32,26,0.8)]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x divide-[#e2c47a]/15">
+            {trustItems.map((item, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col items-center text-center gap-3 px-4 py-8 md:py-10"
+              >
+                <div className="np-medallion np-medallion--dark w-12 h-12">
+                  <item.icon size={19} strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h4 className="text-sm md:text-base font-semibold tracking-tight text-[#f7f0de] leading-snug">
+                    {item.title}
+                  </h4>
+                  <p className="text-[11px] tracking-[0.06em] text-[#e9e1cc]/70 mt-1.5 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

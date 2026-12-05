@@ -96,7 +96,7 @@ const Hero = ({ festiveVideo = false }) => {
   }, [currentSlide]);
 
   return (
-    <section id="home" className="w-full mt-20">
+    <section id="home" className="w-full pt-[92px] sm:pt-[96px] md:pt-[102px] bg-[#faf6ee]">
       {/* Every slide is a finished piece of artwork carrying its own headline,
           body copy and Shop Now button, so nothing is laid over it — the
           headline below used to sit on top and buried theirs. It read worst on
@@ -166,14 +166,14 @@ const Hero = ({ festiveVideo = false }) => {
         <button
           onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
           aria-label="Previous slide"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100 hidden sm:block"
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-white/20 hover:bg-white/35 ring-1 ring-white/40 text-white backdrop-blur-md shadow-lg transition-all duration-300 opacity-0 group-hover:opacity-100 hidden sm:block"
         >
           <ChevronLeft size={24} />
         </button>
         <button
           onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
           aria-label="Next slide"
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-black/30 hover:bg-black/50 text-white backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100 hidden sm:block"
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-white/20 hover:bg-white/35 ring-1 ring-white/40 text-white backdrop-blur-md shadow-lg transition-all duration-300 opacity-0 group-hover:opacity-100 hidden sm:block"
         >
           <ChevronRight size={24} />
         </button>
@@ -182,13 +182,13 @@ const Hero = ({ festiveVideo = false }) => {
       {/* Pagination dots sit under the banner rather than on it. White dots
           worked only because a dark gradient used to be painted over the photo;
           with the artwork left alone they would vanish into the cream slides. */}
-      <div className="flex justify-center gap-2 pt-4">
+      <div className="flex justify-center items-center gap-2.5 pt-5 pb-2">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
             aria-label={`Go to slide ${index + 1}`}
-            className={`h-2 rounded-full transition-all ${currentSlide === index ? "w-8 bg-primary" : "w-2 bg-gray-300 hover:bg-gray-400"
+            className={`h-1.5 rounded-full transition-all duration-500 ${currentSlide === index ? "w-10 bg-gradient-to-r from-[#d8b45c] to-[#9a7426]" : "w-1.5 bg-[#b8913a]/30 hover:bg-[#b8913a]/60"
               }`}
           />
         ))}

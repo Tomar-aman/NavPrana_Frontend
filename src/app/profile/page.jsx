@@ -235,19 +235,23 @@ const Page = () => {
 
   return (
     <PrivateRoute>
-      <div className="min-h-screen bg-gray-50/80 pt-28 pb-16 px-4">
+      <div className="np-page">
         {sendingVerification && <NavPranaLoader />}
-        <div className="max-w-4xl mx-auto">
 
-          {/* ============ HEADER CARD ============ */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-            {/* Cover */}
-            <div className="h-24 bg-gradient-to-r from-primary/30 via-primary/20 to-primary/10" />
+        {/* ============ HEADER (dark hero) ============ */}
+        <section className="relative overflow-hidden np-grain np-surface-dark np-on-dark pt-32 pb-12 md:pt-40 md:pb-16 px-4 sm:px-6">
+          {/* soft golden halo behind the member */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-48 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full blur-3xl bg-[#e2c47a]/12"
+          />
 
-            <div className="-mt-12 px-6 pb-6 flex flex-col sm:flex-row items-center gap-5">
-              {/* Avatar */}
-              <div className="relative shrink-0">
-                <div className="w-24 h-24 rounded-full bg-white border-4 border-white shadow-md flex items-center justify-center text-2xl font-bold overflow-hidden">
+          <div className="relative container mx-auto max-w-5xl flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
+            {/* Avatar */}
+            <div className="relative shrink-0">
+              <div className="rounded-full p-[3px] bg-gradient-to-br from-[#f0d790] via-[#c9a148] to-[#8a6820] shadow-[0_24px_48px_-22px_rgba(226,196,122,0.75)]">
+                <div className="rounded-full p-1 bg-[#12201a]">
+                <div className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-[radial-gradient(circle_at_30%_25%,#24402d,#12201a)] flex items-center justify-center text-2xl md:text-3xl font-bold overflow-hidden">
                   {profile?.profile_picture ? (
                     <img
                       src={profile.profile_picture}
@@ -255,32 +259,41 @@ const Page = () => {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <span className="text-primary/70">{initials}</span>
+                    <span className="np-numeral">{initials}</span>
                   )}
                 </div>
+                </div>
               </div>
-
-              {/* Name + info */}
-              <div className="flex-1 text-center sm:text-left">
-                <h1 className="text-xl font-semibold text-foreground">
-                  {profile?.first_name} {profile?.last_name}
-                </h1>
-                <p className="text-sm text-muted-foreground mt-0.5">
-                  {profile?.email}
-                </p>
-              </div>
-
-              {/* Edit button */}
-              <button
-                onClick={() => setShowEditProfileModal(true)}
-                className="px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition cursor-pointer border border-gray-200 text-foreground hover:bg-gray-50"
-              >
-                <Edit2 size={15} /> Edit Profile
-              </button>
             </div>
+
+            {/* Name + info */}
+            <div className="flex-1 min-w-0">
+              <div className="np-eyebrow np-eyebrow--left">My Account</div>
+              <h1 className="np-display text-3xl sm:text-4xl md:text-5xl break-words">
+                {profile?.first_name} <em>{profile?.last_name}</em>
+              </h1>
+              <p className="np-lead text-sm md:text-base mt-3 break-all">
+                {profile?.email}
+              </p>
+            </div>
+
+            {/* Edit button */}
+            <button
+              onClick={() => setShowEditProfileModal(true)}
+              className="np-btn-outline np-btn-sm shrink-0 cursor-pointer"
+            >
+              <Edit2 size={14} /> Edit Profile
+            </button>
           </div>
 
-          <div className="flex gap-1 mt-6 mb-6 bg-white rounded-xl border border-gray-100 p-1 max-w-sm">
+          {/* gold hairline where the hero meets the page */}
+          <div aria-hidden="true" className="np-rule absolute inset-x-0 bottom-0" />
+        </section>
+
+        <main className="np-surface px-4 sm:px-6 py-10 md:py-14">
+        <div className="max-w-5xl mx-auto">
+
+          <div className="flex gap-1 mb-8 p-1.5 rounded-full bg-[#fffdf8] ring-1 ring-[#b8913a]/25 shadow-[0_18px_40px_-30px_rgba(60,45,20,0.45)] w-full sm:w-fit">
             {[
               { key: "profile", label: "Profile", icon: User },
               { key: "coupons", label: "My Coupons", icon: Tag },
@@ -289,12 +302,10 @@ const Page = () => {
               <button
                 key={key}
                 onClick={() => setActiveTab(key)}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium transition cursor-pointer ${activeTab === key
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-gray-50"
+                className={`np-tab flex-auto sm:flex-none flex items-center justify-center gap-2 min-h-[42px] px-3 sm:px-5 text-[0.64rem] sm:text-[0.72rem] tracking-[0.08em] sm:tracking-[0.12em] whitespace-nowrap cursor-pointer ${activeTab === key ? "is-active" : ""
                   }`}
               >
-                <Icon size={15} />
+                <Icon size={15} className="hidden min-[400px]:block shrink-0" />
                 {label}
               </button>
             ))}
@@ -305,74 +316,74 @@ const Page = () => {
             <div className="grid lg:grid-cols-5 gap-6">
 
               {/* ---- Personal Information (3 cols) ---- */}
-              <div className="lg:col-span-3 bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                <h2 className="text-base font-semibold text-foreground mb-5 flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <User size={16} className="text-primary" />
-                  </div>
+              <div className="lg:col-span-3 np-card p-5 sm:p-6 md:p-8">
+                <h2 className="np-display text-xl md:text-2xl mb-6 flex items-center gap-3">
+                  <span className="np-medallion w-10 h-10">
+                    <User size={16} strokeWidth={1.7} />
+                  </span>
                   Personal Information
                 </h2>
 
-                <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-gray-50 rounded-xl px-4 py-3">
-                      <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="min-w-0 rounded-2xl bg-[#faf6ee] ring-1 ring-[#b8913a]/15 px-4 py-3.5">
+                      <label className="np-label mb-1">
                         First Name
                       </label>
-                      <p className="mt-0.5 text-sm text-foreground font-medium">
+                      <p className="text-[15px] text-[#1b261b] font-medium truncate">
                         {profile?.first_name || "—"}
                       </p>
                     </div>
-                    <div className="bg-gray-50 rounded-xl px-4 py-3">
-                      <label className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">
+                    <div className="min-w-0 rounded-2xl bg-[#faf6ee] ring-1 ring-[#b8913a]/15 px-4 py-3.5">
+                      <label className="np-label mb-1">
                         Last Name
                       </label>
-                      <p className="mt-0.5 text-sm text-foreground font-medium">
+                      <p className="text-[15px] text-[#1b261b] font-medium truncate">
                         {profile?.last_name || "—"}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 bg-gray-50 rounded-xl px-4 py-3">
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Mail size={15} className="text-primary" />
-                    </div>
+                  <div className="flex items-center gap-3 rounded-2xl bg-[#faf6ee] ring-1 ring-[#b8913a]/15 px-4 py-3.5">
+                    <span className="np-medallion w-9 h-9 hidden sm:flex">
+                      <Mail size={15} strokeWidth={1.7} />
+                    </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Email Address</p>
-                      <p className="text-sm text-foreground truncate">{profile?.email || "—"}</p>
+                      <p className="np-label mb-1">Email Address</p>
+                      <p className="text-sm text-[#1b261b] truncate">{profile?.email || "—"}</p>
                     </div>
                     {profile?.email &&
                       (profile.email_verified ? (
-                        <span className="flex items-center gap-1 text-[11px] font-medium text-green-700 bg-green-50 px-2 py-1 rounded-lg shrink-0">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#1b4d23]/[0.08] ring-1 ring-[#1b4d23]/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1b4d23] shrink-0">
                           <BadgeCheck size={13} /> Verified
                         </span>
                       ) : (
                         <button
                           onClick={handleStartEmailVerification}
                           disabled={sendingVerification}
-                          className="flex items-center gap-1 text-xs font-medium text-primary border border-primary/30 bg-white px-2.5 py-1 rounded-lg hover:bg-primary/5 transition cursor-pointer shrink-0 disabled:opacity-70"
+                          className="np-btn-outline np-btn-sm px-4 shrink-0 cursor-pointer disabled:opacity-70"
                         >
                           Verify
                         </button>
                       ))}
                   </div>
 
-                  <div className="flex items-center gap-3 bg-gray-50 rounded-xl px-4 py-3">
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Phone size={15} className="text-primary" />
-                    </div>
+                  <div className="flex items-center gap-3 rounded-2xl bg-[#faf6ee] ring-1 ring-[#b8913a]/15 px-4 py-3.5">
+                    <span className="np-medallion w-9 h-9 hidden sm:flex">
+                      <Phone size={15} strokeWidth={1.7} />
+                    </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-wide">Phone Number</p>
-                      <p className="text-sm text-foreground">{phone || "Not added"}</p>
+                      <p className="np-label mb-1">Phone Number</p>
+                      <p className="text-sm text-[#1b261b] tabular-nums">{phone || "Not added"}</p>
                     </div>
                     {profile?.phone_verified && phone ? (
-                      <span className="flex items-center gap-1 text-[11px] font-medium text-green-700 bg-green-50 px-2 py-1 rounded-lg shrink-0">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#1b4d23]/[0.08] ring-1 ring-[#1b4d23]/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1b4d23] shrink-0">
                         <BadgeCheck size={13} /> Verified
                       </span>
                     ) : (
                       <button
                         onClick={() => setShowVerifyPhoneModal(true)}
-                        className="flex items-center gap-1 text-xs font-medium text-primary border border-primary/30 bg-white px-2.5 py-1 rounded-lg hover:bg-primary/5 transition cursor-pointer shrink-0"
+                        className="np-btn-outline np-btn-sm px-4 shrink-0 cursor-pointer"
                       >
                         {phone ? "Verify" : "Add"}
                       </button>
@@ -383,128 +394,130 @@ const Page = () => {
 
               {/* ---- Quick Actions (2 cols) ---- */}
               <div className="lg:col-span-2 space-y-4">
-                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden divide-y divide-gray-100">
-                  <h3 className="text-sm font-semibold text-foreground px-5 pt-5 pb-3">
+                <div className="np-card overflow-hidden divide-y divide-[#b8913a]/15">
+                  <h3 className="np-display text-lg md:text-xl px-5 sm:px-6 pt-6 pb-4">
                     Quick Actions
                   </h3>
 
                   <button
                     onClick={() => router.push("/order")}
-                    className="w-full flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50 transition cursor-pointer"
+                    className="group w-full flex items-center gap-3.5 px-5 sm:px-6 py-4 hover:bg-[#f3e6c2]/30 transition cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
-                      <Package size={16} className="text-blue-600" />
-                    </div>
-                    <span className="flex-1 text-sm font-medium text-foreground text-left">My Orders</span>
-                    <ChevronRight size={16} className="text-gray-400" />
+                    <span className="np-medallion w-10 h-10">
+                      <Package size={16} strokeWidth={1.7} />
+                    </span>
+                    <span className="flex-1 text-sm font-medium text-[#1b261b] text-left">My Orders</span>
+                    <ChevronRight size={16} className="text-[#b8913a] transition-transform group-hover:translate-x-0.5" />
                   </button>
 
                   <button
                     onClick={() => setShowPasswordModal(true)}
-                    className="w-full flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50 transition cursor-pointer"
+                    className="group w-full flex items-center gap-3.5 px-5 sm:px-6 py-4 hover:bg-[#f3e6c2]/30 transition cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center shrink-0">
-                      <Lock size={16} className="text-amber-600" />
-                    </div>
-                    <span className="flex-1 text-sm font-medium text-foreground text-left">Change Password</span>
-                    <ChevronRight size={16} className="text-gray-400" />
+                    <span className="np-medallion w-10 h-10">
+                      <Lock size={16} strokeWidth={1.7} />
+                    </span>
+                    <span className="flex-1 text-sm font-medium text-[#1b261b] text-left">Change Password</span>
+                    <ChevronRight size={16} className="text-[#b8913a] transition-transform group-hover:translate-x-0.5" />
                   </button>
 
                   <button
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-3 px-5 py-3.5 hover:bg-red-50 transition cursor-pointer"
+                    className="group w-full flex items-center gap-3.5 px-5 sm:px-6 py-4 hover:bg-[#9f2d20]/[0.04] transition cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
-                      <LogOut size={16} className="text-red-500" />
-                    </div>
-                    <span className="flex-1 text-sm font-medium text-red-600 text-left">Log Out</span>
-                    <ChevronRight size={16} className="text-gray-400" />
+                    <span className="w-10 h-10 rounded-full bg-[#9f2d20]/[0.07] ring-1 ring-[#9f2d20]/25 flex items-center justify-center shrink-0 text-[#9f2d20]">
+                      <LogOut size={16} strokeWidth={1.7} />
+                    </span>
+                    <span className="flex-1 text-sm font-medium text-[#9f2d20] text-left">Log Out</span>
+                    <ChevronRight size={16} className="text-[#9f2d20]/50 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 </div>
               </div>
 
               {/* ---- Addresses (full width) ---- */}
-              <div className="lg:col-span-5 bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                <div className="flex items-center justify-between mb-5">
-                  <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <MapPin size={16} className="text-primary" />
-                    </div>
+              <div className="lg:col-span-5 np-card p-5 sm:p-6 md:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <h2 className="np-display text-xl md:text-2xl flex items-center gap-3">
+                    <span className="np-medallion w-10 h-10">
+                      <MapPin size={16} strokeWidth={1.7} />
+                    </span>
                     Shipping Addresses
                   </h2>
                   <button
                     onClick={() => setShowAddressModal(true)}
-                    className="flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition cursor-pointer"
+                    className="np-btn-outline np-btn-sm shrink-0 cursor-pointer"
                   >
-                    <Plus size={16} />
+                    <Plus size={14} />
                     Add New
                   </button>
                 </div>
 
                 {address.length === 0 ? (
-                  <div className="text-center py-10 text-muted-foreground">
-                    <MapPin size={32} className="mx-auto mb-2 opacity-30" />
-                    <p className="text-sm">No addresses added yet</p>
+                  <div className="text-center py-10">
+                    <div className="np-medallion w-14 h-14 mx-auto mb-4">
+                      <MapPin size={20} strokeWidth={1.6} />
+                    </div>
+                    <p className="text-sm text-[#5f6b5c]">No addresses added yet</p>
                   </div>
                 ) : (
-                  <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="grid sm:grid-cols-2 gap-4">
                     {address.map((addr) => (
                       <div
                         key={addr.id}
                         onClick={() => setSelectedAddressId(addr.id)}
-                        className={`relative rounded-xl border p-4 cursor-pointer transition group ${selectedAddressId === addr.id
-                          ? "border-primary bg-primary/5"
-                          : "border-gray-100 bg-gray-50 hover:border-gray-200"
+                        className={`np-card relative p-4 sm:p-5 cursor-pointer group ${selectedAddressId === addr.id
+                          ? "border-[#b8913a] ring-1 ring-[#b8913a]/40 bg-[#fffaf0] shadow-[0_24px_50px_-30px_rgba(60,45,20,0.5)]"
+                          : "hover:border-[#b8913a]/50"
                           }`}
                       >
-                        {/* Actions */}
-                        <div className="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition">
-                          <button
-                            className="p-1.5 rounded-lg hover:bg-white text-gray-500 cursor-pointer"
-                            title="Edit"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setEditAddressData(addr);
-                              setShowAddressModal(true);
-                            }}
-                          >
-                            <Pencil size={14} />
-                          </button>
-                          <button
-                            className="p-1.5 rounded-lg hover:bg-white text-red-500 cursor-pointer"
-                            title="Delete"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleDeleteAddress(addr.id);
-                            }}
-                          >
-                            <Trash2 size={14} />
-                          </button>
-                        </div>
-
                         <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                            <Home size={15} className="text-primary" />
-                          </div>
-                          <div className="text-sm min-w-0 pr-12">
+                          <span className="np-medallion w-10 h-10 hidden sm:flex">
+                            <Home size={16} strokeWidth={1.7} />
+                          </span>
+                          <div className="text-sm min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <p className="font-medium text-foreground truncate">
+                              <p className="font-semibold text-[#1b261b] truncate">
                                 {addr.address_line1}
                               </p>
                               {addr.is_default && (
-                                <span className="text-[10px] font-medium bg-primary/10 text-primary px-1.5 py-0.5 rounded shrink-0">
+                                <span className="np-badge shrink-0">
                                   Default
                                 </span>
                               )}
                             </div>
                             {addr.address_line2 && (
-                              <p className="text-muted-foreground truncate">
+                              <p className="text-[#5f6b5c] truncate mt-1">
                                 {addr.address_line2}
                               </p>
                             )}
-                            <p className="text-muted-foreground">
+                            <p className="text-[#5f6b5c] mt-0.5">
                               {addr.city}, {addr.state} – {addr.postal_code}
                             </p>
+                          </div>
+
+                          {/* Actions */}
+                          <div className="flex gap-1.5 shrink-0">
+                            <button
+                              className="w-10 h-10 rounded-full bg-[#fffdf8] ring-1 ring-[#b8913a]/30 flex items-center justify-center text-[#6b5a35] hover:text-[#1b261b] hover:ring-[#b8913a]/60 hover:bg-[#f3e6c2]/40 transition cursor-pointer"
+                              title="Edit"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setEditAddressData(addr);
+                                setShowAddressModal(true);
+                              }}
+                            >
+                              <Pencil size={14} />
+                            </button>
+                            <button
+                              className="w-10 h-10 rounded-full bg-[#fffdf8] ring-1 ring-[#9f2d20]/25 flex items-center justify-center text-[#9f2d20] hover:ring-[#9f2d20]/50 hover:bg-[#9f2d20]/[0.06] transition cursor-pointer"
+                              title="Delete"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDeleteAddress(addr.id);
+                              }}
+                            >
+                              <Trash2 size={14} />
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -517,23 +530,25 @@ const Page = () => {
 
           {/* ============ MY COUPONS TAB ============ */}
           {activeTab === "coupons" && (
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-              <h2 className="text-base font-semibold text-foreground mb-5 flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Tag size={16} className="text-primary" />
-                </div>
+            <div className="np-card p-5 sm:p-6 md:p-8">
+              <h2 className="np-display text-xl md:text-2xl mb-6 flex items-center gap-3">
+                <span className="np-medallion w-10 h-10">
+                  <Tag size={16} strokeWidth={1.7} />
+                </span>
                 My Winning Coupons
               </h2>
 
               {loadingCoupons ? (
                 <NavPranaLoader />
               ) : coupons.length === 0 ? (
-                <div className="text-center py-10 text-muted-foreground">
-                  <Tag size={32} className="mx-auto mb-2 opacity-30" />
-                  <p className="text-sm">No coupons won yet. Go spin the lucky wheel!</p>
-                  <button 
+                <div className="text-center py-10">
+                  <div className="np-medallion w-14 h-14 mx-auto mb-4">
+                    <Tag size={20} strokeWidth={1.6} />
+                  </div>
+                  <p className="text-sm text-[#5f6b5c]">No coupons won yet. Go spin the lucky wheel!</p>
+                  <button
                     onClick={() => router.push("/spin")}
-                    className="mt-4 px-4 py-2 bg-primary text-white text-xs font-semibold rounded-lg hover:bg-primary/90 transition shadow-sm cursor-pointer"
+                    className="np-btn-primary np-btn-sm mt-6 cursor-pointer"
                   >
                     Spin the Wheel
                   </button>
@@ -543,35 +558,35 @@ const Page = () => {
                   {coupons.map((coupon) => {
                     const isFree500ml = coupon.coupon_code.startsWith("NAV-FREE500-");
                     return (
-                      <div 
-                        key={coupon.id} 
-                        className={`relative border rounded-2xl p-4 overflow-hidden flex flex-col justify-between transition-all duration-200
-                          ${coupon.is_used 
-                            ? "border-gray-200 bg-gray-50/50 opacity-70" 
+                      <div
+                        key={coupon.id}
+                        className={`relative border rounded-2xl p-5 overflow-hidden flex flex-col justify-between transition-all duration-300
+                          ${coupon.is_used
+                            ? "border-[#b8913a]/15 bg-[#f2eadb]/50 opacity-70"
                             : coupon.is_expired
-                            ? "border-red-200 bg-red-50/20"
-                            : "border-primary/20 bg-gradient-to-br from-white to-primary/5 hover:shadow-md hover:border-primary/40"
+                            ? "border-[#9f2d20]/25 bg-[#9f2d20]/[0.03]"
+                            : "border-[#b8913a]/35 bg-gradient-to-br from-[#fffdf8] to-[#f3e6c2]/60 hover:shadow-[0_24px_50px_-30px_rgba(60,45,20,0.5)] hover:border-[#b8913a]/60"
                           }`}
                       >
                         {/* Coupon Ticket Jagged Border Effect */}
-                        <div className="absolute top-1/2 -left-2 -translate-y-1/2 w-4 h-4 bg-gray-50 rounded-full border-r border-gray-200/50 z-10" />
-                        <div className="absolute top-1/2 -right-2 -translate-y-1/2 w-4 h-4 bg-gray-50 rounded-full border-l border-gray-200/50 z-10" />
+                        <div className="absolute top-1/2 -left-2 -translate-y-1/2 w-4 h-4 bg-[#fffdf8] rounded-full border-r border-[#b8913a]/30 z-10" />
+                        <div className="absolute top-1/2 -right-2 -translate-y-1/2 w-4 h-4 bg-[#fffdf8] rounded-full border-l border-[#b8913a]/30 z-10" />
 
                         <div className="flex justify-between items-start gap-4">
                           <div>
-                            <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-2
-                              ${coupon.is_used 
-                                ? "bg-gray-100 text-gray-500" 
-                                : coupon.is_expired 
-                                ? "bg-red-100 text-red-600" 
-                                : isFree500ml 
-                                ? "bg-amber-100 text-amber-700 animate-pulse" 
-                                : "bg-primary/10 text-primary"
+                            <span className={`inline-block text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full mb-3
+                              ${coupon.is_used
+                                ? "bg-[#5f6b5c]/10 text-[#5f6b5c]"
+                                : coupon.is_expired
+                                ? "bg-[#9f2d20]/10 text-[#9f2d20]"
+                                : isFree500ml
+                                ? "bg-[#f0d790]/60 text-[#8a6820] ring-1 ring-[#b8913a]/40 animate-pulse"
+                                : "bg-[#1b4d23]/10 text-[#1b4d23]"
                               }`}
                             >
                               {coupon.is_used ? "Used" : coupon.is_expired ? "Expired" : "Active"}
                             </span>
-                            <h3 className="font-semibold text-gray-800 text-sm">
+                            <h3 className="font-semibold text-[#1b261b] text-[15px] tracking-[-0.01em]">
                               {isFree500ml 
                                 ? "Free Ghee 500ml" 
                                 : coupon.discount_type === "percent" 
@@ -580,11 +595,11 @@ const Page = () => {
                                 ? "Free Shipping" 
                                 : `₹${parseInt(coupon.amount)} OFF`}
                             </h3>
-                            <p className="text-[11px] text-gray-500 mt-1">
+                            <p className="text-[11px] text-[#5f6b5c] mt-1">
                               {isFree500ml ? "Valid when 500ml ghee is in cart" : "No minimum amount required"}
                             </p>
                           </div>
-                          
+
                           {/* Coupon Code Copy Button */}
                           {!coupon.is_used && !coupon.is_expired && (
                             <button
@@ -592,7 +607,7 @@ const Page = () => {
                                 navigator.clipboard.writeText(coupon.coupon_code);
                                 toast.success("Coupon code copied!");
                               }}
-                              className="p-2 bg-white rounded-xl shadow-sm border border-gray-100 text-gray-600 hover:text-primary hover:border-primary/20 transition cursor-pointer"
+                              className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-[#fffdf8] ring-1 ring-[#b8913a]/30 text-[#6b5a35] hover:text-[#1b261b] hover:ring-[#b8913a]/60 transition cursor-pointer"
                               title="Copy code"
                             >
                               <Copy size={13} />
@@ -600,11 +615,11 @@ const Page = () => {
                           )}
                         </div>
 
-                        <div className="border-t border-dashed border-gray-200 my-3 pt-3 flex justify-between items-center">
-                          <div className="font-mono font-bold text-xs text-primary bg-primary/5 px-2.5 py-1 rounded-lg border border-primary/10">
+                        <div className="border-t border-dashed border-[#b8913a]/30 mt-4 mb-1 pt-4 flex flex-wrap justify-between items-center gap-2">
+                          <div className="font-semibold text-xs tracking-[0.12em] text-[#8a6820] bg-[#f3e6c2]/50 px-3 py-1.5 rounded-full ring-1 ring-[#b8913a]/25 break-all">
                             {coupon.coupon_code}
                           </div>
-                          <div className="text-[10px] text-gray-400">
+                          <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a7a55] tabular-nums">
                             Exp: {new Date(coupon.end_date).toLocaleDateString()}
                           </div>
                         </div>
@@ -685,6 +700,7 @@ const Page = () => {
             />
           )}
         </div>
+        </main>
       </div>
     </PrivateRoute>
   );

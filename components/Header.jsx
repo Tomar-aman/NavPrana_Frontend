@@ -33,7 +33,7 @@ import Toran from "./festive/Toran";
 const NAV_LINKS = [
   { label: "Home", path: "/", icon: Home },
   { label: "Products", path: "/products", icon: ShoppingBag },
-  { label: "Spin & Win 🎡", path: "/spin", icon: Gift },
+  { label: "Spin & Win", path: "/spin", icon: Gift },
   { label: "About", path: "/about", icon: Info },
   { label: "Contact", path: "/contact", icon: MessageSquare },
 ];
@@ -132,7 +132,7 @@ const Header = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 32, opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="bg-primary flex items-center overflow-hidden"
+            className="bg-[#12201a] border-b border-[#c9a148]/25 flex items-center overflow-hidden"
           >
             {/* NOTE: this bar renders on EVERY page. It previously carried five
                 health claims — "Boosts Immunity", "Enhances Brain Health",
@@ -143,25 +143,33 @@ const Header = () => {
                 are all facts stated elsewhere on the site — and free shipping
                 on every page converts better than a brain-health claim anyway.
                 Keep anything added here factual. */}
-            <div className="animate-marquee whitespace-nowrap text-white text-xs font-medium tracking-wide">
-              {festival?.name === "Diwali" && (
-                <>
-                  <span className="mx-8">🪔 Shubh Deepavali from NavPrana</span>
-                  <span className="mx-8">🪔 Order by {festival.orderBy} for delivery before Diwali</span>
-                </>
-              )}
-              <span className="mx-8">🚚 Free shipping above ₹{Math.round(pricing.free_shipping_threshold)}</span>
-              <span className="mx-8">🧈 Hand-churned bilona method</span>
-              <span className="mx-8">🌾 Grass-fed, open grazing</span>
-              <span className="mx-8">✅ FSSAI certified</span>
-              <span className="mx-8">🫙 One ingredient, nothing added</span>
+            <div className="animate-marquee whitespace-nowrap text-[#f3e6c2] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em]">
+              {/* ✦ separators in gold, matching the homepage ribbon. */}
+              {[
+                ...(festival?.name === "Diwali"
+                  ? [
+                      "🪔 Shubh Deepavali from NavPrana",
+                      `Order by ${festival.orderBy} for delivery before Diwali`,
+                    ]
+                  : []),
+                `Free shipping above ₹${Math.round(pricing.free_shipping_threshold)}`,
+                "Hand-churned bilona method",
+                "Grass-fed, open grazing",
+                "FSSAI certified",
+                "One ingredient, nothing added",
+              ].map((text) => (
+                <span key={text} className="inline-flex items-center">
+                  <span className="mx-7">{text}</span>
+                  <span aria-hidden="true" className="text-[#c9a148]">✦</span>
+                </span>
+              ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* MAIN HEADER */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div className="bg-white/95 backdrop-blur-md border-b border-[#b8913a]/15 shadow-[0_6px_28px_-14px_rgba(18,32,26,0.14)]">
         <div className="container mx-auto px-6 py-3">
           <div className="flex items-center justify-between">
             {/* Logo */}
@@ -171,7 +179,7 @@ const Header = () => {
                 alt="NavPrana Organics"
                 width={160}
                 height={60}
-                className="w-36 md:w-40"
+                className="w-32 md:w-36 lg:w-40"
               />
             </Link>
 
@@ -184,9 +192,9 @@ const Header = () => {
                   <Link
                     key={item.label}
                     href={item.path}
-                    className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-all ${isActive
-                      ? "text-primary bg-primary/5"
-                      : "text-gray-600 hover:text-foreground hover:bg-gray-50"
+                    className={`relative whitespace-nowrap px-2 lg:px-4 py-2 text-[10.5px] lg:text-xs font-semibold uppercase tracking-[0.1em] lg:tracking-[0.16em] transition-colors ${isActive
+                      ? "text-[#1b261b]"
+                      : "text-[#5f6b5c] hover:text-[#8a6820]"
                       }`}
                   >
                     {item.label}
@@ -195,7 +203,7 @@ const Header = () => {
                     {isActive && (
                       <motion.span
                         layoutId="activeNav"
-                        className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary"
+                        className="absolute -bottom-0.5 left-2 right-2 lg:left-4 lg:right-4 h-px bg-gradient-to-r from-transparent via-[#b8913a] to-transparent"
                       />
                     )}
                   </Link>
@@ -208,11 +216,12 @@ const Header = () => {
               {/* Cart */}
               <Link
                 href="/cart"
-                className="relative p-2 rounded-xl hover:bg-gray-50 transition"
+                aria-label="Cart"
+                className="relative p-2.5 rounded-full hover:bg-[#f3e6c2]/50 transition"
               >
-                <ShoppingCart className="h-5 w-5 text-gray-700" />
+                <ShoppingCart className="h-5 w-5 text-[#1b261b]" strokeWidth={1.6} />
                 {cartItemQuantity > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-primary text-white text-[10px] font-bold h-[18px] min-w-[18px] px-1 rounded-full flex items-center justify-center">
+                  <span className="absolute top-0 right-0 bg-gradient-to-br from-[#f0d790] to-[#b8913a] text-[#12201a] text-[10px] font-bold h-[18px] min-w-[18px] px-1 rounded-full flex items-center justify-center ring-2 ring-white">
                     {cartItemQuantity}
                   </span>
                 )}
@@ -222,7 +231,7 @@ const Header = () => {
               {!isAuthenticated ? (
                 <Link
                   href="/signin"
-                  className="hidden sm:flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-primary/90 transition shadow-sm"
+                  className="hidden sm:inline-flex np-btn-primary np-btn-sm whitespace-nowrap"
                 >
                   Sign In
                 </Link>
@@ -233,31 +242,31 @@ const Header = () => {
                       setIsProfileOpen(!isProfileOpen);
                       setIsOpen(false);
                     }}
-                    className={`flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl transition cursor-pointer ${isProfileOpen
-                      ? "bg-gray-100"
-                      : "hover:bg-gray-50"
+                    className={`flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full border transition cursor-pointer ${isProfileOpen
+                      ? "bg-[#f3e6c2]/50 border-[#b8913a]/40"
+                      : "border-transparent hover:bg-[#f3e6c2]/40 hover:border-[#b8913a]/25"
                       }`}
                   >
                     {/* Avatar circle */}
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-[#12201a] ring-1 ring-[#e2c47a]/40 flex items-center justify-center overflow-hidden">
                       {profile?.profile_picture ? (
                         <img
                           src={profile.profile_picture}
                           alt=""
-                          className="w-8 h-8 rounded-lg object-cover"
+                          className="w-8 h-8 rounded-full object-cover"
                         />
                       ) : (
-                        <span className="text-xs font-bold text-primary">
+                        <span className="text-[11px] font-semibold tracking-wide text-[#f0d790]">
                           {initials}
                         </span>
                       )}
                     </div>
-                    <span className="hidden sm:inline text-sm font-medium text-foreground max-w-[80px] truncate">
+                    <span className="hidden sm:inline text-sm font-medium text-[#1b261b] max-w-[80px] truncate">
                       {capitalize(profile?.first_name)}
                     </span>
                     <ChevronDown
                       size={14}
-                      className={`hidden sm:block text-gray-400 transition-transform ${isProfileOpen ? "rotate-180" : ""
+                      className={`hidden sm:block text-[#b8913a] transition-transform ${isProfileOpen ? "rotate-180" : ""
                         }`}
                     />
                   </button>
@@ -269,15 +278,15 @@ const Header = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.95 }}
                         transition={{ duration: 0.15, ease: "easeOut" }}
-                        className="absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-gray-100 shadow-lg overflow-hidden"
+                        className="absolute right-0 mt-3 w-60 bg-[#fffdf8] rounded-2xl border border-[#b8913a]/25 shadow-[0_30px_60px_-24px_rgba(18,32,26,0.4)] overflow-hidden"
                       >
                         {/* User info */}
-                        <div className="px-4 py-3 border-b border-gray-100">
-                          <p className="text-sm font-semibold text-foreground truncate">
+                        <div className="px-4 py-3.5 border-b border-[#b8913a]/15 bg-[#f2eadb]/60">
+                          <p className="text-sm font-semibold text-[#1b261b] truncate">
                             {capitalize(profile?.first_name)}{" "}
                             {capitalize(profile?.last_name)}
                           </p>
-                          <p className="text-xs text-muted-foreground truncate">
+                          <p className="text-xs text-[#6b5a35] truncate">
                             {profile?.email}
                           </p>
                         </div>
@@ -286,41 +295,41 @@ const Header = () => {
                         <div className="py-1.5">
                            <Link
                             href="/profile"
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-gray-50 transition"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#1b261b] hover:bg-[#f3e6c2]/40 transition"
                           >
-                            <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
-                              <User size={14} className="text-primary" />
+                            <div className="np-medallion w-7 h-7">
+                              <User size={13} />
                             </div>
                             My Profile
                           </Link>
                           <Link
                             href="/my-coupons"
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-gray-50 transition"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#1b261b] hover:bg-[#f3e6c2]/40 transition"
                           >
-                            <div className="w-7 h-7 rounded-lg bg-amber-50 flex items-center justify-center">
-                              <Tag size={14} className="text-amber-600" />
+                            <div className="np-medallion w-7 h-7">
+                              <Tag size={13} />
                             </div>
                             My Coupons
                           </Link>
                           <Link
                             href="/order"
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground hover:bg-gray-50 transition"
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#1b261b] hover:bg-[#f3e6c2]/40 transition"
                           >
-                            <div className="w-7 h-7 rounded-lg bg-blue-50 flex items-center justify-center">
-                              <Package size={14} className="text-blue-600" />
+                            <div className="np-medallion w-7 h-7">
+                              <Package size={13} />
                             </div>
                             My Orders
                           </Link>
                         </div>
 
                         {/* Logout */}
-                        <div className="border-t border-gray-100 py-1.5">
+                        <div className="border-t border-[#b8913a]/15 py-1.5">
                           <button
                             onClick={handleLogout}
-                            className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition cursor-pointer"
+                            className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-[#9f2d20] hover:bg-[#9f2d20]/5 transition cursor-pointer"
                           >
-                            <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center">
-                              <LogOut size={14} className="text-red-500" />
+                            <div className="w-7 h-7 rounded-full bg-[#9f2d20]/8 ring-1 ring-[#9f2d20]/20 flex items-center justify-center">
+                              <LogOut size={13} className="text-[#9f2d20]" />
                             </div>
                             Log Out
                           </button>
@@ -333,16 +342,17 @@ const Header = () => {
 
               {/* Mobile Toggle */}
               <button
-                className="md:hidden p-2 rounded-xl hover:bg-gray-50 transition cursor-pointer"
+                aria-label={isOpen ? "Close menu" : "Open menu"}
+                className="md:hidden p-2.5 rounded-full hover:bg-[#f3e6c2]/50 transition cursor-pointer"
                 onClick={() => {
                   setIsOpen(!isOpen);
                   setIsProfileOpen(false);
                 }}
               >
                 {isOpen ? (
-                  <X size={20} className="text-gray-700" />
+                  <X size={20} className="text-[#1b261b]" />
                 ) : (
-                  <Menu size={20} className="text-gray-700" />
+                  <Menu size={20} className="text-[#1b261b]" />
                 )}
               </button>
             </div>
@@ -358,7 +368,7 @@ const Header = () => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="md:hidden bg-white/95 backdrop-blur-md border-b border-gray-100 overflow-hidden"
+            className="md:hidden bg-[#fffdf8]/97 backdrop-blur-md border-b border-[#b8913a]/20 overflow-hidden"
           >
             <div className="px-4 py-3 space-y-1">
               {NAV_LINKS.map((item) => {
@@ -370,19 +380,15 @@ const Header = () => {
                     key={item.label}
                     href={item.path}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition ${isActive
-                      ? "text-primary bg-primary/5"
-                      : "text-gray-600 hover:bg-gray-50"
+                    className={`flex items-center gap-3 px-3 py-3 rounded-2xl text-xs font-semibold uppercase tracking-[0.14em] transition ${isActive
+                      ? "text-[#1b261b] bg-[#f3e6c2]/50"
+                      : "text-[#5f6b5c] hover:bg-[#f3e6c2]/30"
                       }`}
                   >
                     <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center ${isActive ? "bg-primary/10" : "bg-gray-100"
-                        }`}
+                      className={`np-medallion w-8 h-8 ${isActive ? "" : "opacity-80"}`}
                     >
-                      <Icon
-                        size={16}
-                        className={isActive ? "text-primary" : "text-gray-500"}
-                      />
+                      <Icon size={15} />
                     </div>
                     {item.label}
                   </Link>
@@ -394,7 +400,7 @@ const Header = () => {
                 <Link
                   href="/signin"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 mt-2 py-3 bg-primary text-white text-sm font-medium rounded-xl"
+                  className="np-btn-primary np-btn-block mt-3"
                 >
                   Sign In
                 </Link>

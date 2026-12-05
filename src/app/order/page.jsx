@@ -18,12 +18,14 @@ import {
   ArrowRight,
   ShieldCheck,
   AlertTriangle,
+  PenLine,
 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { getOrder } from "@/redux/features/orderSlice";
 import PrivateRoute from "../../../components/PrivateRoute";
 import { useSearchParams, useRouter } from "next/navigation";
 import AddReviewModal from "../../../components/AddReviewModal";
+import PageHero from "../../../components/premium/PageHero";
 
 const Page = () => {
   const dispatch = useDispatch();
@@ -53,14 +55,16 @@ const Page = () => {
       year: "numeric",
     });
 
+  // Visual tint per status: delivered → forest, cancelled/failed → deep red,
+  // everything still in motion → gold-deep.
   const statusStyle = {
-    Processing: "bg-yellow-50 text-yellow-700 border-yellow-200",
-    Delivered: "bg-green-50 text-green-700 border-green-200",
-    Shipped: "bg-blue-50 text-blue-700 border-blue-200",
-    Cancelled: "bg-red-50 text-red-700 border-red-200",
-    Pending: "bg-gray-50 text-gray-700 border-gray-200",
-    Accepted: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    Failed: "bg-red-50 text-red-700 border-red-200",
+    Processing: "border-[#8a6820]/35 bg-[#f3e6c2]/50 text-[#8a6820]",
+    Delivered: "border-[#1b4d23]/30 bg-[#1b4d23]/[0.07] text-[#1b4d23]",
+    Shipped: "border-[#8a6820]/35 bg-[#f3e6c2]/50 text-[#8a6820]",
+    Cancelled: "border-[#9f2d20]/30 bg-[#9f2d20]/[0.06] text-[#9f2d20]",
+    Pending: "border-[#8a6820]/35 bg-[#f3e6c2]/50 text-[#8a6820]",
+    Accepted: "border-[#8a6820]/35 bg-[#f3e6c2]/50 text-[#8a6820]",
+    Failed: "border-[#9f2d20]/30 bg-[#9f2d20]/[0.06] text-[#9f2d20]",
   };
 
   const statusIcon = {
@@ -112,54 +116,54 @@ const Page = () => {
 
   return (
     <PrivateRoute>
-      <div className="min-h-screen bg-background px-4 py-24">
-        <div className="max-w-5xl mx-auto">
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-5">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary uppercase tracking-wider mb-2">
-                <Package size={14} />
-                My Orders
-              </div>
-              <h1 className="text-2xl md:text-3xl font-bold">
-                Order History
-              </h1>
-            </div>
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-2 bg-primary text-white text-sm font-medium px-4 py-2 rounded-xl hover:bg-primary/90 transition"
-            >
-              <ShoppingBag size={15} />
-              Continue Shopping
-            </Link>
-          </div>
+      <div className="np-page">
+        <PageHero
+          tone="light"
+          size="sm"
+          eyebrow="My Orders"
+          title={
+            <>
+              Order <em>History</em>
+            </>
+          }
+        >
+          <Link
+            href="/products"
+            className="np-btn-primary np-btn-sm"
+          >
+            <ShoppingBag size={15} />
+            Continue Shopping
+          </Link>
+        </PageHero>
 
+        <main className="np-surface px-4 sm:px-6 py-10 md:py-14">
+        <div className="max-w-5xl mx-auto">
           {/* Filters */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-3 mb-5 flex gap-3">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={15} />
+          <div className="np-card p-2.5 sm:p-3 mb-6 flex gap-2.5 sm:gap-3">
+            <div className="relative flex-1 min-w-0">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b8913a]" size={15} />
               <input
-                className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-xl text-sm focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none transition"
+                className="np-input pl-10 pr-3 text-sm"
                 placeholder="Search by order ID"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
 
-            <div className="relative w-44">
+            <div className="relative w-40 sm:w-52 shrink-0">
               <button
                 onClick={() => setOpen((p) => !p)}
-                className="w-full border border-gray-200 rounded-xl px-3 py-2 bg-white flex items-center justify-between text-sm cursor-pointer"
+                className="np-input flex items-center justify-between gap-2 px-3.5 text-sm text-left cursor-pointer"
               >
-                <span className="flex items-center gap-2">
-                  <currentStatus.icon size={14} />
+                <span className="flex items-center gap-2 min-w-0 truncate">
+                  <currentStatus.icon size={14} className="shrink-0 text-[#b8913a]" />
                   {currentStatus.label}
                 </span>
-                <ChevronDown size={14} />
+                <ChevronDown size={14} className="shrink-0 text-[#8a6820]" />
               </button>
 
               {open && (
-                <div className="absolute z-10 mt-1 w-full bg-white border border-gray-100 rounded-xl shadow-lg overflow-hidden">
+                <div className="absolute right-0 z-10 mt-2 w-full min-w-[11rem] np-card p-1.5 overflow-hidden shadow-[0_30px_60px_-24px_rgba(60,45,20,0.5)]">
                   {statusOptions.map((option) => (
                     <button
                       key={option.value}
@@ -167,7 +171,10 @@ const Page = () => {
                         setStatusFilter(option.value);
                         setOpen(false);
                       }}
-                      className="w-full px-3 py-2 flex items-center gap-2 text-sm hover:bg-primary hover:text-white cursor-pointer text-left transition"
+                      className={`w-full px-3 py-2.5 flex items-center gap-2 text-sm rounded-xl cursor-pointer text-left transition ${statusFilter === option.value
+                        ? "bg-[#12201a] text-[#f3e6c2]"
+                        : "text-[#1b261b] hover:bg-[#f3e6c2]/60"
+                        }`}
                     >
                       <option.icon size={14} />
                       {option.label}
@@ -180,69 +187,71 @@ const Page = () => {
 
           {/* Orders */}
           {fetchLoading ? (
-            <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center">
-              <p className="text-sm text-muted-foreground">Loading orders...</p>
+            <div className="np-card p-10 md:p-14 text-center">
+              <p className="text-sm text-[#5f6b5c]">Loading orders...</p>
             </div>
           ) : filteredOrders.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center">
-              <div className="mx-auto w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center mb-3">
-                <Package className="h-6 w-6 text-muted-foreground" />
+            <div className="np-card p-10 md:p-14 text-center">
+              <div className="np-medallion mx-auto w-14 h-14 mb-4">
+                <Package className="h-5 w-5" strokeWidth={1.6} />
               </div>
-              <p className="text-sm font-medium mb-1">No orders found</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-base font-semibold text-[#1b261b] mb-1">No orders found</p>
+              <p className="text-sm text-[#5f6b5c]">
                 Try adjusting your filters or search query
               </p>
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {filteredOrders.map((order) => {
                 const Icon = statusIcon[order.status_display];
 
                 return (
                   <div
                     key={order.id}
-                    className="bg-white rounded-2xl border border-gray-100 p-4 hover:border-gray-200 transition"
+                    className="np-card p-4 sm:p-6 hover:border-[#b8913a]/50"
                   >
                     {/* Top Row */}
-                    <div className="flex justify-between items-center mb-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-sm font-bold text-primary">
+                    <div className="flex justify-between items-start gap-3">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0">
+                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a6820]">
                           ORD - {order.id}
                         </span>
                         <span
-                          className={`inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md border ${statusStyle[order.status_display] || "bg-gray-50 text-gray-700 border-gray-200"
+                          className={`np-chip gap-1.5 py-1 px-2.5 ${statusStyle[order.status_display] || ""
                             }`}
                         >
-                          {Icon && <Icon size={10} />}
+                          {Icon && <Icon size={11} />}
                           {order.status_display}
                         </span>
                       </div>
-                      <p className="text-sm font-bold text-foreground">
+                      <p className="text-base sm:text-lg font-semibold tabular-nums tracking-[-0.01em] text-[#1b261b] shrink-0">
                         ₹{order.final_amount}
                       </p>
                     </div>
 
                     {/* Date */}
-                    <p className="text-[11px] text-muted-foreground flex items-center gap-1 mb-3">
-                      <Calendar size={11} />
+                    <p className="text-[11px] text-[#8a7a55] flex items-center gap-1.5 mt-2 mb-4">
+                      <Calendar size={11} className="text-[#b8913a]" />
                       Ordered on {formatDate(order.created_at)}
                     </p>
 
                     {/* Product + View */}
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2.5">
-                        <img
-                          src={order.first_product_image}
-                          alt="Product"
-                          className="w-10 h-10 rounded-lg object-cover"
-                        />
-                        <div>
-                          <p className="text-xs font-medium text-foreground">
+                    <div className="flex justify-between items-center gap-3 border-t border-[#b8913a]/15 pt-4">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="shrink-0 rounded-xl bg-[#faf6ee] p-1 ring-1 ring-[#b8913a]/35">
+                          <img
+                            src={order.first_product_image}
+                            alt="Product"
+                            className="w-12 h-12 rounded-lg object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-[#1b261b] truncate">
                             {order.first_product_name ||
                               order.items?.[0]?.product?.name ||
                               "Product"}
                           </p>
-                          <p className="text-[10px] text-muted-foreground">
+                          <p className="text-[11px] text-[#8a7a55] mt-0.5">
                             {order.items_count} item(s)
                           </p>
                         </div>
@@ -250,23 +259,23 @@ const Page = () => {
 
                       <Link
                         href={`/order-details/${order.id}`}
-                        className="flex items-center gap-1 text-xs font-medium border border-gray-200 px-3 py-1.5 rounded-lg hover:bg-gray-50 transition"
+                        className="np-btn-outline np-btn-sm gap-1.5 px-4 shrink-0"
                       >
-                        <Eye size={12} />
+                        <Eye size={13} />
                         View
-                        <ArrowRight size={12} />
+                        <ArrowRight size={13} />
                       </Link>
                     </div>
 
                     {/* Delivered + Review */}
                     {order.status_display === "Delivered" && (
-                      <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-green-50 border border-green-100 rounded-xl p-3">
-                        <div className="flex items-center gap-1.5 text-green-700 text-xs font-medium">
+                      <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl bg-[#1b4d23]/[0.06] ring-1 ring-[#1b4d23]/15 p-3.5">
+                        <div className="flex items-center gap-1.5 text-[#1b4d23] text-xs font-medium">
                           <CheckCircle2 size={14} />
                           Order delivered successfully
                         </div>
                         <button
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-white hover:bg-primary/90 transition cursor-pointer"
+                          className="np-btn-primary np-btn-sm justify-center cursor-pointer"
                           onClick={() => {
                             setReviewData({
                               orderId: order.id,
@@ -277,7 +286,8 @@ const Page = () => {
                             setShowReviewModal(true);
                           }}
                         >
-                          ✍️ Write Review
+                          <PenLine size={13} />
+                          Write Review
                         </button>
                       </div>
                     )}
@@ -289,11 +299,11 @@ const Page = () => {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex justify-center items-center gap-1.5 mt-8 flex-wrap">
+            <div className="flex justify-center items-center gap-2 mt-10 flex-wrap">
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((p) => p - 1)}
-                className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50 transition"
+                className="min-w-10 h-10 px-3 text-sm text-[#1b261b] bg-[#fffdf8] rounded-full ring-1 ring-[#b8913a]/30 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#f3e6c2]/50 transition cursor-pointer"
               >
                 ←
               </button>
@@ -302,7 +312,7 @@ const Page = () => {
                 page === "..." ? (
                   <span
                     key={`dots-${index}`}
-                    className="px-2 py-1.5 text-xs text-muted-foreground"
+                    className="px-1.5 text-xs text-[#8a7a55]"
                   >
                     …
                   </span>
@@ -310,9 +320,9 @@ const Page = () => {
                   <button
                     key={page}
                     onClick={() => setCurrentPage(page)}
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition ${currentPage === page
-                        ? "bg-primary text-white border-primary"
-                        : "border-gray-200 hover:bg-gray-50"
+                    className={`min-w-10 h-10 px-3 rounded-full text-xs font-semibold tabular-nums transition cursor-pointer ${currentPage === page
+                        ? "bg-[#12201a] text-[#f3e6c2] ring-1 ring-[#e2c47a]/40"
+                        : "bg-[#fffdf8] text-[#1b261b] ring-1 ring-[#b8913a]/30 hover:bg-[#f3e6c2]/50"
                       }`}
                   >
                     {page}
@@ -323,7 +333,7 @@ const Page = () => {
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage((p) => p + 1)}
-                className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50 transition"
+                className="min-w-10 h-10 px-3 text-sm text-[#1b261b] bg-[#fffdf8] rounded-full ring-1 ring-[#b8913a]/30 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#f3e6c2]/50 transition cursor-pointer"
               >
                 →
               </button>
@@ -344,6 +354,7 @@ const Page = () => {
             />
           )}
         </div>
+        </main>
       </div>
     </PrivateRoute>
   );

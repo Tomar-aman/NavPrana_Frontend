@@ -35,7 +35,7 @@ const SIZES = {
     rating: { box: "px-2 py-0.5", icon: 12, text: "text-xs" },
     price: "text-xl",
     gapBelowPrice: "mb-4",
-    cta: "text-sm",
+    cta: "text-[11px] md:text-xs",
   },
   sm: {
     image: "aspect-square",
@@ -46,8 +46,25 @@ const SIZES = {
     gapBelowPrice: "mb-3",
     // A shade smaller: at this size two buttons share the card's width and
     // "Add to Cart" is the label with the least room to spare.
-    cta: "text-[13px]",
+    cta: "text-[11px] md:text-xs",
   },
+};
+
+// Luxury skin shared by both grids: ivory card, gold hairline, forest and
+// gold controls — the same language as the rest of the site.
+const LUX_SKIN = {
+  card: "group relative bg-[#fffdf8] rounded-3xl border border-[#b8913a]/20 shadow-[0_20px_48px_-30px_rgba(60,45,20,0.4)] hover:shadow-[0_36px_70px_-34px_rgba(60,45,20,0.52)] hover:border-[#b8913a]/45 hover:-translate-y-1.5 transition-all duration-500 overflow-hidden flex flex-col h-full",
+  imageBg: "bg-[#f7f2e7]",
+  badge: "absolute top-4 left-4 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] rounded-full bg-[#12201a] text-[#f0d790] ring-1 ring-[#e2c47a]/40 shadow-sm z-20",
+  title: "text-lg md:text-xl font-semibold tracking-tight text-[#1b261b] leading-snug",
+  ratingBox: "bg-[#f3e6c2]/75 ring-1 ring-[#b8913a]/25 rounded-full",
+  ratingText: "text-[#8a6820]",
+  star: "text-[#b8913a] fill-[#b8913a]",
+  chip: "px-2.5 py-1 rounded-full border border-[#b8913a]/25 text-[#6b5a35] text-[10px] uppercase tracking-[0.08em] font-medium",
+  price: "text-2xl font-bold tracking-tight tabular-nums text-[#1b261b]",
+  sizeTag: "text-[10px] uppercase tracking-[0.16em] text-[#8a6820] font-semibold border border-[#b8913a]/30 px-2.5 py-1 rounded-full",
+  addBtn: "border border-[#1b3324]/80 bg-transparent text-[#1b3324] hover:bg-[#1b3324] hover:text-[#fbf5e6] rounded-full uppercase tracking-[0.08em]",
+  buyBtn: "bg-gradient-to-br from-[#2d6e2d] to-[#173d1d] text-[#fbf5e6] hover:brightness-110 rounded-full uppercase tracking-[0.08em] shadow-[0_12px_24px_-12px_rgba(23,61,29,0.8)]",
 };
 
 export default function ProductCard({
@@ -59,6 +76,7 @@ export default function ProductCard({
 }) {
   const router = useRouter();
   const s = SIZES[size] ?? SIZES.sm;
+  const k = LUX_SKIN;
   const href = `/products/${generateSlug(product.name)}`;
 
   // family_rating pools the ratings of a product's other pack sizes, so the
@@ -68,25 +86,25 @@ export default function ProductCard({
   const reviewCount = product.family_review_count ?? product.reviews?.length ?? 0;
 
   return (
-    <div className="group relative bg-white rounded-2xl border border-gray-100 hover:border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col h-full">
+    <div className={k.card}>
       {/* Image */}
-      <div className={`relative w-full ${s.image} overflow-hidden bg-gray-50`}>
+      <div className={`relative w-full ${s.image} overflow-hidden ${k.imageBg}`}>
         <AutoCycleImage
           images={product.images}
           alt={product.name}
           className="group-hover:scale-105"
         />
         {product.discount_precent && (
-          <div className="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-bold rounded-lg bg-primary text-white shadow-sm z-20">
+          <div className={k.badge}>
             Save {parseInt(product.discount_precent)}%
           </div>
         )}
       </div>
 
       {/* Info */}
-      <div className={`${s.body} flex flex-col flex-1`}>
+      <div className={`${size === "lg" ? "p-6 md:p-7" : "p-5 md:p-6"} flex flex-col flex-1`}>
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className={`${s.title} font-semibold text-foreground leading-tight`}>
+          <h3 className={k.title || `${s.title} font-semibold text-foreground leading-tight`}>
             <Link
               href={href}
               className="hover:text-primary transition before:absolute before:inset-0 before:z-10 before:content-['']"
@@ -96,17 +114,17 @@ export default function ProductCard({
           </h3>
           {rating > 0 && (
             <div
-              className={`flex items-center gap-1 shrink-0 ${s.rating.box} bg-primary/10 rounded-md`}
+              className={`flex items-center gap-1 shrink-0 ${s.rating.box} ${k.ratingBox}`}
             >
               <Star
                 size={s.rating.icon}
-                className="text-primary fill-primary"
+                className={k.star}
               />
-              <span className={`${s.rating.text} font-bold text-primary`}>
+              <span className={`${s.rating.text} font-bold ${k.ratingText}`}>
                 {Number(rating).toFixed(1)}
               </span>
               {reviewCount > 0 && (
-                <span className={`${s.rating.text} font-medium text-primary/70`}>
+                <span className={`${s.rating.text} font-medium ${k.ratingText} opacity-70`}>
                   ({reviewCount})
                 </span>
               )}
@@ -120,7 +138,7 @@ export default function ProductCard({
             {product.features.slice(0, 3).map((feature, i) => (
               <span
                 key={i}
-                className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[11px] font-medium"
+                className={k.chip}
               >
                 {feature.feature}
               </span>
@@ -131,7 +149,7 @@ export default function ProductCard({
         {/* Price + size */}
         <div className={`flex items-end justify-between ${s.gapBelowPrice}`}>
           <div className="flex items-baseline gap-2">
-            <span className={`${s.price} font-bold text-foreground`}>
+            <span className={k.price || `${s.price} font-bold text-foreground`}>
               ₹{product.price}
             </span>
             {product.max_price &&
@@ -142,7 +160,7 @@ export default function ProductCard({
               )}
           </div>
           {product.size && (
-            <span className="text-xs text-muted-foreground font-medium bg-gray-50 px-2 py-0.5 rounded">
+            <span className={k.sizeTag}>
               {product.size}
             </span>
           )}
@@ -160,7 +178,7 @@ export default function ProductCard({
             onClick={() =>
               isInCart ? router.push("/cart") : onAddToCart(product.id)
             }
-            className={`w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-primary bg-white text-primary ${s.cta} font-semibold hover:bg-primary/5 transition cursor-pointer whitespace-nowrap`}
+            className={`w-full flex items-center justify-center gap-1.5 px-3 py-2.5 ${s.cta} ${k.addBtn} font-semibold transition cursor-pointer whitespace-nowrap`}
           >
             <ShoppingCart size={14} />
             {isInCart ? "Go to Cart" : "Add to Cart"}
@@ -169,7 +187,7 @@ export default function ProductCard({
           {onBuyNow && (
             <button
               onClick={() => onBuyNow(product.id)}
-              className={`w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-primary text-white ${s.cta} font-semibold hover:bg-primary/90 transition cursor-pointer whitespace-nowrap`}
+              className={`w-full flex items-center justify-center gap-1.5 px-3 py-2.5 ${s.cta} ${k.buyBtn} font-semibold transition cursor-pointer whitespace-nowrap`}
             >
               <Zap size={14} />
               Buy Now

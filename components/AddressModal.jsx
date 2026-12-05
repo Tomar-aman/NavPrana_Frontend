@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { X, MapPin, CheckCircle2, AlertTriangle } from "lucide-react";
+import { X, MapPin, CheckCircle2, AlertTriangle, ChevronDown } from "lucide-react";
 import { usePincodeLookup } from "@/hooks/usePincodeLookup";
 import NavPranaLoader from "./NavPranaLoader";
 
@@ -118,34 +118,34 @@ const AddressModal = ({
   };
 
   const inputClass = (field) =>
-    `w-full px-3 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition ${errors[field] ? "border-red-300" : "border-gray-200"
+    `np-input ${errors[field] ? "border-[#9f2d20]/60 hover:border-[#9f2d20]/70 focus:border-[#9f2d20] focus:shadow-[0_0_0_4px_rgba(159,45,32,0.12)]" : ""
     }`;
 
   const pinHint = () => {
     if (errors.postal_code) return null;
     if (pinStatus === "loading")
       return (
-        <p className="flex items-center gap-1 text-gray-500 text-xs mt-1">
+        <p className="flex items-center gap-1 text-[#8a7a55] text-xs mt-1.5">
           Checking PIN code…
         </p>
       );
     if (pinStatus === "resolved")
       return (
-        <p className="flex items-center gap-1 text-green-600 text-xs mt-1">
+        <p className="flex items-center gap-1 text-[#1b4d23] text-xs mt-1.5">
           <CheckCircle2 size={12} />
           {pinDetails.city}, {pinDetails.state}
         </p>
       );
     if (pinStatus === "not_found")
       return (
-        <p className="flex items-center gap-1 text-red-500 text-xs mt-1">
+        <p className="flex items-center gap-1 text-[#9f2d20] text-xs mt-1.5">
           <AlertTriangle size={12} />
           This PIN code does not exist
         </p>
       );
     if (pinStatus === "unreachable")
       return (
-        <p className="flex items-center gap-1 text-amber-600 text-xs mt-1">
+        <p className="flex items-center gap-1 text-[#8a6820] text-xs mt-1.5">
           <AlertTriangle size={12} />
           Could not verify PIN — fill city and state yourself
         </p>
@@ -155,51 +155,52 @@ const AddressModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)", backdropFilter: "blur(2px)" }}
+      className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#12201a]/60 backdrop-blur-sm"
     >
       {isSubmitting && <NavPranaLoader />}
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div className="np-modal w-full max-w-md overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <div className="flex items-center gap-2">
-            <MapPin size={18} className="text-primary" />
-            <h2 className="text-lg font-semibold text-foreground">
+        <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-[#b8913a]/15">
+          <div className="flex items-center gap-3">
+            <div className="np-medallion w-10 h-10">
+              <MapPin size={16} strokeWidth={1.7} />
+            </div>
+            <h2 className="np-display text-xl">
               {isEdit ? "Edit Address" : "Add Address"}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full hover:bg-gray-100 transition cursor-pointer"
+            className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-[#8a7a55] ring-1 ring-[#b8913a]/30 hover:bg-[#f3e6c2]/50 hover:text-[#1b261b] transition-colors cursor-pointer"
           >
-            <X size={20} className="text-gray-400" />
+            <X size={18} />
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-4 max-h-[65vh] overflow-y-auto">
+        <div className="px-5 sm:px-6 py-6 space-y-5 max-h-[65vh] overflow-y-auto">
           {/* Address Line 1 */}
           <div>
-            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <label className="np-label">
               Address Line 1 *
             </label>
             <input
-              className={`mt-1 ${inputClass("address_line1")}`}
+              className={inputClass("address_line1")}
               placeholder="House no, street, locality"
               value={formData.address_line1 || ""}
               onChange={(e) => handleChange("address_line1", e.target.value)}
             />
             {errors.address_line1 && (
-              <p className="text-red-500 text-xs mt-1">{errors.address_line1}</p>
+              <p className="text-[#9f2d20] text-xs mt-1.5">{errors.address_line1}</p>
             )}
           </div>
 
           {/* Address Line 2 */}
           <div>
-            <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <label className="np-label">
               Address Line 2
             </label>
             <input
-              className={`mt-1 ${inputClass("address_line2")}`}
+              className={inputClass("address_line2")}
               placeholder="Landmark, area (optional)"
               value={formData.address_line2 || ""}
               onChange={(e) => handleChange("address_line2", e.target.value)}
@@ -208,13 +209,13 @@ const AddressModal = ({
 
           {/* PIN & Country — the PIN is asked before city and state because it
               is what fills them, straight from the India Post directory. */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div>
-              <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+              <label className="np-label">
                 PIN Code *
               </label>
               <input
-                className={`mt-1 ${inputClass("postal_code")}`}
+                className={inputClass("postal_code")}
                 placeholder="6-digit PIN"
                 maxLength={6}
                 inputMode="numeric"
@@ -227,16 +228,16 @@ const AddressModal = ({
                 }}
               />
               {errors.postal_code && (
-                <p className="text-red-500 text-xs mt-1">{errors.postal_code}</p>
+                <p className="text-[#9f2d20] text-xs mt-1.5">{errors.postal_code}</p>
               )}
               {pinHint()}
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+              <label className="np-label">
                 Country
               </label>
               <input
-                className={`mt-1 ${inputClass("country")} bg-gray-50/80 text-gray-500`}
+                className={`${inputClass("country")} text-[#5f6b5c]`}
                 value={formData.country || "India"}
                 disabled
               />
@@ -244,74 +245,81 @@ const AddressModal = ({
           </div>
 
           {/* City & State — auto-filled from the PIN above */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div>
-              <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+              <label className="np-label">
                 City *
               </label>
               <input
-                className={`mt-1 ${inputClass("city")}`}
+                className={inputClass("city")}
                 placeholder="Fills from PIN code"
                 value={formData.city || ""}
                 onChange={(e) => handleChange("city", e.target.value)}
               />
               {errors.city && (
-                <p className="text-red-500 text-xs mt-1">{errors.city}</p>
+                <p className="text-[#9f2d20] text-xs mt-1.5">{errors.city}</p>
               )}
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+              <label className="np-label">
                 State *
               </label>
-              <select
-                className={`mt-1 ${inputClass("state")} appearance-none ${stateLocked ? "bg-gray-50/80 text-gray-600" : "bg-white"
-                  }`}
-                value={formData.state || ""}
-                disabled={stateLocked}
-                onChange={(e) => handleChange("state", e.target.value)}
-              >
-                <option value="">Select state</option>
-                {INDIAN_STATES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
+              <div className="relative">
+                <select
+                  className={`${inputClass("state")} appearance-none pr-9 ${stateLocked ? "text-[#5f6b5c]" : ""
+                    }`}
+                  value={formData.state || ""}
+                  disabled={stateLocked}
+                  onChange={(e) => handleChange("state", e.target.value)}
+                >
+                  <option value="">Select state</option>
+                  {INDIAN_STATES.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#8a6820]"
+                />
+              </div>
               {errors.state && (
-                <p className="text-red-500 text-xs mt-1">{errors.state}</p>
+                <p className="text-[#9f2d20] text-xs mt-1.5">{errors.state}</p>
               )}
             </div>
           </div>
 
           {/* Default checkbox */}
-          <label className="flex items-center gap-2.5 cursor-pointer select-none">
+          <label className="flex items-center gap-3 min-h-10 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={formData.is_default || false}
               onChange={(e) =>
                 setFormData({ ...formData, is_default: e.target.checked })
               }
-              className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20 cursor-pointer"
+              className="w-4 h-4 rounded accent-[#1b4d23] cursor-pointer"
             />
-            <span className="text-sm text-foreground">
+            <span className="text-sm text-[#1b261b]">
               Set as default address
             </span>
           </label>
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 flex gap-3">
+        <div className="px-5 sm:px-6 py-4 border-t border-[#b8913a]/15 bg-[#faf6ee]/70 flex flex-col-reverse sm:flex-row gap-3">
           <button
             onClick={onClose}
             disabled={isSubmitting}
-            className="flex-1 py-2.5 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition cursor-pointer"
+            className="np-btn-outline np-btn-sm w-full sm:flex-1 justify-center cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex-1 py-2.5 text-sm font-medium rounded-xl bg-primary text-white hover:bg-primary/90 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="np-btn-primary np-btn-sm w-full sm:flex-1 justify-center cursor-pointer"
           >
             {isSubmitting ? (
               isEdit ? "Updating..." : "Saving..."

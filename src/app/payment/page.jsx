@@ -74,7 +74,7 @@ const PaymentPage = () => {
 
   return (
     <PrivateRoute>
-      <div className="min-h-screen" />
+      <div className="np-page np-grain" />
     </PrivateRoute>
   );
 };

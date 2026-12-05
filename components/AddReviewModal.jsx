@@ -119,35 +119,37 @@ const AddReviewModal = ({
   /* ---------------- UI ---------------- */
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)", backdropFilter: "blur(2px)" }}
-    >
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#12201a]/60 backdrop-blur-sm">
+      <div className="np-modal w-full max-w-md max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 className="text-lg font-semibold text-foreground">Write a Review</h2>
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-7 pt-6 pb-5 border-b border-[#b8913a]/15">
+          <div>
+            <div className="np-eyebrow np-eyebrow--left mb-2">Your Thoughts</div>
+            <h2 className="np-display text-2xl">Write a Review</h2>
+          </div>
           <button
             onClick={handleClose}
-            className="p-1 rounded-full hover:bg-gray-100 transition cursor-pointer"
+            className="w-10 h-10 shrink-0 rounded-full ring-1 ring-[#b8913a]/30 flex items-center justify-center text-[#6b5a35] hover:bg-[#f3e6c2]/50 hover:text-[#1b261b] transition cursor-pointer"
           >
-            <X size={20} className="text-gray-400" />
+            <X size={18} />
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-5">
+        <div className="px-5 sm:px-7 py-6 space-y-6 overflow-y-auto">
           {/* Product */}
-          <div className="flex items-center gap-3">
-            <img
-              src={productImage}
-              alt={productName}
-              className="w-12 h-12 rounded-lg object-cover border border-gray-100"
-            />
-            <div>
-              <p className="font-medium text-sm text-foreground leading-tight">
+          <div className="np-panel flex items-center gap-3.5 p-3">
+            <div className="shrink-0 rounded-xl bg-[#fffdf8] p-1 ring-1 ring-[#b8913a]/35">
+              <img
+                src={productImage}
+                alt={productName}
+                className="w-12 h-12 rounded-lg object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="font-semibold text-sm text-[#1b261b] leading-tight">
                 {productName}
               </p>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[#8a6820] mt-1 break-all">
                 Order #{orderId}
               </p>
             </div>
@@ -155,26 +157,27 @@ const AddReviewModal = ({
 
           {/* Rating */}
           <div>
-            <p className="text-sm font-medium text-foreground mb-2">Rating</p>
-            <div className="flex items-center gap-1">
+            <p className="np-label">Rating</p>
+            <div className="flex flex-wrap items-center gap-0.5">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
                   onClick={() => setRating(star)}
                   onMouseEnter={() => setHoverRating(star)}
                   onMouseLeave={() => setHoverRating(0)}
-                  className="focus:outline-none transition-transform hover:scale-110 cursor-pointer"
+                  className="p-1.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#b8913a]/50 transition-transform hover:scale-110 cursor-pointer"
                 >
                   <Star
+                    strokeWidth={1.5}
                     className={`w-7 h-7 transition-colors ${activeRating >= star
-                      ? "fill-amber-400 text-amber-400"
-                      : "text-gray-200"
+                      ? "fill-[#b8913a] text-[#b8913a]"
+                      : "text-[#e2d3ad]"
                       }`}
                   />
                 </button>
               ))}
               {activeRating > 0 && (
-                <span className="text-sm text-muted-foreground ml-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a6820] ml-2">
                   {ratingLabels[activeRating]}
                 </span>
               )}
@@ -183,17 +186,17 @@ const AddReviewModal = ({
 
           {/* Review text */}
           <div>
-            <p className="text-sm font-medium text-foreground mb-2">Your Review</p>
+            <p className="np-label">Your Review</p>
             <textarea
               value={reviewText}
               onChange={(e) => setReviewText(e.target.value)}
               placeholder="What did you like or dislike about this product?"
               maxLength={1000}
-              className="w-full border border-gray-200 rounded-xl p-3 min-h-[100px] text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
+              className="np-input min-h-[110px] resize-none leading-relaxed"
             />
-            <div className="flex justify-between mt-1">
-              <p className="text-xs text-muted-foreground">Min 10 characters</p>
-              <p className="text-xs text-muted-foreground">
+            <div className="flex justify-between mt-1.5">
+              <p className="text-[11px] text-[#8a7a55]">Min 10 characters</p>
+              <p className="text-[11px] text-[#8a7a55] tabular-nums">
                 {reviewText.length}/1000
               </p>
             </div>
@@ -201,9 +204,9 @@ const AddReviewModal = ({
 
           {/* Media upload */}
           <div>
-            <p className="text-sm font-medium text-foreground mb-2">
+            <p className="np-label">
               Photos & Videos{" "}
-              <span className="font-normal text-muted-foreground">(optional)</span>
+              <span className="normal-case tracking-normal font-normal text-[#8a7a55]">(optional)</span>
             </p>
 
             <input
@@ -219,7 +222,7 @@ const AddReviewModal = ({
               {mediaFiles.map((media, index) => (
                 <div
                   key={index}
-                  className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200 group"
+                  className="relative w-16 h-16 rounded-xl overflow-hidden ring-1 ring-[#b8913a]/35 group"
                 >
                   {media.type === "image" ? (
                     <img
@@ -228,15 +231,15 @@ const AddReviewModal = ({
                       alt="Upload preview"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gray-50 flex items-center justify-center">
-                      <Video size={20} className="text-gray-400" />
+                    <div className="w-full h-full bg-[#f2eadb] flex items-center justify-center">
+                      <Video size={20} className="text-[#8a6820]" />
                     </div>
                   )}
                   <button
                     onClick={() => removeMedia(index)}
-                    className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer"
+                    className="absolute inset-0 bg-[#12201a]/50 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 pointer-coarse:bg-[#12201a]/30 transition cursor-pointer"
                   >
-                    <X size={16} className="text-white" />
+                    <X size={16} className="text-[#fbf5e6]" />
                   </button>
                 </div>
               ))}
@@ -244,10 +247,10 @@ const AddReviewModal = ({
               {mediaFiles.length < 5 && (
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-16 h-16 rounded-lg border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-0.5 hover:border-primary/40 hover:bg-primary/5 transition cursor-pointer"
+                  className="w-16 h-16 rounded-xl border border-dashed border-[#b8913a]/50 bg-[#faf6ee] flex flex-col items-center justify-center gap-0.5 hover:border-[#b8913a] hover:bg-[#f3e6c2]/40 transition cursor-pointer"
                 >
-                  <ImagePlus size={18} className="text-gray-400" />
-                  <span className="text-[10px] text-gray-400">Add</span>
+                  <ImagePlus size={18} className="text-[#8a6820]" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8a6820]">Add</span>
                 </button>
               )}
             </div>
@@ -255,18 +258,18 @@ const AddReviewModal = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 flex gap-3">
+        <div className="px-5 sm:px-7 py-4 border-t border-[#b8913a]/15 bg-[#faf6ee] flex flex-col sm:flex-row gap-2.5 sm:gap-3">
           <button
             onClick={handleClose}
             disabled={isSubmitting}
-            className="flex-1 py-2.5 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition cursor-pointer"
+            className="np-btn-outline np-btn-sm np-btn-block sm:flex-1 cursor-pointer disabled:cursor-not-allowed"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex-1 py-2.5 text-sm font-medium rounded-xl bg-primary text-white hover:bg-primary/90 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="np-btn-primary np-btn-sm np-btn-block sm:flex-1 cursor-pointer disabled:cursor-not-allowed"
           >
             {isSubmitting ? "Submitting..." : "Submit Review"}
           </button>

@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { Tag, Copy, ChevronLeft, Gift } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
+import PageHero from "../../../components/premium/PageHero";
 
 export default function MyCouponsPage() {
   const router = useRouter();
@@ -36,92 +37,94 @@ export default function MyCouponsPage() {
 
   return (
     <PrivateRoute>
-      <main className="min-h-screen bg-gray-50/50 pt-28 pb-16 px-4">
-        <div className="max-w-4xl mx-auto space-y-6">
-          
-          {/* Back Navigation */}
-          <Link
-            href="/profile"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-primary transition"
-          >
-            <ChevronLeft size={14} />
-            Back to Profile
-          </Link>
-
-          {/* Heading */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gray-100 pb-5">
-            <div className="space-y-1">
-              <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight sm:text-3xl flex items-center gap-2">
-                <Tag className="text-primary h-7 w-7" />
-                My Coupon Vouchers
-              </h1>
-              <p className="text-xs text-gray-500">
-                View, copy, and manage all your lucky spin winning coupons here.
-              </p>
-            </div>
+      <main className="np-page">
+        <PageHero
+          tone="light"
+          size="sm"
+          title={
+            <>
+              My Coupon <em>Vouchers</em>
+            </>
+          }
+          lead="View, copy, and manage all your lucky spin winning coupons here."
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {/* Back Navigation */}
+            <Link
+              href="/profile"
+              className="np-btn-outline np-btn-sm"
+            >
+              <ChevronLeft size={14} />
+              Back to Profile
+            </Link>
             <button
               onClick={() => router.push("/spin")}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primary/95 transition shadow-sm cursor-pointer self-start sm:self-auto"
+              className="np-btn-primary np-btn-sm cursor-pointer"
             >
               <Gift size={14} />
               Spin & Win More
             </button>
           </div>
+        </PageHero>
+
+        <section className="np-surface px-4 sm:px-6 py-12 md:py-16">
+        <div className="max-w-4xl mx-auto space-y-6">
 
           {/* List/Grid Container */}
           {loading ? (
             <NavPranaLoader />
           ) : coupons.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-gray-100 p-12 text-center shadow-sm space-y-4">
-              <Tag size={40} className="mx-auto text-gray-300 opacity-60" />
-              <div className="space-y-1">
-                <h3 className="text-sm font-bold text-gray-800">No Coupons Won Yet</h3>
-                <p className="text-xs text-gray-400 max-w-xs mx-auto">
+            <div className="np-card p-10 md:p-14 text-center space-y-5">
+              <div className="np-medallion w-16 h-16 mx-auto">
+                <Tag size={24} strokeWidth={1.5} />
+              </div>
+              <div className="space-y-2">
+                <h3 className="np-display text-xl md:text-2xl">No Coupons Won Yet</h3>
+                <p className="text-sm text-[#5f6b5c] leading-relaxed max-w-xs mx-auto">
                   You haven't won any coupons from the Lucky Spin Wheel yet. Try your luck today!
                 </p>
               </div>
               <button
                 onClick={() => router.push("/spin")}
-                className="px-5 py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-primary/90 transition shadow-sm cursor-pointer"
+                className="np-btn-primary np-btn-sm cursor-pointer"
               >
                 Go to Spin Wheel
               </button>
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid sm:grid-cols-2 gap-5 md:gap-6">
               {coupons.map((coupon) => {
                 const isFree500ml = coupon.coupon_code.startsWith("NAV-FREE500-");
                 return (
                   <div
                     key={coupon.id}
-                    className={`relative border rounded-3xl p-5 overflow-hidden flex flex-col justify-between transition-all duration-200 min-h-[160px]
+                    className={`relative border rounded-[1.5rem] p-6 overflow-hidden flex flex-col justify-between transition-all duration-500 min-h-[180px]
                       ${coupon.is_used
-                        ? "border-gray-200 bg-gray-50/50 opacity-75"
+                        ? "border-[#b8913a]/15 bg-[#f2eadb]/60 opacity-75"
                         : coupon.is_expired
-                        ? "border-red-200 bg-red-50/20"
-                        : "border-primary/20 bg-gradient-to-br from-white to-primary/5 hover:shadow-md hover:border-primary/30"
+                        ? "border-[#9f2d20]/20 bg-[#fffdf8]/70"
+                        : "border-[#b8913a]/30 bg-[#fffdf8] shadow-[0_24px_50px_-34px_rgba(60,45,20,0.45)] hover:-translate-y-1 hover:border-[#b8913a]/55 hover:shadow-[0_36px_64px_-34px_rgba(60,45,20,0.55)]"
                       }`}
                   >
-                    {/* Ticket Jagged Border Accents */}
-                    <div className="absolute top-1/2 -left-2.5 -translate-y-1/2 w-5 h-5 bg-gray-50/80 rounded-full border-r border-gray-200 z-10" />
-                    <div className="absolute top-1/2 -right-2.5 -translate-y-1/2 w-5 h-5 bg-gray-50/80 rounded-full border-l border-gray-200 z-10" />
+                    {/* gold hairline accent */}
+                    <div aria-hidden="true" className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#b8913a]/60 to-transparent" />
 
                     <div className="flex justify-between items-start gap-4">
-                      <div className="space-y-1.5">
-                        <span className={`inline-block text-[9px] font-bold px-2 py-0.5 rounded-full
+                      <div className="space-y-2">
+                        <span className={`inline-block text-[10px] font-semibold uppercase tracking-[0.16em] px-2.5 py-1 rounded-full
                           ${coupon.is_used
-                            ? "bg-gray-100 text-gray-500"
+                            ? "bg-[#f2eadb] text-[#8a7a55] ring-1 ring-[#b8913a]/20"
                             : coupon.is_expired
-                            ? "bg-red-100 text-red-600"
+                            ? "bg-[#9f2d20]/10 text-[#9f2d20] ring-1 ring-[#9f2d20]/20"
                             : isFree500ml
-                            ? "bg-amber-100 text-amber-700 animate-pulse"
-                            : "bg-primary/10 text-primary"
+                            ? "bg-[#12201a] text-[#f0d790] ring-1 ring-[#e2c47a]/40"
+                            : "bg-[#1b4d23]/10 text-[#1b4d23] ring-1 ring-[#1b4d23]/20"
                           }`}
                         >
                           {coupon.is_used ? "Used" : coupon.is_expired ? "Expired" : "Active"}
                         </span>
-                        
-                        <h3 className="font-bold text-gray-800 text-base leading-tight">
+
+                        <h3 className="np-display text-lg md:text-xl leading-tight">
                           {isFree500ml
                             ? "Free Buffalo Ghee 500ml"
                             : coupon.discount_type === "percent"
@@ -131,9 +134,9 @@ export default function MyCouponsPage() {
                             : `₹${parseInt(coupon.amount)} OFF Order`}
                         </h3>
                         
-                        <p className="text-[10px] text-gray-400">
-                          {isFree500ml 
-                            ? "Requires 500ml ghee product in your checkout cart" 
+                        <p className="text-[11px] text-[#8a7a55] leading-relaxed">
+                          {isFree500ml
+                            ? "Requires 500ml ghee product in your checkout cart"
                             : "Can be applied instantly at checkout summary"}
                         </p>
                       </div>
@@ -145,7 +148,7 @@ export default function MyCouponsPage() {
                             navigator.clipboard.writeText(coupon.coupon_code);
                             toast.success("Coupon code copied!");
                           }}
-                          className="p-2.5 bg-white rounded-xl shadow-sm border border-gray-100 text-gray-500 hover:text-primary hover:border-primary/20 transition cursor-pointer shrink-0"
+                          className="np-btn-outline np-btn-sm px-3.5 cursor-pointer shrink-0"
                           title="Copy Code"
                         >
                           <Copy size={14} />
@@ -153,11 +156,14 @@ export default function MyCouponsPage() {
                       )}
                     </div>
 
-                    <div className="border-t border-dashed border-gray-200 mt-4 pt-4 flex justify-between items-center">
-                      <div className="font-mono font-bold text-xs text-primary bg-primary/5 px-3 py-1.5 rounded-xl border border-primary/10 select-all">
+                    <div className="relative border-t border-dashed border-[#b8913a]/45 mt-5 pt-5 flex flex-wrap justify-between items-center gap-x-3 gap-y-2">
+                      {/* Ticket notches, centred on the dashed tear line */}
+                      <div aria-hidden="true" className="absolute -top-2.5 -left-[2.125rem] w-5 h-5 bg-[#faf6ee] rounded-full border border-[#b8913a]/30" />
+                      <div aria-hidden="true" className="absolute -top-2.5 -right-[2.125rem] w-5 h-5 bg-[#faf6ee] rounded-full border border-[#b8913a]/30" />
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.18em] tabular-nums text-[#1b261b] bg-[#f3e6c2]/45 px-3 py-1.5 rounded-lg border border-[#b8913a]/25 select-all break-all">
                         {coupon.coupon_code}
                       </div>
-                      <div className="text-[10px] text-gray-400">
+                      <div className="text-[10px] uppercase tracking-[0.14em] text-[#8a7a55]">
                         Expires: {new Date(coupon.end_date).toLocaleDateString()}
                       </div>
                     </div>
@@ -168,6 +174,7 @@ export default function MyCouponsPage() {
           )}
 
         </div>
+        </section>
       </main>
     </PrivateRoute>
   );

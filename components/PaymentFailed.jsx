@@ -15,22 +15,27 @@ const PaymentFailed = () => {
     failureReasons[Math.floor(Math.random() * failureReasons.length)];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-red-500/5 to-background px-4 py-12">
-      <div className="text-center max-w-md mx-auto">
+    <div className="np-page np-page-offset np-grain overflow-hidden flex items-center justify-center px-4 pb-16 md:pb-24">
+      {/* soft golden halo behind the card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full blur-3xl bg-[#e2c47a]/20"
+      />
+      <div className="np-card relative w-full text-center max-w-lg mx-auto px-6 py-10 sm:px-10 sm:py-12">
         {/* ❌ Failed Icon */}
         <motion.div
           initial={{ scale: 0, rotate: 180 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 200, damping: 15 }}
-          className="relative mx-auto w-32 h-32 mb-8"
+          className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 mb-8"
         >
           <motion.div
-            className="absolute inset-0 bg-red-500/20 rounded-full"
+            className="absolute inset-0 bg-[#9f2d20]/12 rounded-full"
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ duration: 1.5, repeat: 2 }}
           />
-          <div className="relative w-full h-full bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center shadow-lg shadow-red-500/30">
-            <XCircle className="w-16 h-16 text-white" />
+          <div className="relative w-full h-full bg-gradient-to-br from-[#b5432f] to-[#7f2418] rounded-full flex items-center justify-center ring-1 ring-[#9f2d20]/30 shadow-[0_24px_48px_-20px_rgba(127,36,24,0.7)]">
+            <XCircle className="w-12 h-12 sm:w-14 sm:h-14 text-[#fff5ef]" strokeWidth={1.6} />
           </div>
         </motion.div>
 
@@ -40,13 +45,14 @@ const PaymentFailed = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <h1 className="text-3xl sm:text-4xl font-bold mb-3">
+          <div className="np-eyebrow">Payment Status</div>
+          <h1 className="np-display text-3xl sm:text-4xl mb-4">
             Payment Failed
           </h1>
-          <p className="text-lg text-gray-600 mb-2">
+          <p className="np-lead mb-2">
             We couldn't process your payment
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[#5f6b5c]">
             Don't worry, no amount has been deducted
           </p>
         </motion.div>
@@ -56,29 +62,29 @@ const PaymentFailed = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-8 border border-red-500/20 bg-red-500/5 rounded-xl p-4"
+          className="mt-8 rounded-2xl border border-[#9f2d20]/20 bg-[#9f2d20]/5 p-4"
         >
           <div className="flex items-start gap-3 text-left">
-            <AlertTriangle className="w-5 h-5 text-red-500 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 shrink-0 text-[#9f2d20] mt-0.5" strokeWidth={1.8} />
             <div>
-              <p className="font-medium text-sm text-red-600">
+              <p className="font-semibold text-sm text-[#9f2d20]">
                 Reason for failure:
               </p>
-              <p className="text-sm text-gray-600 mt-1">{randomReason}</p>
+              <p className="text-sm text-[#5f6b5c] mt-1">{randomReason}</p>
             </div>
           </div>
         </motion.div>
 
         {/* 🧾 Reference */}
         <motion.div
-          className="mt-6 p-4 bg-gray-100 rounded-xl"
+          className="np-panel mt-4 px-4 py-3.5"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <p className="text-sm text-gray-600">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b5a35]">
             Reference ID:{" "}
-            <span className="font-mono font-medium text-black">
+            <span className="font-mono text-sm font-medium normal-case tracking-normal break-all text-[#1b261b]">
               REF{Date.now().toString().slice(-8)}
             </span>
           </p>
@@ -93,16 +99,16 @@ const PaymentFailed = () => {
         >
           <Link
             href="/checkout"
-            className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium transition"
+            className="np-btn-primary np-btn-block"
           >
             <RefreshCw className="w-4 h-4" />
             Try Again
           </Link>
 
-          <div className="flex gap-3">
+          <div className="grid sm:grid-cols-2 gap-3">
             <Link
               href="/"
-              className="flex-1 inline-flex items-center justify-center gap-2 border rounded-lg py-3 hover:bg-gray-100 transition"
+              className="np-btn-outline np-btn-sm justify-center"
             >
               <Home className="w-4 h-4" />
               Go Home
@@ -110,7 +116,7 @@ const PaymentFailed = () => {
 
             <Link
               href="/contact"
-              className="flex-1 inline-flex items-center justify-center gap-2 border rounded-lg py-3 hover:bg-gray-100 transition"
+              className="np-btn-outline np-btn-sm justify-center"
             >
               <Phone className="w-4 h-4" />
               Contact Support
@@ -120,21 +126,21 @@ const PaymentFailed = () => {
 
         {/* 💡 Suggestions */}
         <motion.div
-          className="mt-8 text-left"
+          className="mt-8 pt-7 border-t border-[#b8913a]/15 text-left"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
         >
-          <p className="text-sm font-medium mb-3">You can try:</p>
-          <ul className="space-y-2 text-sm text-gray-600">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b5a35] mb-3">You can try:</p>
+          <ul className="space-y-2.5 text-sm text-[#526050]">
             {[
               "Using a different payment method",
               "Checking your card details",
               "Contacting your bank for authorization",
               "Trying again after a few minutes",
             ].map((item, i) => (
-              <li key={i} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+              <li key={i} className="flex items-center gap-3">
+                <span className="w-1.5 h-1.5 shrink-0 rotate-45 bg-[#b8913a]" />
                 {item}
               </li>
             ))}
@@ -143,7 +149,7 @@ const PaymentFailed = () => {
 
         {/* ☎️ Help */}
         <motion.p
-          className="mt-8 text-xs text-gray-500"
+          className="mt-8 text-xs leading-relaxed text-[#8a7a55]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
@@ -152,7 +158,7 @@ const PaymentFailed = () => {
           days.
           <br />
           For immediate assistance, call{" "}
-          <span className="text-red-600 font-medium">1800-XXX-XXXX</span>
+          <span className="text-[#1b261b] font-semibold">1800-XXX-XXXX</span>
         </motion.p>
       </div>
     </div>

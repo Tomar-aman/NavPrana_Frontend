@@ -81,10 +81,10 @@ export default function NotFound() {
   /* ------------------ JSX ------------------ */
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-background via-secondary/30 to-primary/5">
-      {/* Background Gradient */}
+    <div className="relative min-h-screen overflow-hidden np-surface-dark np-on-dark np-grain">
+      {/* Background Gradient — soft golden halo */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[1000px] h-[640px] rounded-full bg-[#e2c47a]/12 blur-3xl"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 2 }}
@@ -96,7 +96,7 @@ export default function NotFound() {
         {clouds.map((cloud) => (
           <motion.div
             key={cloud.id}
-            className="absolute text-muted-foreground/20"
+            className="absolute text-[#e9e1cc]/[0.07]"
             style={{ top: `${cloud.y}%` }}
             initial={{ x: "-10%", opacity: 0 }}
             animate={{ x: ["110%", "-10%"], opacity: [0, 0.6, 0.6, 0] }}
@@ -107,7 +107,7 @@ export default function NotFound() {
               ease: "linear",
             }}
           >
-            <Cloud className="w-16 h-16 md:w-24 md:h-24" />
+            <Cloud className="w-16 h-16 md:w-24 md:h-24" strokeWidth={1.2} />
           </motion.div>
         ))}
 
@@ -115,7 +115,7 @@ export default function NotFound() {
         {birds.map((bird) => (
           <motion.div
             key={bird.id}
-            className="absolute text-foreground/30"
+            className="absolute text-[#e9e1cc]/25"
             style={{ top: `${bird.y}%` }}
             initial={{ x: "-5%", opacity: 0 }}
             animate={{
@@ -130,7 +130,7 @@ export default function NotFound() {
               ease: "linear",
             }}
           >
-            <Bird className="w-6 h-6 md:w-8 md:h-8" />
+            <Bird className="w-6 h-6 md:w-8 md:h-8" strokeWidth={1.4} />
           </motion.div>
         ))}
 
@@ -138,7 +138,7 @@ export default function NotFound() {
         {leaves.map((leaf) => (
           <motion.div
             key={leaf.id}
-            className="absolute text-primary/40"
+            className="absolute text-[#e2c47a]/35"
             initial={{ y: -50, x: `${leaf.x}%`, rotate: 0, opacity: 0 }}
             animate={{
               y: ["0vh", "100vh"],
@@ -153,98 +153,97 @@ export default function NotFound() {
               ease: "linear",
             }}
           >
-            <Leaf style={{ width: leaf.size, height: leaf.size }} />
+            <Leaf style={{ width: leaf.size, height: leaf.size }} strokeWidth={1.4} />
           </motion.div>
         ))}
 
         {/* Wind */}
         <motion.div
-          className="absolute top-1/3 left-0 text-primary/10"
+          className="absolute top-1/3 left-0 text-[#e2c47a]/10"
           animate={{ x: ["-100%", "200%"], opacity: [0, 0.5, 0] }}
           transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
         >
-          <Wind className="w-32 h-32" />
+          <Wind className="w-32 h-32" strokeWidth={1} />
         </motion.div>
 
         {/* Trees */}
-        <TreePine className="absolute bottom-0 left-0 w-40 h-40 text-primary/20" />
-        <TreePine className="absolute bottom-0 right-0 w-48 h-48 text-primary/20" />
+        <TreePine className="absolute bottom-0 left-0 w-40 h-40 text-[#e2c47a]/[0.09]" strokeWidth={1.2} />
+        <TreePine className="absolute bottom-0 right-0 w-48 h-48 text-[#e2c47a]/[0.09]" strokeWidth={1.2} />
 
-        {/* Grass */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-primary/15 to-transparent" />
+        {/* Grass — a low golden glow along the ground */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#b8913a]/15 to-transparent" />
       </div>
 
       {/* Main Content */}
       <AnimatePresence>
         {isLoaded && (
           <motion.div
-            className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 text-center"
+            className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 pt-28 pb-24 text-center"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
+            <div className="np-eyebrow">Page not found</div>
+
             {/* 404 */}
             <motion.h1
               variants={itemVariants}
-              className="text-[100px] md:text-[180px] font-bold text-primary/20"
+              className="np-numeral text-[110px] sm:text-[150px] md:text-[200px] tracking-[-0.06em] select-none"
             >
               404
             </motion.h1>
 
-            <motion.div animate={floatAnimation}>
-              <Sprout className="w-16 h-16 md:w-24 md:h-24 text-primary" />
+            <motion.div animate={floatAnimation} className="mt-4 md:mt-2">
+              <div className="np-medallion np-medallion--dark w-16 h-16 md:w-20 md:h-20">
+                <Sprout className="w-7 h-7 md:w-9 md:h-9" strokeWidth={1.5} />
+              </div>
             </motion.div>
 
             <motion.h2
               variants={itemVariants}
-              className="text-3xl md:text-4xl font-semibold mt-4"
+              className="np-display text-3xl sm:text-4xl md:text-5xl mt-8"
             >
-              Lost in the Fields
+              Lost in the <em>Fields</em>
             </motion.h2>
+
+            <div aria-hidden="true" className="np-ornament my-5">
+              ✦
+            </div>
 
             <motion.p
               variants={itemVariants}
-              className="text-muted-foreground max-w-md mt-2"
+              className="np-lead max-w-md"
             >
               The page you are looking for doesn’t exist or has returned to
-              nature 🌱
+              nature
             </motion.p>
 
             {/* Buttons */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 mt-8"
+              className="flex flex-col sm:flex-row gap-3 mt-9"
             >
               {/* Back to Home */}
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3
-      rounded-lg bg-primary text-primary-foreground
-      hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl
-      text-base font-medium"
-              >
-                <Home className="w-5 h-5" />
+              <Link href="/" className="np-btn-gold justify-center">
+                <Home className="w-4 h-4" />
                 Back to Home
               </Link>
 
               {/* Go Back */}
               <button
                 onClick={() => window.history.back()}
-                className="inline-flex items-center justify-center gap-2 px-8 py-3
-      rounded-lg border border-primary/30
-      hover:bg-primary/5 transition-all
-      text-base font-medium"
+                className="np-btn-outline justify-center cursor-pointer"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className="w-4 h-4" />
                 Go Back
               </button>
             </motion.div>
 
             {/* Footer text */}
-            <p className="absolute bottom-6 text-sm text-muted-foreground/60 flex items-center gap-2">
-              <Leaf className="w-4 h-4 animate-spin-slow" />
+            <p className="absolute bottom-6 inset-x-0 px-4 flex items-center justify-center gap-2 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] md:tracking-[0.22em] text-[#e9e1cc]/45">
+              <Leaf className="w-3.5 h-3.5 shrink-0 text-[#e2c47a]/70 animate-spin-slow" />
               NavPrana Organics Ghee • Pure & Natural
-              <Leaf className="w-4 h-4 animate-spin-slow" />
+              <Leaf className="w-3.5 h-3.5 shrink-0 text-[#e2c47a]/70 animate-spin-slow" />
             </p>
           </motion.div>
         )}

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ChevronDown, HelpCircle, Leaf, Search, MessageCircle } from "lucide-react";
+import { ChevronDown, Leaf, Search, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import PageHero from "../../../components/premium/PageHero";
+import CtaBand from "../../../components/premium/CtaBand";
 import { getFaqs } from "@/services/faq/get-faqs";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
@@ -12,27 +14,27 @@ const FAQItem = ({ question, answer }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="border border-gray-100 rounded-xl overflow-hidden transition hover:border-gray-200">
+    <div className="border-b border-[#b8913a]/20 last:border-b-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-start gap-3 text-left px-5 py-4 cursor-pointer"
+        className="group w-full flex items-start justify-between gap-4 text-left py-5 cursor-pointer"
       >
-        <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition ${isOpen ? "bg-primary/10" : "bg-gray-100"}`}>
-          <ChevronDown
-            size={14}
-            className={`transition-transform duration-200 ${isOpen ? "rotate-180 text-primary" : "text-gray-500"}`}
-          />
-        </div>
-        <span className={`text-sm font-medium leading-snug transition ${isOpen ? "text-primary" : "text-foreground"}`}>
+        <span className={`text-[15px] md:text-base font-semibold leading-snug pt-1.5 transition-colors ${isOpen ? "text-[#1b3324]" : "text-[#1b261b] group-hover:text-[#1b3324]"}`}>
           {question}
         </span>
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ring-1 transition-all duration-300 ${isOpen ? "bg-[#12201a] text-[#f0d790] ring-[#12201a]" : "text-[#8a6820] ring-[#b8913a]/45 group-hover:ring-[#b8913a]"}`}>
+          <ChevronDown
+            size={15}
+            className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+          />
+        </div>
       </button>
       <div
-        className={`grid transition-all duration-200 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
           }`}
       >
         <div className="overflow-hidden">
-          <p className="text-sm text-muted-foreground leading-relaxed px-5 pb-4 pl-14">
+          <p className="text-[15px] text-[#526050] leading-relaxed pb-6 sm:pr-12">
             {answer}
           </p>
         </div>
@@ -84,102 +86,112 @@ const Page = ({ initialFaqs = [] }) => {
 
   return (
     <>
-      <div className="min-h-screen bg-background mt-20">
-        <main className="max-w-3xl mx-auto px-4 py-10">
+      <div className="np-page">
+        <main>
           {/* Hero */}
-          <div className="text-center mb-10">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-3 py-1.5 rounded-full mb-4">
-              <HelpCircle size={13} /> Help Center
-            </span>
-            <h1 className="text-3xl md:text-4xl font-bold mb-3">
-              Frequently Asked{" "}
-              <span className="text-gradient">Questions</span>
-            </h1>
-            <p className="text-muted-foreground max-w-lg mx-auto text-sm">
-              Everything you need to know about NavPrana — our bilona ghee, health benefits, ordering, and more.
-            </p>
-          </div>
+          <PageHero
+            tone="dark"
+            eyebrow="Help Center"
+            title={
+              <>
+                Frequently Asked{" "}
+                <em>Questions</em>
+              </>
+            }
+            lead="Everything you need to know about NavPrana — our bilona ghee, health benefits, ordering, and more."
+          >
+            {/* Search */}
+            <div className="relative max-w-xl mx-auto">
+              <Search
+                size={16}
+                className="absolute z-10 left-5 top-1/2 -translate-y-1/2 text-[#8a7a55] pointer-events-none"
+              />
+              <input
+                type="text"
+                placeholder="Search for a question..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="np-input pl-12 pr-5 py-3.5 rounded-full shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]"
+              />
+            </div>
+          </PageHero>
 
-          {/* Search */}
-          <div className="relative mb-10">
-            <Search
-              size={16}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
-            <input
-              type="text"
-              placeholder="Search for a question..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition"
-            />
-          </div>
-
-          {/* FAQ Categories */}
-          <div className="space-y-8">
-            {filteredData.map((category) => (
-              <div key={category.id || category.slug}>
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Leaf size={14} className="text-primary" />
-                  </div>
-                  <h2 className="text-base font-bold">{category.name}</h2>
-                  <span className="text-[11px] text-muted-foreground bg-gray-100 px-2 py-0.5 rounded-md">
-                    {category.faqs.length}
-                  </span>
-                </div>
-                <div className="space-y-2">
-                  {category.faqs.map((item) => (
-                    <FAQItem
-                      key={item.id}
-                      question={item.question}
-                      answer={item.answer}
-                    />
+          <section className="np-surface py-16 md:py-24 px-4 sm:px-6">
+            <div className="container mx-auto max-w-5xl">
+              <div className="max-w-3xl mx-auto">
+                {/* FAQ Categories */}
+                <div className="space-y-12 md:space-y-14">
+                  {filteredData.map((category) => (
+                    <div key={category.id || category.slug}>
+                      <div className="flex items-center gap-3 mb-5">
+                        <div className="np-medallion w-10 h-10">
+                          <Leaf size={16} strokeWidth={1.7} />
+                        </div>
+                        <h2 className="np-display text-xl md:text-2xl">{category.name}</h2>
+                        <span className="np-chip ml-auto">
+                          {category.faqs.length}
+                        </span>
+                      </div>
+                      <div className="np-card px-5 sm:px-7 md:px-8">
+                        {category.faqs.map((item) => (
+                          <FAQItem
+                            key={item.id}
+                            question={item.question}
+                            answer={item.answer}
+                          />
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
+
+                {searchQuery && filteredData.length === 0 && (
+                  <div className="text-center py-12">
+                    <div className="np-medallion w-14 h-14 mx-auto mb-5">
+                      <Search size={22} strokeWidth={1.6} />
+                    </div>
+                    <p className="text-base font-semibold text-[#1b261b]">
+                      No questions match &quot;{searchQuery}&quot;
+                    </p>
+                    <p className="text-sm text-[#8a7a55] mt-1.5">
+                      Try a different search term
+                    </p>
+                  </div>
+                )}
+
+                {!searchQuery && faqData.length === 0 && !loading && (
+                  <div className="text-center py-12">
+                    <p className="text-[15px] text-[#526050]">
+                      No FAQs available at the moment.
+                    </p>
+                  </div>
+                )}
               </div>
-            ))}
-          </div>
 
-          {searchQuery && filteredData.length === 0 && (
-            <div className="text-center py-12">
-              <div className="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Search size={22} className="text-gray-400" />
-              </div>
-              <p className="text-sm font-medium text-muted-foreground">
-                No questions match &quot;{searchQuery}&quot;
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Try a different search term
-              </p>
+              {/* Contact CTA */}
+              <CtaBand
+                as="h3"
+                eyebrow="We're here to help"
+                title={
+                  <>
+                    Still have <em>questions?</em>
+                  </>
+                }
+                lead={
+                  <>
+                    Can&apos;t find what you&apos;re looking for? Our team is happy to
+                    help with any questions about our products.
+                  </>
+                }
+                className="mt-16 md:mt-20"
+              >
+                <Link href="/contact" className="np-btn-gold">
+                  <MessageCircle size={15} />
+                  Contact Us
+                </Link>
+              </CtaBand>
             </div>
-          )}
-
-          {!searchQuery && faqData.length === 0 && !loading && (
-            <div className="text-center py-12">
-              <p className="text-sm text-muted-foreground">
-                No FAQs available at the moment.
-              </p>
-            </div>
-          )}
-
-          {/* Contact CTA */}
-          <div className="mt-12 bg-white rounded-2xl border border-gray-100 p-6 md:p-8 text-center">
-            <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <MessageCircle size={22} className="text-primary" />
-            </div>
-            <h3 className="text-lg font-bold mb-2">Still have questions?</h3>
-            <p className="text-sm text-muted-foreground mb-5 max-w-md mx-auto">
-              Can&apos;t find what you&apos;re looking for? Our team is happy to
-              help with any questions about our products.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-primary/90 transition"
-            >
-              Contact Us
-            </Link>
-          </div>
+          </section>
         </main>
       </div>
     </>

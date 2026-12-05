@@ -1,13 +1,22 @@
 import {
   ArrowLeft,
+  ArrowRight,
   Heart,
   Brain,
   Zap,
   Shield,
   Sparkles,
   Leaf,
+  Plus,
+  Flame,
+  Sunrise,
+  Wheat,
+  CakeSlice,
 } from "lucide-react";
 import Link from "next/link";
+import PageHero from "../../../components/premium/PageHero";
+import SectionHeading from "../../../components/premium/SectionHeading";
+import CtaBand from "../../../components/premium/CtaBand";
 
 export const metadata = {
   title: "Health Benefits of Pure Desi Bilona Ghee",
@@ -225,7 +234,7 @@ const Page = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-accent/5 my-20">
+    <div className="np-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -249,148 +258,214 @@ const Page = () => {
         </div>
       </header> */}
 
-      <main className="container bg-primary/5 mx-auto px-4 py-12 md:px-15">
+      <main>
         {/* Hero Section */}
-        <section className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            Health Benefits of Pure Desi <span className="text-gradient">Bilona Ghee</span>
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Discover the incredible health benefits of pure desi bilona ghee — an
-            ancient superfood that has been nourishing families for thousands of
-            years. Our A2 bilona ghee is hand-churned the traditional way, with nothing added.
-          </p>
-        </section>
+        <PageHero
+          tone="dark"
+          eyebrow="Health & Nutrition"
+          title={
+            <>
+              Health Benefits of Pure Desi <em>Bilona Ghee</em>
+            </>
+          }
+          lead={
+            <>
+              Discover the incredible health benefits of pure desi bilona ghee — an
+              ancient superfood that has been nourishing families for thousands of
+              years. Our A2 bilona ghee is hand-churned the traditional way, with nothing added.
+            </>
+          }
+        />
 
         {/* Benefits Grid */}
-        <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {benefits.map((benefit, index) => (
-            <div
-              key={index}
-              className="group border border-border/50 rounded-2xl bg-card/50 backdrop-blur-sm p-6 hover:shadow-xl transition-all duration-300"
-            >
-              <div className="text-center">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
-                  <benefit.icon className="h-8 w-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">{benefit.title}</h3>
-                <p className="text-muted-foreground mb-4">
-                  {benefit.description}
-                </p>
-              </div>
-              <ul className="space-y-2">
-                {benefit.details.map((detail, detailIndex) => (
-                  <li key={detailIndex} className="flex items-center text-sm">
-                    <div className="w-2 h-2 bg-primary rounded-full mr-3 flex-shrink-0"></div>
-                    {detail}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-
-        {/* Nutritional Facts */}
-        <section className="bg-card/30 rounded-3xl p-8 md:p-12 mb-16">
-          <h2 className="text-3xl font-bold text-center mb-8">
-            Nutritional Profile
-          </h2>
-          <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Per 100g serving of our premium pure desi bilona ghee contains essential
-            nutrients your body needs for optimal health.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {nutritionalFacts.map((fact, index) => (
+        <section className="np-surface py-16 md:py-24 px-4 sm:px-6">
+          <div className="container mx-auto max-w-6xl grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            {benefits.map((benefit, index) => (
               <div
                 key={index}
-                className="bg-background/50 rounded-lg p-6 text-center border border-border/30"
+                className="group np-card np-card-hover p-7 md:p-8 flex flex-col"
               >
-                <h4 className="text-lg font-semibold text-primary mb-2">
-                  {fact.nutrient}
-                </h4>
-                <p className="text-2xl font-bold mb-2">{fact.amount}</p>
-                <p className="text-sm text-muted-foreground">{fact.benefit}</p>
+                <div className="text-center">
+                  <div className="np-medallion w-16 h-16 mx-auto mb-5 transition-transform duration-500 group-hover:scale-110">
+                    <benefit.icon className="h-6 w-6" strokeWidth={1.6} />
+                  </div>
+                  <h3 className="np-display text-xl md:text-[1.35rem] mb-3">{benefit.title}</h3>
+                  <p className="text-[15px] text-[#526050] leading-relaxed mb-6">
+                    {benefit.description}
+                  </p>
+                </div>
+                <ul className="space-y-2.5 border-t border-[#b8913a]/20 pt-5 mt-auto">
+                  {benefit.details.map((detail, detailIndex) => (
+                    <li key={detailIndex} className="flex items-center text-sm text-[#3d4a3c]">
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rotate-45 bg-[#b8913a] mr-3 flex-shrink-0"
+                      />
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </section>
 
+        {/* Nutritional Facts */}
+        <section className="np-surface-dark np-on-dark np-grain py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+          {/* soft golden halo behind the heading */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#e2c47a]/10 blur-3xl"
+          />
+          <div className="relative container mx-auto max-w-6xl">
+            <SectionHeading
+              eyebrow="What's inside"
+              title={
+                <>
+                  Nutritional <em>Profile</em>
+                </>
+              }
+              lead={
+                <>
+                  Per 100g serving of our premium pure desi bilona ghee contains essential
+                  nutrients your body needs for optimal health.
+                </>
+              }
+            />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+              {nutritionalFacts.map((fact, index) => (
+                <div
+                  key={index}
+                  className="np-glass p-6 md:p-8 text-center"
+                >
+                  <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#e2c47a] mb-3">
+                    {fact.nutrient}
+                  </h4>
+                  <p className="np-numeral text-3xl md:text-4xl tabular-nums mb-3">{fact.amount}</p>
+                  <p className="text-sm text-[#e9e1cc]/70 leading-relaxed">{fact.benefit}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* How to Use */}
-        <section className="text-center mb-16">
-          <h2 className="text-3xl font-bold mb-8">
-            How to Incorporate Ghee in Your Diet
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: "Cooking",
-                desc: "Use for sautéing, frying, and roasting. High smoke point makes it perfect for all cooking methods.",
-              },
-              {
-                title: "Morning Ritual",
-                desc: "Add a teaspoon to warm water or milk in the morning for better digestion and energy.",
-              },
-              {
-                title: "With Rotis",
-                desc: "Spread on warm rotis or parathas for enhanced flavor and nutritional benefits.",
-              },
-              {
-                title: "Desserts",
-                desc: "Perfect for making traditional sweets and adding richness to desserts.",
-              },
-            ].map((item, i) => (
-              <div key={i} className="bg-white/50 rounded-xl p-6">
-                <h4 className="text-lg font-semibold mb-3">{item.title}</h4>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
-              </div>
-            ))}
+        <section className="np-surface-alt np-grain py-16 md:py-24 px-4 sm:px-6">
+          <div className="container mx-auto max-w-6xl">
+            <SectionHeading
+              eyebrow="Everyday rituals"
+              title={
+                <>
+                  How to Incorporate Ghee in <em>Your Diet</em>
+                </>
+              }
+            />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+              {[
+                {
+                  icon: Flame,
+                  title: "Cooking",
+                  desc: "Use for sautéing, frying, and roasting. High smoke point makes it perfect for all cooking methods.",
+                },
+                {
+                  icon: Sunrise,
+                  title: "Morning Ritual",
+                  desc: "Add a teaspoon to warm water or milk in the morning for better digestion and energy.",
+                },
+                {
+                  icon: Wheat,
+                  title: "With Rotis",
+                  desc: "Spread on warm rotis or parathas for enhanced flavor and nutritional benefits.",
+                },
+                {
+                  icon: CakeSlice,
+                  title: "Desserts",
+                  desc: "Perfect for making traditional sweets and adding richness to desserts.",
+                },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="np-card np-card-hover p-7 md:p-8 text-center flex flex-col items-center"
+                >
+                  <div className="np-medallion w-14 h-14 mb-5">
+                    <item.icon className="h-5 w-5" strokeWidth={1.6} />
+                  </div>
+                  <h4 className="np-display text-lg md:text-xl mb-2.5">{item.title}</h4>
+                  <p className="text-sm text-[#5f6b5c] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* FAQ Section — AEO: direct answers to the questions people ask
             Google & AI assistants about ghee (matches FAQPage JSON-LD above) */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-center mb-4">
-            Ghee Health Questions, Answered
-          </h2>
-          <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Straight answers to the most common questions about desi ghee,
-            backed by tradition and modern nutrition science.
-          </p>
-          <div className="max-w-3xl mx-auto space-y-4">
-            {healthFaqs.map((faq, index) => (
-              <details
-                key={index}
-                className="group border border-border/50 rounded-2xl bg-card/50 backdrop-blur-sm p-6"
-              >
-                <summary className="cursor-pointer list-none">
-                  <h3 className="inline text-lg font-semibold">
-                    {faq.question}
-                  </h3>
-                </summary>
-                <p className="mt-4 text-muted-foreground leading-relaxed">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
+        <section className="np-surface pt-16 md:pt-24 px-4 sm:px-6">
+          <div className="container mx-auto max-w-3xl">
+            <SectionHeading
+              eyebrow="Questions & answers"
+              title={
+                <>
+                  Ghee Health Questions, <em>Answered</em>
+                </>
+              }
+              lead={
+                <>
+                  Straight answers to the most common questions about desi ghee,
+                  backed by tradition and modern nutrition science.
+                </>
+              }
+            />
+            <div className="border-t border-[#b8913a]/25">
+              {healthFaqs.map((faq, index) => (
+                <details
+                  key={index}
+                  className="group border-b border-[#b8913a]/20"
+                >
+                  <summary className="flex items-start justify-between gap-5 py-5 md:py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-base md:text-lg font-semibold text-[#1b261b] leading-snug transition-colors group-hover:text-[#1b3324]">
+                      {faq.question}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      className="w-8 h-8 shrink-0 rounded-full ring-1 ring-[#b8913a]/45 flex items-center justify-center text-[#8a6820] transition-all duration-300 group-open:rotate-45 group-open:bg-[#12201a] group-open:text-[#f0d790] group-open:ring-[#12201a]"
+                    >
+                      <Plus size={15} />
+                    </span>
+                  </summary>
+                  <p className="pb-6 md:pr-12 text-[15px] text-[#526050] leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="text-center bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 rounded-3xl p-8 md:p-12">
-          <h2 className="text-3xl font-bold mb-4">
-            Start Your Health Journey with the Best Bilona Ghee in India
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Experience the incredible benefits of pure desi bilona ghee and transform
-            your health naturally. Buy pure bilona ghee online from NavPrana Organics.
-          </p>
-          <Link href="/products">
-            <button className="bg-primary py-2 px-4 rounded-xl text-white">
-              Shop Premium Ghee
-            </button>
-          </Link>
-        </section>
+        <div className="np-surface py-16 md:py-24 px-4 sm:px-6">
+          <div className="container mx-auto max-w-6xl">
+            <CtaBand
+              eyebrow="From Chambal to your kitchen"
+              title={
+                <>
+                  Start Your Health Journey with the <em>Best Bilona Ghee in India</em>
+                </>
+              }
+              lead={
+                <>
+                  Experience the incredible benefits of pure desi bilona ghee and transform
+                  your health naturally. Buy pure bilona ghee online from NavPrana Organics.
+                </>
+              }
+            >
+              <Link href="/products" className="np-btn-gold">
+                Shop Premium Ghee
+                <ArrowRight size={15} />
+              </Link>
+            </CtaBand>
+          </div>
+        </div>
       </main>
     </div>
   );

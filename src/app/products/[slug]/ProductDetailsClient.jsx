@@ -25,6 +25,7 @@ import { addToCart, getCart } from "@/redux/features/cartSlice";
 import { trackViewContent, trackAddToCart } from "@/lib/meta-pixel";
 import { toast } from "sonner";
 import StickyCartBar from "../../../../components/StickyCartBar";
+import SectionHeading from "../../../../components/premium/SectionHeading";
 import { generateSlug } from "@/utils/slug";
 import { milkSource, milkType } from "@/lib/site";
 import ProductGuide from "./ProductGuide";
@@ -60,7 +61,7 @@ const ImageMagnifier = ({ src, alt }) => {
       <Image src={src} alt={alt} fill className="object-cover" />
       {showMagnifier && (
         <div
-          className="absolute pointer-events-none rounded-full border-4 border-white shadow-2xl bg-white z-50 hidden md:block"
+          className="absolute pointer-events-none rounded-full border-4 border-[#fffdf8] ring-1 ring-[#b8913a]/40 shadow-2xl bg-[#fffdf8] z-50 hidden md:block"
           style={{
             width: "200px",
             height: "200px",
@@ -87,14 +88,14 @@ const reviewDate = (value) => {
 
 const Accordion = ({ title, children, isOpen, onClick }) => {
   return (
-    <div className={`border border-gray-100 rounded-2xl mb-4 bg-white transition-all duration-300 ${isOpen ? 'shadow-md ring-1 ring-primary/10' : 'shadow-sm hover:shadow-md'}`}>
+    <div className={`np-card mb-4 overflow-hidden ${isOpen ? 'border-[#b8913a]/50' : 'hover:border-[#b8913a]/40'}`}>
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between p-5 md:p-6 text-left transition-colors rounded-2xl focus:outline-none"
+        className="w-full flex items-center justify-between gap-4 p-5 md:p-7 text-left transition-colors rounded-[1.5rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e2c47a]/70"
       >
-        <span className={`font-bold text-lg ${isOpen ? 'text-primary' : 'text-foreground'}`}>{title}</span>
-        <div className={`p-2 rounded-full transition-all duration-300 ${isOpen ? "rotate-180 bg-primary/10 text-primary" : "bg-gray-50 text-gray-400"}`}>
-            <ChevronDown size={20} className="currentColor" />
+        <span className={`text-base md:text-lg font-semibold tracking-tight transition-colors ${isOpen ? 'text-[#1b4d23]' : 'text-[#1b261b]'}`}>{title}</span>
+        <div className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full ring-1 ring-[#b8913a]/30 transition-all duration-300 ${isOpen ? "rotate-180 bg-[#12201a] text-[#f0d790]" : "bg-[#fffdf8] text-[#8a6820] hover:bg-[#f3e6c2]/50"}`}>
+            <ChevronDown size={18} className="currentColor" />
         </div>
       </button>
       <div
@@ -102,7 +103,7 @@ const Accordion = ({ title, children, isOpen, onClick }) => {
           isOpen ? "max-h-[6000px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="p-5 md:p-6 pt-0 border-t border-gray-50 mt-2 text-base text-gray-600 prose max-w-none leading-relaxed">
+        <div className="p-5 md:p-7 pt-0 border-t border-[#b8913a]/15 mt-1 text-base text-[#526050] prose max-w-none leading-relaxed prose-headings:text-[#1b261b] prose-strong:text-[#1b261b] prose-a:text-[#1b4d23]">
           {children}
         </div>
       </div>
@@ -112,48 +113,57 @@ const Accordion = ({ title, children, isOpen, onClick }) => {
 
 const ComparisonGrid = ({ milk = "A2 Grass-fed" }) => {
   return (
-    <div className="my-10 bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
-      <div className="bg-gradient-to-r from-primary/10 to-primary/5 p-6 text-center border-b border-primary/10">
-        <h3 className="text-2xl font-extrabold text-foreground tracking-tight">NavPrana vs Commercial Ghee</h3>
-        <p className="text-muted-foreground mt-2 text-sm font-medium">See why our traditional Bilona ghee stands out from the rest.</p>
+    <section className="np-surface-dark np-on-dark np-grain overflow-hidden py-16 md:py-24 px-4 sm:px-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#e2c47a]/10 blur-3xl"
+      />
+      <div className="relative container mx-auto max-w-5xl">
+        <div className="text-center mb-10 md:mb-14">
+          <div className="np-eyebrow">The Bilona Difference</div>
+          <h2 className="np-display text-3xl sm:text-4xl md:text-[2.75rem]">NavPrana vs <em>Commercial Ghee</em></h2>
+          <p className="np-lead mt-4 max-w-2xl mx-auto">See why our traditional Bilona ghee stands out from the rest.</p>
+        </div>
+        <div className="np-glass overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr>
+                  <th className="p-5 md:px-7 border-b border-[#e2c47a]/15 font-semibold text-[#e9e1cc]/55 w-1/3 uppercase text-[10px] tracking-[0.2em]">Features</th>
+                  <th className="p-5 md:px-7 border-b border-[#e2c47a]/30 font-semibold text-[#f0d790] bg-[#e2c47a]/[0.08] w-1/3 uppercase text-[10px] tracking-[0.2em]">NavPrana A2 Bilona Ghee</th>
+                  <th className="p-5 md:px-7 border-b border-[#e2c47a]/15 font-semibold text-[#e9e1cc]/55 w-1/3 uppercase text-[10px] tracking-[0.2em]">Commercial Ghee</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { feature: "Process", nav: "Traditional Bilona (Curd)", com: "Cream Separation" },
+                  { feature: "Milk Quality", nav: `${milk}, grass-fed`, com: "Mixed/A1 Milk" },
+                  { feature: "Nutrients", nav: "High in CLA & Vitamins", com: "Low Nutritional Value" },
+                  { feature: "Aroma & Texture", nav: "Rich, Granular (Danedar)", com: "Flat, Artificial Smell" },
+                  { feature: "Additives", nav: "100% Pure, Zero Preservatives", com: "Colors & Flavors Added" },
+                ].map((row, idx) => (
+                  <tr key={idx} className="transition-colors hover:bg-white/[0.03] [&:last-child>td]:border-b-0">
+                    <td className="p-5 md:px-7 border-b border-[#e2c47a]/10 text-sm font-semibold text-[#f3ecdd]">{row.feature}</td>
+                    <td className="p-5 md:px-7 border-b border-[#e2c47a]/15 bg-[#e2c47a]/[0.08]">
+                      <div className="flex items-center gap-3">
+                        <div className="np-medallion np-medallion--dark w-7 h-7"><CheckCircle2 size={14} className="shrink-0" /></div>
+                        <span className="text-sm font-semibold text-[#fbf5e6]">{row.nav}</span>
+                      </div>
+                    </td>
+                    <td className="p-5 md:px-7 border-b border-[#e2c47a]/10">
+                       <div className="flex items-center gap-3">
+                        <div className="w-7 h-7 shrink-0 flex items-center justify-center rounded-full ring-1 ring-white/15"><Minus size={14} className="text-[#e9e1cc]/40 shrink-0" /></div>
+                        <span className="text-sm text-[#e9e1cc]/55">{row.com}</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[600px]">
-          <thead>
-            <tr>
-              <th className="p-5 border-b border-gray-100 font-bold text-gray-500 w-1/3 uppercase text-xs tracking-wider">Features</th>
-              <th className="p-5 border-b border-primary/20 font-extrabold text-primary bg-primary/5 w-1/3 uppercase text-xs tracking-wider">NavPrana A2 Bilona Ghee</th>
-              <th className="p-5 border-b border-gray-100 font-bold text-gray-500 w-1/3 uppercase text-xs tracking-wider">Commercial Ghee</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              { feature: "Process", nav: "Traditional Bilona (Curd)", com: "Cream Separation" },
-              { feature: "Milk Quality", nav: `${milk}, grass-fed`, com: "Mixed/A1 Milk" },
-              { feature: "Nutrients", nav: "High in CLA & Vitamins", com: "Low Nutritional Value" },
-              { feature: "Aroma & Texture", nav: "Rich, Granular (Danedar)", com: "Flat, Artificial Smell" },
-              { feature: "Additives", nav: "100% Pure, Zero Preservatives", com: "Colors & Flavors Added" },
-            ].map((row, idx) => (
-              <tr key={idx} className="hover:bg-gray-50 transition-colors">
-                <td className="p-5 border-b border-gray-50 text-sm font-bold text-gray-700">{row.feature}</td>
-                <td className="p-5 border-b border-primary/10 bg-primary/5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-1 rounded-full bg-primary/20"><CheckCircle2 size={16} className="text-primary shrink-0" /></div>
-                    <span className="text-sm font-bold text-gray-900">{row.nav}</span>
-                  </div>
-                </td>
-                <td className="p-5 border-b border-gray-50">
-                   <div className="flex items-center gap-2.5">
-                    <div className="p-1 rounded-full bg-gray-100"><Minus size={16} className="text-gray-400 shrink-0" /></div>
-                    <span className="text-sm font-medium text-gray-500">{row.com}</span>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </section>
   );
 };
 
@@ -313,37 +323,42 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
   const mainImage = images[selectedImage]?.image || "/placeholder.png";
 
   const trustBadges = [
-    { icon: Truck, label: "Free Shipping", desc: `On orders above ₹${Math.round(pricing.free_shipping_threshold)}`, color: "bg-blue-50", iconColor: "text-blue-500" },
-    { icon: Shield, label: "Quality Assured", desc: "Lab tested pure ghee", color: "bg-green-50", iconColor: "text-green-600" },
+    { icon: Truck, label: "Free Shipping", desc: `On orders above ₹${Math.round(pricing.free_shipping_threshold)}` },
+    { icon: Shield, label: "Quality Assured", desc: "Lab tested pure ghee" },
     // Links to the full terms: first-time buyers look for the return policy
     // before they trust a new ghee brand with an order.
-    { icon: RotateCcw, label: "7-Day Returns", desc: "Damaged jar? Free replacement or refund", color: "bg-amber-50", iconColor: "text-amber-500", href: "/refund-policy" },
+    { icon: RotateCcw, label: "7-Day Returns", desc: "Damaged jar? Free replacement or refund", href: "/refund-policy" },
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 mt-20">
-      <main className="max-w-7xl mx-auto px-4 py-8 md:py-12">
+    <div className="np-page">
+      <main>
+        {/* No np-grain on this band: its `isolation: isolate` would trap the
+            fixed StickyCartBar (rendered inside the info column) under the
+            sections that follow. */}
+        <section className="np-surface-alt np-page-offset pb-16 md:pb-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
         {/* Breadcrumb — real links, not <span onClick>. These match the
             BreadcrumbList JSON-LD in ../layout.js, and Googlebot can follow
             them; click handlers it cannot. */}
         <nav
           aria-label="Breadcrumb"
-          className="text-xs md:text-sm text-gray-500 mb-8 font-medium"
+          className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a7a55] mb-8 md:mb-10"
         >
-          <ol className="flex items-center gap-2.5">
-            <li>
-              <Link href="/" className="hover:text-primary transition">
+          <ol className="flex items-center gap-2.5 min-w-0">
+            <li className="shrink-0">
+              <Link href="/" className="hover:text-[#1b261b] transition-colors">
                 Home
               </Link>
             </li>
-            <li aria-hidden="true" className="text-gray-300">/</li>
-            <li>
-              <Link href="/products" className="hover:text-primary transition">
+            <li aria-hidden="true" className="shrink-0 text-[#b8913a]">✦</li>
+            <li className="shrink-0">
+              <Link href="/products" className="hover:text-[#1b261b] transition-colors">
                 Products
               </Link>
             </li>
-            <li aria-hidden="true" className="text-gray-300">/</li>
-            <li className="text-gray-900 font-bold truncate" aria-current="page">
+            <li aria-hidden="true" className="shrink-0 text-[#b8913a]">✦</li>
+            <li className="min-w-0 text-[#8a6820] truncate" aria-current="page">
               {product.name}
             </li>
           </ol>
@@ -359,14 +374,14 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                  taller than the image is wide, the row stretched the image box
                  to match, and the square photo was cropped into a tall strip. */}
              <div className="relative w-full md:w-20 shrink-0">
-             <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-x-visible md:overflow-y-auto pb-2 md:pb-0 md:p-1 hide-scrollbar md:absolute md:inset-0">
+             <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-x-visible md:overflow-y-auto p-1 pb-2 md:pb-1 hide-scrollbar md:absolute md:inset-0">
               {images.map((img, i) => (
                 <button
                   key={i}
                   onClick={() => setSelectedImage(i)}
-                  className={`relative aspect-square w-16 md:w-full shrink-0 rounded-xl overflow-hidden border-2 transition-all ${selectedImage === i
-                    ? "border-primary ring-2 ring-primary/20 shadow-md"
-                    : "border-gray-100 hover:border-primary/50 opacity-70 hover:opacity-100"
+                  className={`relative aspect-square w-16 md:w-full shrink-0 rounded-[0.9rem] overflow-hidden border bg-[#fffdf8] transition-all duration-300 ${selectedImage === i
+                    ? "border-[#b8913a] ring-2 ring-[#e2c47a]/45 shadow-[0_10px_22px_-12px_rgba(184,145,58,0.8)]"
+                    : "border-[#b8913a]/20 hover:border-[#b8913a]/55 opacity-70 hover:opacity-100"
                     }`}
                 >
                   <Image
@@ -381,13 +396,16 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
             </div>
             </div>
 
-            <div className="relative aspect-square w-full bg-gray-50 rounded-2xl overflow-hidden flex-1 group">
-              <ImageMagnifier src={mainImage} alt={imageAlt(images[selectedImage], selectedImage)} />
-              {product.discount_precent && (
-                <span className="absolute top-4 left-4 bg-red-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-black shadow-lg z-10 tracking-wider uppercase">
-                  Save {parseInt(product.discount_precent)}%
-                </span>
-              )}
+            {/* Ivory mat with a gold hairline around the photo */}
+            <div className="flex-1 min-w-0 rounded-[2rem] bg-[#fffdf8] p-2 md:p-3 ring-1 ring-[#b8913a]/25 shadow-[0_40px_80px_-40px_rgba(60,45,20,0.55)]">
+              <div className="relative aspect-square w-full bg-[#f7f2e7] rounded-[1.5rem] overflow-hidden group">
+                <ImageMagnifier src={mainImage} alt={imageAlt(images[selectedImage], selectedImage)} />
+                {product.discount_precent && (
+                  <span className="np-badge absolute top-4 left-4 z-10">
+                    Save {parseInt(product.discount_precent)}%
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -395,67 +413,66 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
           <div className="flex flex-col">
             <div className="space-y-5 flex-1">
               {/* Badges */}
-              <div className="flex flex-wrap gap-2.5">
-                <span className="flex items-center gap-1.5 text-[11px] font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-full border border-green-200 uppercase tracking-wide">
-                  <Leaf size={14} /> 100% Natural, Nothing Added
+              <div className="flex flex-wrap gap-2">
+                <span className="np-chip">
+                  <Leaf size={13} strokeWidth={1.8} /> 100% Natural, Nothing Added
                 </span>
-                <span className="flex items-center gap-1.5 text-[11px] font-bold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200 uppercase tracking-wide">
-                  <Award size={14} /> FSSAI Certified
+                <span className="np-chip">
+                  <Award size={13} strokeWidth={1.8} /> FSSAI Certified
                 </span>
               </div>
 
               {/* Name & Details */}
               <div>
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4 leading-[1.1] tracking-tight">
+                <h1 className="np-display text-3xl sm:text-4xl lg:text-5xl mb-5">
                   {product.name}
                 </h1>
-                
+
                 {/* Rating */}
-                <div className="flex items-center gap-4 mb-4">
-                   <div className="flex items-center gap-1.5 px-3 py-1 bg-amber-50 rounded-lg border border-amber-100">
-                      <Star size={16} className="text-amber-500 fill-amber-500" />
-                      <span className="text-sm font-black text-amber-800">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
+                   <div className="flex items-center gap-1.5 px-3 py-1 bg-[#f3e6c2]/75 ring-1 ring-[#b8913a]/25 rounded-full">
+                      <Star size={15} className="text-[#b8913a] fill-[#b8913a]" />
+                      <span className="text-sm font-bold tabular-nums text-[#8a6820]">
                         {ratingValue}
                       </span>
                     </div>
-                    <div className="h-5 w-[1px] bg-gray-200"></div>
+                    <div className="h-5 w-px bg-[#b8913a]/30"></div>
                     <button
                       type="button"
                       onClick={openReviews}
-                      className="text-sm font-semibold text-primary underline underline-offset-2 cursor-pointer hover:text-primary/80 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded"
+                      className="py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1b4d23] underline decoration-[#b8913a]/60 underline-offset-4 cursor-pointer hover:text-[#8a6820] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c47a]/70 rounded"
                     >
                       {reviewCount} Verified {reviewCount === 1 ? "Review" : "Reviews"}
                     </button>
                 </div>
-                
-                <p className="text-base md:text-lg text-gray-600 leading-relaxed font-medium">{product.details}</p>
+
+                <p className="np-lead">{product.details}</p>
               </div>
 
               {/* Price block */}
-              <div className="flex items-end gap-3 pt-2">
-                <span className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
+              <div className="flex flex-wrap items-end gap-x-4 gap-y-1 pt-2">
+                <span className="text-4xl md:text-5xl font-bold text-[#1b261b] tracking-[-0.03em] tabular-nums leading-none">
                   ₹{product.price}
                 </span>
                 {product.max_price && (
-                  <span className="line-through text-gray-400 text-xl md:text-2xl mb-1.5 font-medium">
+                  <span className="line-through decoration-[#b8913a]/60 text-[#a39a85] text-xl md:text-2xl tabular-nums leading-none mb-0.5">
                     ₹{product.max_price}
                   </span>
                 )}
               </div>
-              <div className="text-sm font-semibold text-gray-500">Inclusive of all taxes</div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a7a55]">Inclusive of all taxes</div>
 
-              <div className="h-[1px] bg-gray-100 w-full my-6"></div>
+              <div className="np-rule w-full my-7"></div>
 
               {/* Variants Selector */}
               <div className="space-y-3">
                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-gray-900 uppercase tracking-wide">Select Size</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6b5a35]">Select Size</span>
                  </div>
-                 <div className="flex flex-wrap gap-3">
-                    <button className="px-5 py-2.5 bg-primary/10 border-2 border-primary rounded-xl text-sm font-bold text-primary shadow-sm relative overflow-hidden">
+                 <div className="flex flex-wrap gap-2.5">
+                    <button className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#12201a] text-[#f3e6c2] text-[13px] font-semibold tracking-[0.04em] ring-1 ring-[#e2c47a]/40 shadow-[0_12px_24px_-14px_rgba(18,32,26,0.9)]">
+                       <CheckCircle2 size={14} className="text-[#e2c47a]" />
                        {product.size}
-                       <div className="absolute top-0 right-0 w-0 h-0 border-t-[20px] border-l-[20px] border-t-primary border-l-transparent"></div>
-                       <CheckCircle2 size={10} className="absolute top-0.5 right-0.5 text-white" />
                     </button>
                     {/* Real <Link>s so the size variants are crawlable and pass
                         relevance between the 500 ml and 1 L pages. */}
@@ -464,7 +481,7 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                          key={v.id}
                          href={`/products/${generateSlug(v.name)}`}
                          title={`Buy ${v.name}`}
-                         className="px-5 py-2.5 bg-white border-2 border-gray-200 hover:border-primary/50 rounded-xl text-sm font-bold text-gray-600 transition shadow-sm"
+                         className="inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-full border border-[#b8913a]/35 bg-[#fffdf8] text-[13px] font-semibold tracking-[0.04em] text-[#526050] hover:border-[#b8913a] hover:bg-[#f3e6c2]/40 hover:text-[#1b261b] transition"
                        >
                          {v.size}
                        </Link>
@@ -474,32 +491,32 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
 
               {/* Delivery Estimate */}
               <div className="flex flex-col sm:flex-row gap-4 mt-6">
-                 <div className="flex-1 flex items-center gap-3 p-4 bg-blue-50 border border-blue-100 rounded-2xl">
-                    <div className="p-2 bg-white rounded-full shadow-sm">
-                      <Truck className="text-blue-500" size={20} />
+                 <div className="np-panel flex-1 flex items-center gap-4 p-4">
+                    <div className="np-medallion w-11 h-11">
+                      <Truck size={18} strokeWidth={1.7} />
                     </div>
                     <div>
-                       <div className="text-xs font-bold text-blue-800 uppercase tracking-wide">Delivery by</div>
-                       <div className="text-sm font-bold text-blue-900">{deliveryDate}</div>
+                       <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a7a55]">Delivery by</div>
+                       <div className="text-[15px] font-semibold text-[#1b261b]">{deliveryDate}</div>
                     </div>
                  </div>
               </div>
 
               {/* Quantity */}
               <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <div className="flex items-center border-2 border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+                <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-[#fffdf8] ring-1 ring-[#b8913a]/30">
                   <button
                     onClick={() => handleQuantityChange(-1)}
-                    className="px-5 py-3.5 hover:bg-gray-50 transition text-gray-700 active:bg-gray-100"
+                    className="w-11 h-11 flex items-center justify-center rounded-full ring-1 ring-[#b8913a]/30 text-[#1b3324] hover:bg-[#f3e6c2]/50 transition"
                   >
-                    <Minus size={18} />
+                    <Minus size={16} />
                   </button>
-                  <span className="px-5 font-black text-lg w-16 text-center text-gray-900">{quantity}</span>
+                  <span className="w-12 text-center text-lg font-semibold tabular-nums text-[#1b261b]">{quantity}</span>
                   <button
                     onClick={() => handleQuantityChange(1)}
-                    className="px-5 py-3.5 hover:bg-gray-50 transition text-gray-700 active:bg-gray-100"
+                    className="w-11 h-11 flex items-center justify-center rounded-full ring-1 ring-[#b8913a]/30 text-[#1b3324] hover:bg-[#f3e6c2]/50 transition"
                   >
-                    <Plus size={18} />
+                    <Plus size={16} />
                   </button>
                 </div>
               </div>
@@ -507,16 +524,16 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-6 mt-6 border-t border-gray-100">
+            <div className="flex flex-col sm:flex-row gap-3 pt-7 mt-7 border-t border-[#b8913a]/20">
               {isInCart ? (
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     router.push("/cart");
                   }}
-                  className="flex-[1] flex items-center justify-center gap-2.5 py-4.5 rounded-xl bg-primary text-white text-lg font-black hover:bg-primary/90 transition shadow-lg hover:shadow-primary/30 active:scale-[0.98]"
+                  className="np-btn-primary np-btn-block flex-1 cursor-pointer"
                 >
-                  <ShoppingCart size={22} />
+                  <ShoppingCart size={18} />
                   Go to Cart
                 </button>
               ) : (
@@ -525,15 +542,15 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                     e.stopPropagation();
                     handleAddToCart(product.id);
                   }}
-                  className="flex-[1] flex items-center justify-center gap-2.5 py-4.5 rounded-xl bg-primary text-white text-lg font-black hover:bg-primary/90 transition shadow-lg hover:shadow-primary/30 active:scale-[0.98]"
+                  className="np-btn-primary np-btn-block flex-1 cursor-pointer"
                 >
-                  <ShoppingCart size={22} />
+                  <ShoppingCart size={18} />
                   Add to Cart
                 </button>
               )}
 
               <button
-                className="flex-[1] border-2 border-primary text-primary bg-primary/5 py-4.5 rounded-xl hover:bg-primary/10 text-lg font-black transition shadow-sm active:scale-[0.98]"
+                className="np-btn-outline np-btn-block flex-1 cursor-pointer"
                 onClick={handleBuyNow}
               >
                 Buy Now
@@ -549,7 +566,7 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
                 onClick={handleAmazonClick}
-                className="mt-4 w-full flex items-center justify-center gap-2.5 py-4 rounded-xl border-2 border-[#FF9900] bg-[#FF9900]/10 text-[#232F3E] text-base font-black hover:bg-[#FF9900]/20 transition shadow-sm active:scale-[0.98]"
+                className="mt-4 w-full flex items-center justify-center gap-2.5 min-h-[48px] py-3.5 px-5 rounded-full border border-[#FF9900]/60 bg-[#FF9900]/[0.08] text-[#232F3E] text-sm font-semibold tracking-[0.01em] hover:bg-[#FF9900]/15 hover:border-[#FF9900] transition active:scale-[0.98]"
               >
                 <AmazonMark className="h-5 w-5 shrink-0" />
                 Buy on Amazon
@@ -565,7 +582,7 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick("product_page", { product_id: String(product.id) })}
-              className="mt-3 w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl border-2 border-[#25D366] bg-[#25D366]/10 text-[#128C7E] text-base font-bold hover:bg-[#25D366]/20 transition active:scale-[0.98]"
+              className="mt-3 w-full flex items-center justify-center gap-2.5 min-h-[48px] py-3.5 px-5 rounded-full border border-[#25D366]/70 bg-[#25D366]/[0.08] text-[#128C7E] text-sm font-semibold tracking-[0.01em] hover:bg-[#25D366]/15 hover:border-[#25D366] transition active:scale-[0.98]"
             >
               <WhatsAppIcon className="h-5 w-5 shrink-0" />
               Questions? Ask us on WhatsApp
@@ -582,49 +599,57 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
         </div>
 
         {/* Trust Badges Full Width */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mt-12 md:mt-16">
           {trustBadges.map((badge, idx) => {
             const Badge = badge.href ? Link : "div";
             return (
-            <Badge key={idx} {...(badge.href ? { href: badge.href } : {})} className="flex items-center gap-5 p-6 rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className={`w-16 h-16 ${badge.color} rounded-2xl flex items-center justify-center shrink-0 shadow-sm`}>
-                <badge.icon size={28} className={badge.iconColor} />
+            <Badge key={idx} {...(badge.href ? { href: badge.href } : {})} className="np-card np-card-hover flex items-center gap-5 p-6">
+              <div className="np-medallion w-14 h-14">
+                <badge.icon size={22} strokeWidth={1.6} />
               </div>
               <div>
-                <div className="text-lg font-bold text-gray-900 mb-1">
+                <div className="text-base md:text-lg font-semibold tracking-tight text-[#1b261b] mb-0.5">
                   {badge.label}
                 </div>
-                <div className="text-sm font-medium text-gray-500">
+                <div className="text-sm text-[#5f6b5c]">
                   {badge.desc}
                 </div>
                 {badge.href && (
-                  <div className="text-sm font-semibold text-primary mt-1">Read return policy →</div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1b4d23] mt-2">Read return policy →</div>
                 )}
               </div>
             </Badge>
             );
           })}
         </div>
+        </div>
+        </section>
 
         <ComparisonGrid milk={milkLabel} />
 
         <ProductGuide milk={milkType(product)} freeShippingThreshold={pricing.free_shipping_threshold} />
 
         {/* Product Details Accordion Section */}
-        <div className="mt-12 max-w-4xl mx-auto">
-           <div className="text-center mb-10">
-             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">Product Information</h2>
-             <p className="text-lg text-gray-500 font-medium">Everything you need to know about our premium product.</p>
-           </div>
-           
+        <section className="np-surface-alt np-grain py-16 md:py-24 px-4 sm:px-6">
+        <div className="container mx-auto max-w-4xl">
+           <SectionHeading
+             eyebrow="The Details"
+             title={
+               <>
+                 Product <em>Information</em>
+               </>
+             }
+             lead="Everything you need to know about our premium product."
+           />
+
            <div className="space-y-4">
-             <Accordion 
-               title="Detailed Description" 
+             <Accordion
+               title="Detailed Description"
                isOpen={activeAccordion === "description"}
                onClick={() => toggleAccordion("description")}
              >
                {product.description ? (
-                 <div className="prose-lg max-w-none prose-p:mb-4 prose-headings:font-bold prose-headings:text-gray-900 text-gray-600">
+                 <div className="prose-lg max-w-none prose-p:mb-4 prose-headings:font-semibold prose-headings:text-[#1b261b] text-[#526050]">
                    {product.description}
                  </div>
                ) : (
@@ -632,8 +657,8 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                )}
              </Accordion>
 
-             <Accordion 
-               title="Specifications & Lab Test Reports" 
+             <Accordion
+               title="Specifications & Lab Test Reports"
                isOpen={activeAccordion === "specifications"}
                onClick={() => toggleAccordion("specifications")}
              >
@@ -644,10 +669,12 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                     }}
                   />
                 ) : (
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100 text-center">
-                    <Award size={40} className="text-primary mx-auto mb-3" />
-                    <h4 className="text-lg font-bold text-gray-900 mb-2">FSSAI Certified & Lab Tested</h4>
-                    <p className="text-gray-600">Our products pass rigorous quality checks to ensure 100% purity and authenticity.</p>
+                  <div className="not-prose np-panel p-7 md:p-8 mt-5 text-center flex flex-col items-center">
+                    <div className="np-medallion w-14 h-14 mb-4">
+                      <Award size={22} strokeWidth={1.6} />
+                    </div>
+                    <h4 className="text-lg font-semibold tracking-tight text-[#1b261b] mb-2">FSSAI Certified & Lab Tested</h4>
+                    <p className="text-[15px] text-[#5f6b5c] leading-relaxed">Our products pass rigorous quality checks to ensure 100% purity and authenticity.</p>
                   </div>
                 )}
              </Accordion>
@@ -658,10 +685,10 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                isOpen={activeAccordion === "reviews"}
                onClick={() => toggleAccordion("reviews")}
              >
-                <div className="pt-4 max-w-2xl mx-auto">
+                <div className="not-prose pt-6 max-w-2xl mx-auto">
                    {/* Review Stats & List */}
                    <div>
-                     <h4 className="text-xl font-extrabold text-gray-900 mb-6 text-center">What our customers say</h4>
+                     <h4 className="np-display text-xl md:text-2xl mb-7 text-center">What our customers say</h4>
                      {reviewCount > 0 ? (
                        <div className="space-y-6">
                          {reviews.map((review, i) => {
@@ -669,19 +696,19 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                            const photos = (review.media || []).filter((m) => m.file);
                            const when = reviewDate(review.created_at);
                            return (
-                           <div key={review.id ?? i} className="border-b border-gray-100 pb-6 last:border-b-0">
-                             <div className="flex items-center gap-2 mb-2">
+                           <div key={review.id ?? i} className="border-b border-[#b8913a]/15 pb-6 last:border-b-0">
+                             <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 mb-2.5">
                                {[1,2,3,4,5].map(s => (
-                                 <Star key={s} size={14} className={s <= review.rating ? "text-amber-500 fill-amber-500" : "text-gray-200"} />
+                                 <Star key={s} size={14} className={s <= review.rating ? "text-[#b8913a] fill-[#b8913a]" : "text-[#e8dcc0]"} />
                                ))}
                                {review.variant_size && (
-                                 <span className="text-[10px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full ml-1">
+                                 <span className="np-chip ml-1 px-2.5 py-0.5 text-[10px]">
                                    {review.variant_size}
                                  </span>
                                )}
-                               {when && <span className="text-xs text-gray-400 font-medium ml-1">{when}</span>}
+                               {when && <span className="text-xs text-[#8a7a55] ml-1">{when}</span>}
                              </div>
-                             {body && <p className="text-gray-700 font-medium italic">&ldquo;{body}&rdquo;</p>}
+                             {body && <p className="text-[15px] text-[#3d4a3c] leading-relaxed italic">&ldquo;{body}&rdquo;</p>}
                              {photos.length > 0 && (
                                <div className="flex flex-wrap gap-2 mt-3">
                                  {photos.map((m, mi) =>
@@ -690,7 +717,7 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                                        key={m.id ?? mi}
                                        src={m.file}
                                        controls
-                                       className="w-28 h-28 rounded-lg object-cover border border-gray-100 bg-black"
+                                       className="w-28 h-28 rounded-xl object-cover ring-1 ring-[#b8913a]/25 bg-black"
                                      />
                                    ) : (
                                      <a
@@ -698,7 +725,7 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                                        href={m.file}
                                        target="_blank"
                                        rel="noopener noreferrer"
-                                       className="relative w-20 h-20 rounded-lg overflow-hidden border border-gray-100 hover:opacity-90 transition"
+                                       className="relative w-20 h-20 rounded-xl overflow-hidden ring-1 ring-[#b8913a]/25 hover:opacity-90 transition"
                                      >
                                        <Image
                                          src={m.file}
@@ -712,9 +739,9 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                                  )}
                                </div>
                              )}
-                             <div className="flex items-center gap-2 mt-2">
-                               <span className="text-sm text-gray-500 font-semibold">- {review.user_name || "Verified Customer"}</span>
-                               <span className="inline-flex items-center gap-1 text-[10px] font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full border border-green-200 uppercase tracking-wide">
+                             <div className="flex flex-wrap items-center gap-2 mt-3">
+                               <span className="text-sm text-[#5f6b5c] font-semibold">- {review.user_name || "Verified Customer"}</span>
+                               <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1b4d23] bg-[#1b4d23]/[0.07] px-2 py-0.5 rounded-full ring-1 ring-[#1b4d23]/20 uppercase tracking-[0.14em]">
                                  <CheckCircle2 size={11} /> Verified
                                </span>
                              </div>
@@ -723,10 +750,12 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
                          })}
                        </div>
                      ) : (
-                       <div className="text-center py-10 bg-gray-50 rounded-2xl border border-gray-100">
-                         <Star size={48} className="text-gray-300 mx-auto mb-4" />
-                         <p className="text-gray-900 font-bold text-lg mb-1">No reviews yet</p>
-                         <p className="text-gray-500">Check back later for customer reviews!</p>
+                       <div className="np-panel text-center py-10 px-6 flex flex-col items-center">
+                         <div className="np-medallion w-14 h-14 mb-4">
+                           <Star size={22} strokeWidth={1.6} />
+                         </div>
+                         <p className="text-[#1b261b] font-semibold text-lg mb-1">No reviews yet</p>
+                         <p className="text-[#5f6b5c]">Check back later for customer reviews!</p>
                        </div>
                      )}
                    </div>
@@ -735,6 +764,7 @@ const ProductDetailsClient = ({ product, catalogue = [] }) => {
              </div>
            </div>
         </div>
+        </section>
       </main>
     </div>
   );

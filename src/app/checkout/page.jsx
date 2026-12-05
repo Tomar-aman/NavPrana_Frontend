@@ -20,6 +20,7 @@ import {
   X,
   ArrowRight,
   RotateCcw,
+  MapPin,
 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -51,6 +52,7 @@ import { syncCartAPI } from "@/services/cart/syncCart";
 import { getAuthToken, setAuthToken } from "@/utils/authToken";
 import GuestDetailsForm from "../../../components/GuestDetailsForm";
 import PhoneVerifyModal from "../../../components/PhoneVerifyModal";
+import PageHero from "../../../components/premium/PageHero";
 import { normalizePhone, validateEmail, validatePhone } from "@/lib/validators";
 import { calculateShipping, usePricing } from "@/hooks/usePricing";
 
@@ -548,8 +550,8 @@ const Page = () => {
       label: "UPI",
       sublabel: "GPay, PhonePe, Paytm & any UPI app",
       icon: Wallet,
-      color: "bg-green-50",
-      iconColor: "text-green-600",
+      color: "np-medallion",
+      iconColor: "",
       recommended: true,
       saving: prepaidSaving,
     },
@@ -558,8 +560,8 @@ const Page = () => {
       label: "Credit / Debit Card",
       sublabel: "All major cards accepted",
       icon: CreditCard,
-      color: "bg-green-50",
-      iconColor: "text-green-600",
+      color: "np-medallion",
+      iconColor: "",
       saving: prepaidSaving,
     },
     {
@@ -567,8 +569,8 @@ const Page = () => {
       label: "Cash on Delivery",
       sublabel: "Pay the delivery agent at your door",
       icon: Banknote,
-      color: "bg-gray-100",
-      iconColor: "text-gray-500",
+      color: "rounded-full bg-[#f2eadb] ring-1 ring-[#b8913a]/20",
+      iconColor: "text-[#8a7a55]",
       note: prepaidDiscountEnabled
         ? `₹${pricing.prepaid_discount} more than paying online`
         : `+₹${pricing.cod_handling_fee} handling fee`,
@@ -576,17 +578,17 @@ const Page = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background pt-28 pb-20 px-4">
+    <div className="np-page">
       {/* Confetti */}
       {showConfetti && (
         <div className="fixed inset-0 pointer-events-none z-50">
           {[...Array(50)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute w-3 h-5 rounded"
+              className="absolute w-2.5 h-4 rounded-sm"
               style={{
                 left: `${Math.random() * 100}%`,
-                backgroundColor: ["#22c55e", "#eab308", "#3b82f6", "#ec4899", "#f97316"][
+                backgroundColor: ["#b8913a", "#e2c47a", "#2d6e2d", "#f0d790", "#1b4d23"][
                   Math.floor(Math.random() * 5)
                 ],
               }}
@@ -598,17 +600,22 @@ const Page = () => {
         </div>
       )}
 
-      <div className="max-w-5xl mx-auto">
+      <PageHero
+        tone="light"
+        size="sm"
+        eyebrow="Almost There"
+        title={<em>Checkout</em>}
+      >
         {/* Back */}
-        <Link href="/cart" className="inline-flex items-center gap-2 text-sm font-medium text-foreground bg-white border border-gray-200 px-4 py-2 rounded-xl hover:bg-gray-50 transition mb-5">
-          <ArrowLeft size={16} /> Back to Cart
+        <Link href="/cart" className="np-link inline-flex">
+          <ArrowLeft size={14} /> Back to Cart
         </Link>
+      </PageHero>
 
-        <h1 className="text-2xl md:text-3xl font-bold mb-6">Checkout</h1>
-
-        <div className="grid lg:grid-cols-3 gap-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 md:pt-14 pb-20">
+        <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
           {/* LEFT SIDE */}
-          <div className="lg:col-span-2 space-y-5">
+          <div className="lg:col-span-2 space-y-5 md:space-y-6">
             {/* Guests type their details inline; signed-in users pick a
                   saved address. Nothing is gated behind a login page. */}
             {isGuest && guestChecked && (
@@ -622,14 +629,19 @@ const Page = () => {
 
             {/* Address Section */}
             <div
-              className={`bg-white rounded-2xl border border-gray-100 p-5 ${isGuest ? "hidden" : ""
+              className={`np-card p-5 sm:p-6 ${isGuest ? "hidden" : ""
                 }`}
             >
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-semibold">Delivery Address</h2>
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div className="flex items-center gap-3">
+                  <div className="np-medallion w-10 h-10">
+                    <MapPin size={16} strokeWidth={1.7} />
+                  </div>
+                  <h2 className="np-display text-lg md:text-xl">Delivery Address</h2>
+                </div>
                 <button
                   onClick={() => setShowAddressModal(true)}
-                  className="flex items-center gap-1.5 text-xs font-medium text-primary border border-dashed border-primary px-3 py-1.5 rounded-lg hover:bg-primary/5 transition cursor-pointer"
+                  className="np-btn-outline np-btn-sm gap-1.5 cursor-pointer"
                 >
                   <Plus size={14} /> Add New
                 </button>
@@ -640,60 +652,62 @@ const Page = () => {
                   <div
                     key={addr.id}
                     onClick={() => setSelectedAddressId(addr.id)}
-                    className={`relative rounded-xl border p-4 cursor-pointer transition-all group
+                    className={`relative rounded-2xl border p-4 pb-9 cursor-pointer transition-all group
                         ${selectedAddressId === addr.id
-                        ? "border-primary bg-primary/5 ring-1 ring-primary/20"
-                        : "border-gray-200 hover:border-gray-300"
+                        ? "border-[#b8913a] ring-1 ring-[#b8913a]/40 bg-[#fffdf8] shadow-[0_16px_32px_-24px_rgba(60,45,20,0.5)]"
+                        : "border-[#b8913a]/20 bg-[#faf6ee]/60 hover:border-[#b8913a]/45"
                       }
                         ${index === 0 && address.length > 2 ? "sm:col-span-2" : ""}
                       `}
                   >
                     {/* Actions */}
-                    <div className="absolute top-2.5 right-2.5 flex gap-1 opacity-0 group-hover:opacity-100 transition">
+                    <div className="absolute top-2 right-2 flex gap-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition">
                       <button
-                        className="p-1 rounded-md text-muted-foreground hover:bg-gray-100"
+                        className="w-9 h-9 rounded-full flex items-center justify-center bg-[#fffdf8] ring-1 ring-[#b8913a]/30 text-[#6b5a35] hover:bg-[#f3e6c2]/50 transition-colors cursor-pointer"
                         onClick={(e) => {
                           e.stopPropagation();
                           setEditAddressData(addr);
                           setShowAddressModal(true);
                         }}
                       >
-                        <Pencil size={12} />
+                        <Pencil size={13} />
                       </button>
                       <button
-                        className="p-1 rounded-md text-red-400 hover:bg-red-50"
+                        className="w-9 h-9 rounded-full flex items-center justify-center bg-[#fffdf8] ring-1 ring-[#9f2d20]/25 text-[#9f2d20] hover:bg-[#9f2d20]/5 transition-colors cursor-pointer"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleDeleteAddress(addr.id);
                         }}
                       >
-                        <Trash2 size={12} />
+                        <Trash2 size={13} />
                       </button>
                     </div>
 
-                    {addr.is_default && (
-                      <span className="text-[10px] font-semibold bg-primary/10 text-primary px-2 py-0.5 rounded-md">
-                        Default
-                      </span>
-                    )}
+                    <div className="flex items-center min-h-7 pr-20">
+                      {addr.is_default && (
+                        <span className="np-badge">
+                          Default
+                        </span>
+                      )}
+                    </div>
 
-                    <div className="flex gap-2.5 mt-2">
-                      <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
-                        <Home size={14} className="text-primary" />
+                    <div className="flex gap-3 mt-2">
+                      <div className="np-medallion w-8 h-8 mt-0.5">
+                        <Home size={14} strokeWidth={1.7} />
                       </div>
-                      <div className="text-xs space-y-0.5">
-                        <p className="font-medium text-foreground">{addr.address_line1}</p>
+                      <div className="min-w-0 text-[13px] leading-relaxed space-y-0.5">
+                        <p className="font-semibold text-[#1b261b]">{addr.address_line1}</p>
                         {addr.address_line2 && (
-                          <p className="text-muted-foreground">{addr.address_line2}</p>
+                          <p className="text-[#5f6b5c]">{addr.address_line2}</p>
                         )}
-                        <p className="text-muted-foreground">
+                        <p className="text-[#5f6b5c]">
                           {addr.city}, {addr.state} – {addr.postal_code}
                         </p>
                       </div>
                     </div>
 
                     {selectedAddressId === addr.id && (
-                      <span className="absolute bottom-2.5 right-2.5 text-[10px] text-primary font-medium">
+                      <span className="absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.16em] text-[#8a6820] font-semibold">
                         ✓ Selected
                       </span>
                     )}
@@ -703,37 +717,42 @@ const Page = () => {
             </div>
 
             {/* Payment Method */}
-            <div className="bg-white rounded-2xl border border-gray-100 p-5">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-base font-semibold">Payment Method</h2>
-                <span className="text-[11px] font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-lg">
+            <div className="np-card p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div className="flex items-center gap-3">
+                  <div className="np-medallion w-10 h-10">
+                    <CreditCard size={16} strokeWidth={1.7} />
+                  </div>
+                  <h2 className="np-display text-lg md:text-xl">Payment Method</h2>
+                </div>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1b4d23] bg-[#1b4d23]/8 ring-1 ring-[#1b4d23]/15 px-3 py-1.5 rounded-full">
                   Save ₹{prepaidSaving} on online payment
                 </span>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {paymentOptions.map((p) => (
                   <label
                     key={p.id}
-                    className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${paymentMethod === p.id && !p.disabled
-                      ? "border-primary bg-primary/5"
-                      : "border-gray-200 hover:border-gray-300"
+                    className={`flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border cursor-pointer transition ${paymentMethod === p.id && !p.disabled
+                      ? "border-[#b8913a] ring-1 ring-[#b8913a]/40 bg-[#fffdf8] shadow-[0_16px_32px_-24px_rgba(60,45,20,0.5)]"
+                      : "border-[#b8913a]/20 bg-[#faf6ee]/60 hover:border-[#b8913a]/45"
                       } ${p.disabled ? "opacity-50 cursor-not-allowed" : ""}`}
                   >
                     <input
                       type="radio"
-                      className="accent-primary"
+                      className="w-4 h-4 shrink-0 accent-[#1b4d23] cursor-pointer"
                       disabled={p.disabled}
                       checked={paymentMethod === p.id}
                       onChange={() => setPaymentMethod(p.id)}
                     />
-                    <div className={`w-8 h-8 ${p.color} rounded-lg flex items-center justify-center shrink-0`}>
-                      <p.icon size={15} className={p.iconColor} />
+                    <div className={`w-9 h-9 ${p.color} flex items-center justify-center shrink-0`}>
+                      <p.icon size={15} strokeWidth={1.7} className={p.iconColor} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-sm font-medium">{p.label}</span>
+                        <span className="text-sm font-semibold text-[#1b261b]">{p.label}</span>
                         {p.recommended && (
-                          <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-white bg-green-600 px-1.5 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#f0d790] bg-[#12201a] ring-1 ring-[#e2c47a]/40 px-2 py-0.5 rounded-full">
                             <Zap size={9} /> Recommended
                           </span>
                         )}
@@ -741,18 +760,18 @@ const Page = () => {
                             so a shopper who never taps COD still learns that
                             paying online is the cheaper of the two. */}
                         {p.saving > 0 && (
-                          <span className="text-[10px] font-semibold text-green-700 bg-green-50 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-semibold text-[#1b4d23] bg-[#1b4d23]/8 px-2 py-0.5 rounded-full">
                             Save ₹{p.saving}
                           </span>
                         )}
                         {p.note && (
-                          <span className="text-[10px] font-medium text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-medium text-[#8a6820] bg-[#f3e6c2]/60 ring-1 ring-[#b8913a]/25 px-2 py-0.5 rounded-full">
                             {p.note}
                           </span>
                         )}
                       </div>
                       {p.sublabel && (
-                        <p className="text-[11px] text-muted-foreground mt-0.5 truncate">
+                        <p className="text-[11px] text-[#5f6b5c] mt-1 truncate">
                           {p.sublabel}
                         </p>
                       )}
@@ -765,17 +784,17 @@ const Page = () => {
                   where switching back has to be a single tap, not a scroll
                   back up to a radio button. */}
               {isCod && (
-                <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
-                  <p className="text-xs font-semibold text-orange-900">
+                <div className="mt-4 rounded-2xl border border-[#b8913a]/35 bg-[#f3e6c2]/40 p-4">
+                  <p className="text-[13px] font-semibold text-[#1b261b]">
                     Paying online is ₹{prepaidSaving} cheaper
                   </p>
-                  <p className="text-[11px] text-orange-800 mt-0.5">
+                  <p className="text-xs text-[#6b5a35] mt-1">
                     ₹{prepaidTotal} with UPI instead of ₹{codTotal} on delivery.
                   </p>
                   <button
                     type="button"
                     onClick={() => setPaymentMethod("upi")}
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-lg transition cursor-pointer"
+                    className="mt-3 inline-flex items-center gap-1.5 min-h-10 text-xs font-semibold text-[#fbf5e6] bg-gradient-to-br from-[#2d6e2d] to-[#173d1d] ring-1 ring-[#e2c47a]/30 shadow-[0_12px_24px_-12px_rgba(23,61,29,0.8)] hover:brightness-110 px-4 py-2 rounded-full transition cursor-pointer"
                   >
                     Switch to UPI & save ₹{prepaidSaving}
                     <ArrowRight size={13} />
@@ -786,15 +805,15 @@ const Page = () => {
               {/* Most COD preference here is about trust, not cash — say the
                   thing that actually answers it. */}
               {!isCod && (
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-muted-foreground">
-                  <span className="inline-flex items-center gap-1">
-                    <Shield size={12} className="text-green-600" /> 100% secure payment
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-[#5f6b5c]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Shield size={12} className="text-[#b8913a]" /> 100% secure payment
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <RotateCcw size={12} className="text-green-600" /> Full refund if cancelled
+                  <span className="inline-flex items-center gap-1.5">
+                    <RotateCcw size={12} className="text-[#b8913a]" /> Full refund if cancelled
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Truck size={12} className="text-green-600" /> Priority dispatch
+                  <span className="inline-flex items-center gap-1.5">
+                    <Truck size={12} className="text-[#b8913a]" /> Priority dispatch
                   </span>
                 </div>
               )}
@@ -802,11 +821,12 @@ const Page = () => {
           </div>
 
           {/* RIGHT — Order Summary */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-5 sticky top-24 h-fit">
-            <h2 className="text-base font-semibold mb-4">Order Summary</h2>
+          <div className="np-panel p-5 sm:p-6 sticky top-28 h-fit">
+            <div className="np-eyebrow np-eyebrow--left mb-2">Your Order</div>
+            <h2 className="np-display text-xl md:text-2xl mb-5">Order Summary</h2>
 
             {/* Cart Items */}
-            <div className="space-y-3 max-h-48 overflow-auto">
+            <div className="space-y-3 max-h-48 overflow-auto pr-1">
               {mergedCartItems.map((item) => {
                 if (!item.product) return null;
                 const mrp = Number(item.product.max_price || item.product.price);
@@ -814,8 +834,8 @@ const Page = () => {
                 const hasDiscount = mrp > price;
 
                 return (
-                  <div key={item.id} className="flex gap-3 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
-                    <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-gray-50 shrink-0">
+                  <div key={item.id} className="flex gap-3 pb-3 border-b border-[#b8913a]/15 last:border-0 last:pb-0">
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-[#fffdf8] ring-1 ring-[#b8913a]/20 shrink-0">
                       <Image
                         src={item.product.images?.[0]?.image || "/placeholder.png"}
                         fill
@@ -824,31 +844,31 @@ const Page = () => {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium truncate">{item.product.name}</p>
+                      <p className="text-[13px] font-semibold text-[#1b261b] truncate">{item.product.name}</p>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-xs font-semibold">₹{price}</span>
+                        <span className="text-xs font-semibold tabular-nums text-[#1b261b]">₹{price}</span>
                         {hasDiscount && (
                           <>
-                            <span className="text-[10px] text-muted-foreground line-through">₹{mrp}</span>
-                            <span className="text-[10px] font-semibold text-green-600">
+                            <span className="text-[10px] tabular-nums text-[#8a7a55] line-through">₹{mrp}</span>
+                            <span className="text-[10px] font-semibold text-[#1b4d23]">
                               {parseInt(item.product.discount_precent)}% off
                             </span>
                           </>
                         )}
                       </div>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">Qty: {item.quantity}</p>
+                      <p className="text-[11px] text-[#5f6b5c] mt-0.5">Qty: {item.quantity}</p>
                     </div>
-                    <p className="text-xs font-bold shrink-0 self-center">₹{price * item.quantity}</p>
+                    <p className="text-sm font-bold tabular-nums text-[#1b261b] shrink-0 self-center">₹{price * item.quantity}</p>
                   </div>
                 );
               })}
             </div>
 
             {/* Coupon */}
-            <div className="mt-4 pt-4 border-t border-gray-100">
-              <div className="flex items-center gap-1.5 mb-2">
-                <Tag size={13} className="text-primary" />
-                <span className="text-xs font-medium">Apply Coupon</span>
+            <div className="mt-5 pt-5 border-t border-[#b8913a]/15">
+              <div className="flex items-center gap-1.5 mb-2.5">
+                <Tag size={13} className="text-[#b8913a]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b5a35]">Apply Coupon</span>
               </div>
               <div className="flex gap-2">
                 <input
@@ -858,14 +878,14 @@ const Page = () => {
                     setCouponError("");
                   }}
                   disabled={success}
-                  className={`border border-gray-200 px-3 py-2 rounded-lg uppercase w-full text-xs transition focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none ${success ? "bg-gray-50 cursor-not-allowed" : ""
+                  className={`np-input min-w-0 uppercase tracking-[0.08em] ${success ? "cursor-not-allowed" : ""
                     }`}
                   placeholder="Enter coupon"
                 />
                 {!success ? (
                   <button
                     onClick={handleApplyCoupon}
-                    className="px-3 py-2 rounded-lg text-xs font-medium border border-gray-200 hover:bg-gray-50 transition shrink-0"
+                    className="np-btn-outline np-btn-sm px-4 shrink-0 cursor-pointer"
                   >
                     Apply
                   </button>
@@ -875,63 +895,63 @@ const Page = () => {
                       dispatch(resetCouponState());
                       setCouponCode("");
                     }}
-                    className="px-3 py-2 rounded-lg text-xs font-medium text-red-500 border border-red-200 hover:bg-red-50 transition shrink-0 cursor-pointer"
+                    className="np-btn-outline np-btn-sm px-4 shrink-0 cursor-pointer border-[#9f2d20]/40 text-[#9f2d20] hover:bg-[#9f2d20] hover:border-[#9f2d20] hover:text-[#fffdf8]"
                   >
                     Remove
                   </button>
                 )}
               </div>
               {couponError && (
-                <p className="text-red-500 text-[11px] mt-1.5">{couponError}</p>
+                <p className="text-[#9f2d20] text-[11px] mt-2">{couponError}</p>
               )}
               {success && couponData && (
-                <p className="text-green-600 text-[11px] mt-1.5 font-medium">
-                  🎉 Coupon <b>{couponData.coupon_code || couponData.code}</b> applied!
+                <p className="text-[#1b4d23] text-[11px] mt-2 font-medium">
+                  Coupon <b>{couponData.coupon_code || couponData.code}</b> applied!
                 </p>
               )}
             </div>
 
             {/* Price Summary */}
-            <div className="border-t border-gray-100 mt-4 pt-3 text-sm space-y-2">
-              <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">MRP Total</span>
-                <span className="line-through text-muted-foreground">₹{mrpSubtotal}</span>
+            <div className="border-t border-[#b8913a]/15 mt-5 pt-4 text-sm space-y-2.5">
+              <div className="flex justify-between text-[13px]">
+                <span className="text-[#5f6b5c]">MRP Total</span>
+                <span className="line-through tabular-nums text-[#8a7a55]">₹{mrpSubtotal}</span>
               </div>
-              <div className="flex justify-between text-xs text-green-600 font-medium">
+              <div className="flex justify-between text-[13px] text-[#1b4d23] font-medium">
                 <span>Product Discount</span>
-                <span>-₹{productDiscount}</span>
+                <span className="tabular-nums">-₹{productDiscount}</span>
               </div>
               {couponDiscount > 0 && (
-                <div className="flex justify-between text-xs text-green-600 font-medium">
+                <div className="flex justify-between text-[13px] text-[#1b4d23] font-medium">
                   <span>Coupon Discount</span>
-                  <span>-₹{couponDiscount}</span>
+                  <span className="tabular-nums">-₹{couponDiscount}</span>
                 </div>
               )}
-              <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">Shipping</span>
-                <span>{shipping === 0 ? "Free" : `₹${shipping}`}</span>
+              <div className="flex justify-between text-[13px]">
+                <span className="text-[#5f6b5c]">Shipping</span>
+                <span className="tabular-nums text-[#1b261b]">{shipping === 0 ? "Free" : `₹${shipping}`}</span>
               </div>
               {prepaidDiscount > 0 && (
-                <div className="flex justify-between text-xs text-green-600 font-medium">
+                <div className="flex justify-between text-[13px] text-[#1b4d23] font-medium">
                   <span>Online Payment Discount</span>
-                  <span>-₹{prepaidDiscount}</span>
+                  <span className="tabular-nums">-₹{prepaidDiscount}</span>
                 </div>
               )}
               {codHandlingFee > 0 && (
-                <div className="flex justify-between text-xs text-orange-600 font-medium">
+                <div className="flex justify-between text-[13px] text-[#8a6820] font-medium">
                   <span>COD Handling Fee</span>
-                  <span>+₹{codHandlingFee}</span>
+                  <span className="tabular-nums">+₹{codHandlingFee}</span>
                 </div>
               )}
-              <div className="flex justify-between font-bold text-base border-t border-gray-100 pt-2">
-                <span>Total Payable</span>
-                <span className="text-foreground">₹{total}</span>
+              <div className="flex items-baseline justify-between gap-3 border-t border-[#b8913a]/25 pt-4 mt-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b5a35]">Total Payable</span>
+                <span className="text-3xl font-bold tracking-tight tabular-nums text-[#1b261b]">₹{total}</span>
               </div>
-              <p className="text-[11px] text-green-700 font-semibold bg-green-50 rounded-lg px-2.5 py-1.5 mt-1">
+              <p className="text-[11px] text-[#1b4d23] font-semibold bg-[#1b4d23]/8 ring-1 ring-[#1b4d23]/15 rounded-xl px-3 py-2 mt-2">
                 {/* Only reductions actually applied to this total belong here.
                     Avoiding the COD fee is a saving against the other rail, not
                     against MRP, so it gets its own line below instead. */}
-                🎉 You saved ₹{productDiscount + couponDiscount + prepaidDiscount}
+                You saved ₹{productDiscount + couponDiscount + prepaidDiscount}
               </p>
               {/* The saving has to stay on screen right where the total is
                   read, not only inside the payment block further up. */}
@@ -939,12 +959,12 @@ const Page = () => {
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("upi")}
-                  className="w-full text-left text-[11px] font-semibold text-orange-900 bg-orange-50 border border-orange-200 rounded-lg px-2.5 py-1.5 mt-1 hover:bg-orange-100 transition cursor-pointer"
+                  className="w-full min-h-10 text-left text-[11px] font-semibold text-[#6b5a35] bg-[#f3e6c2]/60 ring-1 ring-[#b8913a]/35 rounded-xl px-3 py-2 hover:bg-[#f3e6c2] transition cursor-pointer"
                 >
                   Pay online instead → ₹{prepaidTotal}, save ₹{prepaidSaving}
                 </button>
               ) : (
-                <p className="text-[11px] text-green-700 font-medium bg-green-50 rounded-lg px-2.5 py-1.5 mt-1">
+                <p className="text-[11px] text-[#1b4d23] font-medium bg-[#1b4d23]/8 ring-1 ring-[#1b4d23]/15 rounded-xl px-3 py-2">
                   ✓ ₹{prepaidSaving} saved by paying online
                 </p>
               )}
@@ -954,17 +974,17 @@ const Page = () => {
             <button
               onClick={handlePlaceOrder}
               disabled={isPlacing || mergedCartItems.length === 0}
-              className="mt-4 w-full bg-primary text-white py-2.5 rounded-xl text-sm font-medium hover:bg-primary/90 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="np-btn-primary np-btn-block px-5 mt-6 cursor-pointer"
             >
               {isPlacing ? "Placing Order..." : `Place Order • ₹${total}`}
             </button>
 
-            <div className="flex justify-center gap-4 mt-3 text-[11px] text-muted-foreground">
-              <div className="flex items-center gap-1">
-                <Shield size={12} /> Secure
+            <div className="flex justify-center gap-5 mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a7a55]">
+              <div className="flex items-center gap-1.5">
+                <Shield size={12} className="text-[#b8913a]" /> Secure
               </div>
-              <div className="flex items-center gap-1">
-                <Truck size={12} /> Fast Delivery
+              <div className="flex items-center gap-1.5">
+                <Truck size={12} className="text-[#b8913a]" /> Fast Delivery
               </div>
             </div>
           </div>
@@ -976,7 +996,7 @@ const Page = () => {
           shopper who genuinely wants COD must not be trapped here. */}
       {showCodIntercept && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#12201a]/60 backdrop-blur-sm px-4"
           onClick={handleDismissIntercept}
         >
           <motion.div
@@ -984,52 +1004,52 @@ const Page = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm bg-white rounded-2xl p-5"
+            className="np-modal relative w-full max-w-sm p-6 sm:p-7"
           >
             <button
               type="button"
               onClick={handleDismissIntercept}
               aria-label="Close"
-              className="absolute top-3 right-3 p-1 rounded-lg text-muted-foreground hover:bg-gray-100 transition cursor-pointer"
+              className="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center text-[#8a7a55] ring-1 ring-[#b8913a]/30 hover:bg-[#f3e6c2]/50 hover:text-[#1b261b] transition-colors cursor-pointer"
             >
               <X size={16} />
             </button>
 
-            <div className="w-11 h-11 bg-green-50 rounded-xl flex items-center justify-center mb-3">
-              <Zap size={20} className="text-green-600" />
+            <div className="np-medallion w-12 h-12 mb-4">
+              <Zap size={20} strokeWidth={1.7} />
             </div>
 
-            <h3 className="text-base font-bold">
+            <h3 className="np-display text-xl md:text-2xl pr-10">
               Save ₹{prepaidSaving} on this order
             </h3>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-[13px] text-[#5f6b5c] leading-relaxed mt-2">
               Pay online now and skip the ₹{prepaidSaving} you would pay extra
               on delivery.
             </p>
 
-            <div className="mt-3 rounded-xl border border-gray-100 bg-gray-50 p-3 space-y-1.5">
+            <div className="np-panel mt-5 p-4 space-y-2.5">
               <div className="flex justify-between text-xs">
-                <span className="text-muted-foreground">Cash on Delivery</span>
-                <span className="line-through text-muted-foreground">
+                <span className="text-[#5f6b5c]">Cash on Delivery</span>
+                <span className="line-through tabular-nums text-[#8a7a55]">
                   ₹{codTotal}
                 </span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-green-700">
-                <span>Pay online</span>
-                <span>₹{prepaidTotal}</span>
+              <div className="flex items-baseline justify-between border-t border-[#b8913a]/20 pt-2.5 text-[#1b4d23]">
+                <span className="text-sm font-semibold">Pay online</span>
+                <span className="text-xl font-bold tracking-tight tabular-nums">₹{prepaidTotal}</span>
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-              <span className="inline-flex items-center gap-1">
-                <Shield size={11} className="text-green-600" /> Secure
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-[#5f6b5c]">
+              <span className="inline-flex items-center gap-1.5">
+                <Shield size={11} className="text-[#b8913a]" /> Secure
               </span>
-              <span className="inline-flex items-center gap-1">
-                <RotateCcw size={11} className="text-green-600" /> Full refund if
+              <span className="inline-flex items-center gap-1.5">
+                <RotateCcw size={11} className="text-[#b8913a]" /> Full refund if
                 cancelled
               </span>
-              <span className="inline-flex items-center gap-1">
-                <Truck size={11} className="text-green-600" /> Priority dispatch
+              <span className="inline-flex items-center gap-1.5">
+                <Truck size={11} className="text-[#b8913a]" /> Priority dispatch
               </span>
             </div>
 
@@ -1037,7 +1057,7 @@ const Page = () => {
               type="button"
               onClick={handleAcceptPrepaid}
               disabled={isPlacing}
-              className="mt-4 w-full inline-flex items-center justify-center gap-1.5 bg-green-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-green-700 transition cursor-pointer disabled:opacity-60"
+              className="np-btn-primary np-btn-block px-5 mt-6 cursor-pointer"
             >
               Pay ₹{prepaidTotal} online <ArrowRight size={15} />
             </button>
@@ -1045,7 +1065,7 @@ const Page = () => {
               type="button"
               onClick={handleDeclinePrepaid}
               disabled={isPlacing}
-              className="mt-2 w-full text-xs font-medium text-muted-foreground py-2 rounded-xl hover:bg-gray-50 transition cursor-pointer disabled:opacity-60"
+              className="mt-2 w-full min-h-10 text-xs font-medium text-[#5f6b5c] py-2.5 rounded-full hover:bg-[#f3e6c2]/40 hover:text-[#1b261b] transition cursor-pointer disabled:opacity-60"
             >
               No thanks, continue with COD • ₹{codTotal}
             </button>

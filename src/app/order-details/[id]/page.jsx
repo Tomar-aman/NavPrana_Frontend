@@ -18,6 +18,7 @@ import {
   Home,
   ExternalLink,
   RotateCcw,
+  PenLine,
 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
@@ -28,61 +29,64 @@ import { getInvoice } from "@/redux/features/invoiceSlice";
 import PrivateRoute from "../../../../components/PrivateRoute";
 import AddReviewModal from "../../../../components/AddReviewModal";
 import NavPranaLoader from "../../../../components/NavPranaLoader";
+import PageHero from "../../../../components/premium/PageHero";
 
 /* ---------------- STATUS CONFIG ---------------- */
+// color / iconColor are visual tints only: forest for done, deep red for
+// cancelled or failed, gold-deep for anything still in motion.
 const STATUS_CONFIG = {
   Accepted: {
     icon: CheckCircle,
-    color: "bg-blue-50",
-    iconColor: "text-blue-500",
+    color: "bg-[#f3e6c2]/70",
+    iconColor: "text-[#8a6820]",
     message: "Your order has been accepted and will be processed shortly.",
   },
   Paid: {
     icon: IndianRupee,
-    color: "bg-green-50",
-    iconColor: "text-green-600",
+    color: "bg-[#1b4d23]/10",
+    iconColor: "text-[#1b4d23]",
     message: "Your payment was successful.",
   },
   Delivered: {
     icon: CheckCircle2,
-    color: "bg-green-50",
-    iconColor: "text-green-600",
+    color: "bg-[#1b4d23]/10",
+    iconColor: "text-[#1b4d23]",
     message: "Your order has been delivered.",
   },
   Processing: {
     icon: Clock,
-    color: "bg-yellow-50",
-    iconColor: "text-yellow-600",
+    color: "bg-[#f3e6c2]/70",
+    iconColor: "text-[#8a6820]",
     message: "Your order is being processed.",
   },
   Pending: {
     icon: Clock,
-    color: "bg-yellow-50",
-    iconColor: "text-yellow-600",
+    color: "bg-[#f3e6c2]/70",
+    iconColor: "text-[#8a6820]",
     message: "Your payment is pending.",
   },
   Shipped: {
     icon: Truck,
-    color: "bg-blue-50",
-    iconColor: "text-blue-500",
+    color: "bg-[#f3e6c2]/70",
+    iconColor: "text-[#8a6820]",
     message: "Your order has been shipped.",
   },
   Failed: {
     icon: AlertTriangle,
-    color: "bg-red-50",
-    iconColor: "text-red-500",
+    color: "bg-[#9f2d20]/10",
+    iconColor: "text-[#9f2d20]",
     message: "Payment failed. Please try again.",
   },
   Cancelled: {
     icon: XCircle,
-    color: "bg-red-50",
-    iconColor: "text-red-500",
+    color: "bg-[#9f2d20]/10",
+    iconColor: "text-[#9f2d20]",
     message: "This order was cancelled.",
   },
   Returned: {
     icon: RotateCcw,
-    color: "bg-amber-50",
-    iconColor: "text-amber-600",
+    color: "bg-[#f3e6c2]/70",
+    iconColor: "text-[#8a6820]",
     message: "This order was returned to us.",
   },
 };
@@ -122,14 +126,18 @@ function OrderDetails() {
 
   if (!orderData) {
     return (
-      <div className="min-h-screen bg-background mt-20 px-4 py-16 text-center">
-        <h1 className="text-xl font-semibold mb-2">Order not found</h1>
-        <p className="text-muted-foreground mb-6">
-          We couldn&apos;t find this order on your account.
-        </p>
-        <Link href="/order" className="text-primary font-medium underline">
-          View your orders
-        </Link>
+      <div className="np-page">
+        <PageHero
+          tone="light"
+          size="sm"
+          eyebrow="Your Order"
+          title="Order not found"
+          lead={<>We couldn&apos;t find this order on your account.</>}
+        >
+          <Link href="/order" className="np-btn-primary np-btn-sm">
+            View your orders
+          </Link>
+        </PageHero>
       </div>
     );
   }
@@ -146,72 +154,79 @@ function OrderDetails() {
     });
 
   return (
-    <div className="min-h-screen bg-background mt-20">
-      <main className="px-4 py-6 sm:py-8">
+    <div className="np-page">
+      <PageHero
+        tone="light"
+        size="sm"
+        eyebrow="Your Order"
+        title={
+          <>
+            Order <em>Details</em>
+          </>
+        }
+        lead={statusUI.message}
+      >
+        {/* Back */}
+        <Link
+          href="/order"
+          className="np-btn-outline np-btn-sm"
+        >
+          <ArrowLeft size={15} /> Back to Orders
+        </Link>
+      </PageHero>
+
+      <main className="np-surface px-4 sm:px-6 py-10 md:py-14">
         <div className="max-w-4xl mx-auto">
-          {/* Back */}
-          <Link
-            href="/order"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition mb-5"
-          >
-            <ArrowLeft size={15} /> Back to Orders
-          </Link>
-
-          {/* Status Header */}
-          <div className="text-center mb-6">
-            <div
-              className={`mx-auto w-14 h-14 ${statusUI.color} rounded-2xl flex items-center justify-center mb-3`}
-            >
-              <StatusIcon className={`w-7 h-7 ${statusUI.iconColor}`} />
-            </div>
-            <h1 className="text-2xl font-bold">Order Details</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {statusUI.message}
-            </p>
-          </div>
-
           {/* Order Meta */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5 mb-4 flex flex-col sm:flex-row gap-3 justify-between">
-            <div>
-              <p className="text-[11px] text-muted-foreground uppercase tracking-wider font-medium">
-                Order ID
-              </p>
-              <p className="text-sm font-bold text-primary break-all mt-0.5">
-                {orderData.transaction_id}
-              </p>
+          <div className="np-card p-5 sm:p-6 mb-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+            <div className="flex items-center gap-4 min-w-0">
+              {/* Status mark */}
+              <div
+                className={`w-12 h-12 shrink-0 ${statusUI.color} rounded-full ring-1 ring-[#b8913a]/30 flex items-center justify-center`}
+              >
+                <StatusIcon className={`w-5 h-5 ${statusUI.iconColor}`} strokeWidth={1.8} />
+              </div>
+              <div className="min-w-0">
+                <p className="np-label mb-1">
+                  Order ID
+                </p>
+                <p className="text-sm font-semibold tracking-[0.04em] text-[#8a6820] break-all">
+                  {orderData.transaction_id}
+                </p>
+              </div>
             </div>
-            <div className="sm:text-right">
-              <p className="text-[11px] text-muted-foreground uppercase tracking-wider font-medium">
+            <div className="border-t border-[#b8913a]/15 pt-4 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-6 sm:text-right shrink-0">
+              <p className="np-label mb-1">
                 Order Date
               </p>
-              <p className="text-sm font-medium mt-0.5">
+              <p className="text-sm font-medium text-[#1b261b]">
                 {formatDate(orderData.created_at)}
               </p>
             </div>
           </div>
 
           {/* Order Progress */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5 mb-4 overflow-x-auto">
-            <h2 className="text-sm font-semibold mb-3">Order Status</h2>
+          <div className="np-card p-5 sm:p-7 mb-5 overflow-x-auto">
+            <h2 className="np-display text-lg md:text-xl">Order Status</h2>
             <OrderProgress status={orderData.status_display} />
           </div>
 
           {/* Shipment Tracking */}
           {orderData.awb_number && (
-            <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5 mb-4">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
-                  <Truck size={15} className="text-blue-500" />
-                </div>
-                <h3 className="text-sm font-semibold">Shipment Tracking</h3>
+            <div className="np-card p-5 sm:p-6 mb-5">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="np-medallion w-10 h-10">
+                  <Truck size={16} strokeWidth={1.7} />
+                </span>
+                <h3 className="np-display text-base md:text-lg">Shipment Tracking</h3>
               </div>
 
-              <div className="ml-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+              <div className="sm:ml-13 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-[11px] text-muted-foreground uppercase tracking-wider font-medium">
+                  <p className="np-label mb-1">
                     {orderData.courier_label}
                   </p>
-                  <p className="text-sm font-bold text-primary break-all mt-0.5">
+                  <p className="text-sm font-semibold tracking-[0.04em] text-[#8a6820] break-all">
                     AWB: {orderData.awb_number}
                   </p>
                 </div>
@@ -221,10 +236,10 @@ function OrderDetails() {
                     href={orderData.tracking_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition shrink-0"
+                    className="np-btn-primary np-btn-sm justify-center shrink-0"
                   >
                     Track on {orderData.courier_label}
-                    <ExternalLink size={12} />
+                    <ExternalLink size={13} />
                   </a>
                 )}
               </div>
@@ -232,60 +247,60 @@ function OrderDetails() {
           )}
 
           {/* Address + Payment */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
             {/* Address */}
-            <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
-                  <MapPin size={15} className="text-green-600" />
-                </div>
-                <h3 className="text-sm font-semibold">Delivery Address</h3>
+            <div className="np-card p-5 sm:p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="np-medallion w-10 h-10">
+                  <MapPin size={16} strokeWidth={1.7} />
+                </span>
+                <h3 className="np-display text-base md:text-lg">Delivery Address</h3>
               </div>
-              <div className="text-xs space-y-0.5 ml-10">
-                <p className="font-medium text-foreground">
+              <div className="text-[13px] leading-relaxed space-y-0.5 sm:ml-13">
+                <p className="font-medium text-[#1b261b]">
                   {orderData.address.address_line1}
                 </p>
                 {orderData.address.address_line2 && (
-                  <p className="text-muted-foreground">
+                  <p className="text-[#5f6b5c]">
                     {orderData.address.address_line2}
                   </p>
                 )}
-                <p className="text-muted-foreground">
+                <p className="text-[#5f6b5c]">
                   {orderData.address.city}, {orderData.address.state} –{" "}
                   {orderData.address.postal_code}
                 </p>
-                <p className="text-muted-foreground">
+                <p className="text-[#5f6b5c]">
                   {orderData.address.country}
                 </p>
               </div>
             </div>
 
             {/* Payment */}
-            <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
-                  <CreditCard size={15} className="text-blue-500" />
-                </div>
-                <h3 className="text-sm font-semibold">Payment Details</h3>
+            <div className="np-card p-5 sm:p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="np-medallion w-10 h-10">
+                  <CreditCard size={16} strokeWidth={1.7} />
+                </span>
+                <h3 className="np-display text-base md:text-lg">Payment Details</h3>
               </div>
-              <div className="text-xs space-y-0.5 ml-10">
-                <p className="font-medium text-foreground">
+              <div className="text-[13px] leading-relaxed space-y-0.5 sm:ml-13">
+                <p className="font-medium text-[#1b261b]">
                   {orderData.latest_transaction?.payment_method || "Cash on Delivery"}
                 </p>
                 {orderData.latest_transaction?.bank_reference && (
-                  <p className="text-muted-foreground">
+                  <p className="text-[#5f6b5c] break-all">
                     Ref: {orderData.latest_transaction.bank_reference}
                   </p>
                 )}
               </div>
 
               <div
-                className={`mt-3 ml-10 inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-lg border ${
+                className={`np-chip mt-4 sm:ml-13 gap-1.5 py-1 px-2.5 ${
                   orderData.payment_status_display === "Paid"
-                    ? "bg-green-50 border-green-200 text-green-700"
+                    ? "border-[#1b4d23]/30 bg-[#1b4d23]/[0.07] text-[#1b4d23]"
                     : orderData.payment_status_display === "Pending"
-                    ? "bg-yellow-50 border-yellow-200 text-yellow-700"
-                    : "bg-red-50 border-red-200 text-red-600"
+                    ? "border-[#8a6820]/35 bg-[#f3e6c2]/50 text-[#8a6820]"
+                    : "border-[#9f2d20]/30 bg-[#9f2d20]/[0.06] text-[#9f2d20]"
                 }`}
               >
                 {orderData.payment_status_display === "Paid" ? (
@@ -301,46 +316,48 @@ function OrderDetails() {
           </div>
 
           {/* Items */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-5 mb-4">
-            <h2 className="text-sm font-semibold mb-3">Order Items</h2>
+          <div className="np-card p-5 sm:p-7 mb-5">
+            <h2 className="np-display text-lg md:text-xl mb-5">Order Items</h2>
 
             <div className="space-y-3">
               {orderData.items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex gap-3 bg-gray-50 rounded-xl p-3"
+                  className="flex gap-3 sm:gap-4 rounded-2xl bg-[#faf6ee] ring-1 ring-[#b8913a]/15 p-3 sm:p-4"
                 >
-                  <div className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0">
-                    <Image
-                      src={item.product.image}
-                      alt={item.product.name}
-                      fill
-                      sizes="64px"
-                      className="object-cover"
-                    />
+                  <div className="shrink-0 self-start rounded-2xl bg-[#fffdf8] p-1 ring-1 ring-[#b8913a]/35">
+                    <div className="relative w-16 h-16 rounded-xl overflow-hidden">
+                      <Image
+                        src={item.product.image}
+                        alt={item.product.name}
+                        fill
+                        sizes="64px"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
 
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold truncate">
+                  <div className="flex-1 min-w-0 self-center">
+                    <p className="text-sm font-semibold text-[#1b261b] truncate">
                       {item.product.name}
                     </p>
-                    <div className="flex gap-3 mt-1">
-                      <span className="text-[11px] text-muted-foreground bg-white px-1.5 py-0.5 rounded">
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      <span className="text-[11px] text-[#6b5a35] bg-[#fffdf8] ring-1 ring-[#b8913a]/20 px-2.5 py-0.5 rounded-full">
                         Size: {item.product.size}
                       </span>
-                      <span className="text-[11px] text-muted-foreground bg-white px-1.5 py-0.5 rounded">
+                      <span className="text-[11px] text-[#6b5a35] bg-[#fffdf8] ring-1 ring-[#b8913a]/20 px-2.5 py-0.5 rounded-full tabular-nums">
                         Qty: {item.quantity}
                       </span>
                     </div>
                   </div>
 
-                  <div className="text-right self-center shrink-0">
+                  <div className="text-right self-center shrink-0 tabular-nums">
                     {item.product.max_price && (
-                      <p className="text-[10px] text-muted-foreground line-through">
+                      <p className="text-[11px] text-[#8a7a55] line-through">
                         ₹{item.product.max_price * item.quantity}
                       </p>
                     )}
-                    <p className="text-xs font-bold text-foreground">
+                    <p className="text-sm font-semibold text-[#1b261b]">
                       ₹{item.item_total}
                     </p>
                   </div>
@@ -349,46 +366,47 @@ function OrderDetails() {
             </div>
 
             {/* Price Summary */}
-            <div className="border-t border-gray-100 mt-4 pt-3 space-y-1.5 text-xs">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">MRP</span>
-                <span>₹{orderData.total_amount}</span>
+            <div className="np-panel mt-5 px-4 sm:px-5 py-1.5 divide-y divide-[#b8913a]/15 text-[13px] tabular-nums">
+              <div className="flex justify-between py-2.5">
+                <span className="text-[#5f6b5c]">MRP</span>
+                <span className="text-[#1b261b]">₹{orderData.total_amount}</span>
               </div>
-              <div className="flex justify-between text-green-600 font-medium">
+              <div className="flex justify-between py-2.5 text-[#1b4d23] font-medium">
                 <span>Discount</span>
                 <span>-₹{orderData.discount_amount}</span>
               </div>
               {orderData.handling_fee > 0 && (
-                <div className="flex justify-between text-orange-600 font-medium">
+                <div className="flex justify-between py-2.5 text-[#8a6820] font-medium">
                   <span>COD Handling Fee</span>
                   <span>+₹{orderData.handling_fee}</span>
                 </div>
               )}
-              <div className="flex justify-between font-bold text-sm border-t border-gray-100 pt-2">
-                <span>Total</span>
-                <span className="text-foreground">₹{orderData.final_amount}</span>
+              <div className="flex justify-between items-baseline py-3.5 font-semibold text-[#1b261b]">
+                <span className="text-[11px] uppercase tracking-[0.16em] text-[#6b5a35]">Total</span>
+                <span className="text-lg font-bold tracking-[-0.01em] text-[#1b261b]">₹{orderData.final_amount}</span>
               </div>
             </div>
           </div>
 
           {/* Delivered + Review */}
           {orderData.status_display === "Delivered" && (
-            <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-green-50 border border-green-100 rounded-xl p-3">
-              <div className="flex items-center gap-1.5 text-green-700 text-xs font-medium">
+            <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl bg-[#1b4d23]/[0.06] ring-1 ring-[#1b4d23]/15 p-4">
+              <div className="flex items-center gap-1.5 text-[#1b4d23] text-xs font-medium">
                 <CheckCircle2 size={14} />
                 Order delivered successfully
               </div>
               <button
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-white hover:bg-primary/90 transition cursor-pointer"
+                className="np-btn-primary np-btn-sm justify-center cursor-pointer"
                 onClick={() => setShowReviewModal(true)}
               >
-                ✍️ Write Review
+                <PenLine size={13} />
+                Write Review
               </button>
             </div>
           )}
 
           {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center pt-3">
             <button
               onClick={handleDownload}
               disabled={
@@ -396,7 +414,7 @@ function OrderDetails() {
                 orderData?.status_display === "Cancelled" ||
                 orderData?.status_display === "Failed"
               }
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-primary text-white hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="np-btn-primary justify-center cursor-pointer disabled:cursor-not-allowed"
             >
               <Download size={15} />
               {loading ? "Generating..." : "Download Invoice"}
@@ -404,7 +422,7 @@ function OrderDetails() {
 
             <Link
               href="/products"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-gray-200 hover:bg-gray-50 transition"
+              className="np-btn-outline justify-center"
             >
               <ShoppingBag size={15} />
               Continue Shopping

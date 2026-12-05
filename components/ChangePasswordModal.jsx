@@ -66,13 +66,13 @@ const ChangePasswordModal = ({
     errorKey,
   }) => (
     <div>
-      <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+      <label className="np-label">
         {label}
       </label>
-      <div className="relative mt-1">
+      <div className="relative">
         <Lock
           size={15}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b8913a]"
         />
         <input
           type={show ? "text" : "password"}
@@ -83,45 +83,44 @@ const ChangePasswordModal = ({
               setErrors({ ...errors, [errorKey]: undefined });
           }}
           placeholder={placeholder}
-          className={`w-full pl-9 pr-10 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition ${error ? "border-red-300" : "border-gray-200"
+          className={`np-input pl-10 pr-12 ${error ? "border-[#9f2d20]/60" : ""
             }`}
         />
         <button
           type="button"
           onClick={onToggle}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
+          className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full text-[#8a7a55] hover:text-[#1b261b] transition cursor-pointer"
         >
           {show ? <EyeOff size={16} /> : <Eye size={16} />}
         </button>
       </div>
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+      {error && <p className="text-[#9f2d20] text-xs mt-1.5">{error}</p>}
     </div>
   );
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{ backgroundColor: "rgba(0,0,0,0.5)", backdropFilter: "blur(2px)" }}
-    >
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#12201a]/60 backdrop-blur-sm">
+      <div className="np-modal w-full max-w-md max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <div className="flex items-center gap-2">
-            <Lock size={18} className="text-primary" />
-            <h2 className="text-lg font-semibold text-foreground">
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 pt-6 pb-5 border-b border-[#b8913a]/15">
+          <div className="flex items-center gap-3">
+            <span className="np-medallion w-10 h-10">
+              <Lock size={16} strokeWidth={1.7} />
+            </span>
+            <h2 className="np-display text-xl sm:text-2xl">
               Change Password
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full hover:bg-gray-100 transition cursor-pointer"
+            className="w-10 h-10 shrink-0 rounded-full ring-1 ring-[#b8913a]/30 flex items-center justify-center text-[#6b5a35] hover:bg-[#f3e6c2]/50 hover:text-[#1b261b] transition cursor-pointer"
           >
-            <X size={20} className="text-gray-400" />
+            <X size={18} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="px-6 py-5 space-y-4">
+        <form onSubmit={handleSubmit} className="flex flex-col min-h-0">
+          <div className="px-5 sm:px-7 py-6 space-y-4 overflow-y-auto">
             <PasswordField
               label="Current Password *"
               value={oldPassword}
@@ -157,19 +156,19 @@ const ChangePasswordModal = ({
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 border-t border-gray-100 flex gap-3">
+          <div className="px-5 sm:px-7 py-4 border-t border-[#b8913a]/15 bg-[#faf6ee] flex flex-col sm:flex-row gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="flex-1 py-2.5 text-sm font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition cursor-pointer"
+              className="np-btn-outline np-btn-sm np-btn-block sm:flex-1 cursor-pointer disabled:cursor-not-allowed"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 text-sm font-medium rounded-xl bg-primary text-white hover:bg-primary/90 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="np-btn-primary np-btn-sm np-btn-block sm:flex-1 cursor-pointer disabled:cursor-not-allowed"
             >
               {isSubmitting ? "Updating..." : "Update Password"}
             </button>
