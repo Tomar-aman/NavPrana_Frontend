@@ -10,7 +10,7 @@ import { generateSlug } from "@/utils/slug";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import "./showcase.css";
-import { buildGheeTextureFromPhoto, buildJarTexture, durOf, NP_LID_Y, CALLOUTS, CALLOUTS_M, CHUNK_POS, clamp, createTiles, DissolveCanvas, drawStoryFrame, easeInOutCubic, easeOutBack, easeOutCubic, easeOutQuart, lerp, lerpPose, lerpThrough, makeOrbitSprites, makeStoryBackground, mixHex, mkCanvas, SCALES, seg, SLOTS, SLOTS_M, SPLIT, stageColor, TAU, } from "./engine";
+import { buildGheeTextureFromPhoto, buildJarTexture, durOf, NP_LID_Y, CALLOUTS, CALLOUTS_M, CHUNK_POS, clamp, createTiles, DissolveCanvas, drawStoryFrame, easeInOutCubic, easeOutBack, easeOutCubic, easeOutQuart, lerp, lerpPose, lerpThrough, makeOrbitSprites, makeStoryBackground, mixHex, SCALES, seg, SLOTS, SLOTS_M, SPLIT, stageColor, TAU, } from "./engine";
 const GHEE_PROFILE = [
     [0, -0.484],
     [0.255, -0.484],
@@ -91,10 +91,20 @@ const STATES_END = 0.8;
 const CAR_P0 = 0.44;
 const CAR_P1 = 0.85;
 /** States: 0 hero · 1 jar · 2 orbit · 3…(2+n) carousel · 3+n story. */
+// The pour video plays by itself (see heroTime in the frame loop) and no longer
+// consumes scroll. Only this short lead-in stays with the video; everything
+// after it is laid out exactly as before (the old video zone was 0..0.24).
+const HERO_SCROLL = 0.05;
+const OLD_HERO_END = 0.24;
+const toStateP = (p) => p <= HERO_SCROLL
+    ? 0
+    : OLD_HERO_END + ((p - HERO_SCROLL) / (1 - HERO_SCROLL)) * (1 - OLD_HERO_END);
+/** Inverse of toStateP, for scrolling to a state (carousel arrows). */
+const fromStateP = (q) => HERO_SCROLL + ((q - OLD_HERO_END) / (1 - OLD_HERO_END)) * (1 - HERO_SCROLL);
 function mapScrollToTargets(raw, n) {
-    const p = clamp(raw / STATES_END, 0, 1);
-    if (p <= 0.24) {
-        return { heroTarget: seg(p, 0, 0.24), Tt: 0 };
+    const p = toStateP(clamp(raw / STATES_END, 0, 1));
+    if (p <= OLD_HERO_END) {
+        return { heroTarget: 1, Tt: 0 };
     }
     if (p <= 0.34)
         return { heroTarget: 1, Tt: 1 };
@@ -117,8 +127,10 @@ export default function NavpranaScrollShowcase({ products, }) {
     const outerRef = useRef(null);
     const stageRef = useRef(null);
     const bgRef = useRef(null);
+    const heroWrapRef = useRef(null);
     const heroImgRef = useRef(null);
-    const heroCvRef = useRef(null);
+    const heroVidARef = useRef(null);
+    const heroVidBRef = useRef(null);
     const storyRef = useRef(null);
     const storyCvRef = useRef(null);
     const storyVidRef = useRef(null);
@@ -170,7 +182,7 @@ export default function NavpranaScrollShowcase({ products, }) {
         const maxScroll = Math.max(1, outer.offsetHeight - stageH);
         const outerTopDoc = window.scrollY + outer.getBoundingClientRect().top - stickyTop;
         window.scrollTo({
-            top: outerTopDoc + clamp(fraction, 0, 1) * STATES_END * maxScroll,
+            top: outerTopDoc + clamp(fromStateP(fraction), 0, 1) * STATES_END * maxScroll,
             behavior: "smooth",
         });
     };
@@ -200,8 +212,10 @@ export default function NavpranaScrollShowcase({ products, }) {
         const outer = outerRef.current;
         const stage = stageRef.current;
         const bg = bgRef.current;
+        const heroWrap = heroWrapRef.current;
         const heroImg = heroImgRef.current;
-        const heroCv = heroCvRef.current;
+        const heroVidA = heroVidARef.current;
+        const heroVidB = heroVidBRef.current;
         const storyEl = storyRef.current;
         const storyCv = storyCvRef.current;
         const storyVid = storyVidRef.current;
@@ -236,7 +250,7 @@ export default function NavpranaScrollShowcase({ products, }) {
         const sBtnWrap = sBtnWrapRef.current;
         const nav = navRef.current;
         const hint = hintRef.current;
-        if (!outer || !stage || !bg || !heroImg || !heroCv || !storyEl || !storyCv ||
+        if (!outer || !stage || !bg || !heroWrap || !heroImg || !heroVidA || !heroVidB || !storyEl || !storyCv ||
             !dissACv || !glow || !orbitBack || !ring || !glCv || !orbitEl || !orbTitle ||
             !oT || !oS || !chunksEl || !dissBCv || !carEl || !carTop || !cT || !cS ||
             !carBot || !cName || !cDesc || !ctrl || !storyUI || !sTitle || !sSub ||
@@ -245,15 +259,13 @@ export default function NavpranaScrollShowcase({ products, }) {
         }
         let disposed = false;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const heroCtx = heroCv.getContext("2d", { alpha: false });
         const storyCtx = storyCv.getContext("2d", { alpha: false });
-        if (!heroCtx || !storyCtx)
+        if (!storyCtx)
             return;
         const dissA = new DissolveCanvas(dissACv);
         const dissB = new DissolveCanvas(dissBCv);
         const { grainTile, clayTile } = createTiles();
         const bgS = makeStoryBackground();
-        const grainPat = heroCtx.createPattern(grainTile, "repeat");
         const sEls = [sSub, sPara, sRule, stat0, stat1, stat2, sBtnWrap];
         // Build dynamic orbit callouts and sprites
         orbitEl.querySelectorAll(".nvp-callout").forEach((n) => n.remove());
@@ -345,354 +357,193 @@ export default function NavpranaScrollShowcase({ products, }) {
         const carPose = () => mobile
             ? { x: VW / 2, y: 0.43 * VH, h: 230 * uM, rz: 0 }
             : { x: VW / 2, y: 0.45 * VH, h: 340 * U, rz: 0 };
-        /* -------------------- Hero Video Scrubber + Frame Cache -------------------- */
-        const HV = {
-            A: null,
-            B: null,
-            ok: false,
-            want: { A: 0, B: 0 },
-            blobs: [[], []],
-            nFrames: [302, 302],
-            bmps: new Map(),
-            loading: new Set(),
-            drawnG: -1,
-        };
-        let drawnP = -1;
-        let forceHero = true;
-        let heroDrawn = false;
+        /* -------------------- Hero Native Video Playback -------------------- */
         let lastSig = "";
         let dirty = true;
         let T = 0;
         let Tt = 0;
         let prevT = -1;
         let heroP = 0;
-        let heroTarget = 0;
-        const loadHeroClip = (src, key) => {
-            const v = document.createElement("video");
-            v.muted = true;
-            v.playsInline = true;
-            v.preload = "auto";
-            v.setAttribute("playsinline", "");
-            v.src = src;
-            v.addEventListener("seeked", () => {
-                if (!v.seeking && Math.abs(v.currentTime - HV.want[key]) > 0.012) {
-                    v.currentTime = HV.want[key];
-                }
-                forceHero = true;
-            });
-            return new Promise((res) => {
-                v.addEventListener("loadeddata", () => res(v), { once: true });
-                v.addEventListener("error", () => res(null), { once: true });
-                v.load();
-            });
-        };
-        const cacheClipFrames = async (src, clipIdx) => {
-            if (disposed)
-                return;
-            const v = document.createElement("video");
-            v.muted = true;
-            v.playsInline = true;
-            v.preload = "auto";
-            v.src = src;
-            await new Promise((res, rej) => {
-                v.onloadedmetadata = () => res();
-                v.onerror = () => rej();
-            }).catch(() => null);
-            if (disposed || !v.duration)
-                return;
-            const fps = 30;
-            const n = Math.max(1, Math.round(v.duration * fps));
-            HV.nFrames[clipIdx] = n;
-            // Cache at the clip's native resolution so frames stay sharp full-screen
-            const cw = Math.min(v.videoWidth || 1280, 1280);
-            const ch = Math.round((cw * (v.videoHeight || 720)) / (v.videoWidth || 1280));
-            const cv = mkCanvas(cw, ch);
-            const cx = cv.getContext("2d");
-            if (!cx)
-                return;
-            const capture = (i) => {
-                if (disposed || HV.blobs[clipIdx][i])
-                    return;
-                cx.drawImage(v, 0, 0, cw, ch);
-                cv.toBlob((blob) => {
-                    if (blob && !disposed)
-                        HV.blobs[clipIdx][i] = blob;
-                }, "image/jpeg", 0.93);
-            };
-            // Grab frame 0 before playback starts: rvfc often first fires a few frames in,
-            // and a missing frame 0 made the resting hero show a later frame.
-            if (v.readyState < 2) {
-                await new Promise((res) => {
-                    v.addEventListener("loadeddata", () => res(), { once: true });
-                    v.addEventListener("error", () => res(), { once: true });
-                });
-            }
-            if (disposed)
-                return;
-            if (v.readyState >= 2)
-                capture(0);
-            v.playbackRate = 2;
-            try {
-                await v.play();
-                await new Promise((res) => {
-                    v.onended = () => res();
-                    const rvfc = v.requestVideoFrameCallback;
-                    if (!rvfc) {
-                        res();
-                        return;
-                    }
-                    const cb = (_, md) => {
-                        if (disposed) {
-                            res();
-                            return;
-                        }
-                        const i = Math.min(n - 1, Math.round(md.mediaTime * fps));
-                        capture(i);
-                        if (v.ended)
-                            res();
-                        else
-                            rvfc.call(v, cb);
-                    };
-                    rvfc.call(v, cb);
-                });
-            }
-            catch {
-                // Fallback if autoplay blocked; live video seeking still works
-            }
-            for (let i = 1; i < n; i++) {
-                if (!HV.blobs[clipIdx][i] && HV.blobs[clipIdx][i - 1]) {
-                    HV.blobs[clipIdx][i] = HV.blobs[clipIdx][i - 1];
-                }
-            }
-            v.pause();
-            v.removeAttribute("src");
-            v.load();
-        };
+        let heroPhase = "idle"; // "idle" | "A" | "B" | "done"
         let videosStarted = false;
+        let jarsStarted = false;
+        let heroPlayBlocked = false;
+        const positionHeroMedia = () => {
+            const r = frameRect();
+            const applyRect = (el) => {
+                el.style.left = `${r.x}px`;
+                el.style.top = `${r.y}px`;
+                el.style.width = `${r.w}px`;
+                el.style.height = `${r.h}px`;
+            };
+            applyRect(heroImg);
+            applyRect(heroVidA);
+            applyRect(heroVidB);
+        };
         const startHeroVideos = () => {
             if (videosStarted || disposed)
                 return;
             videosStarted = true;
-            Promise.all([
-                loadHeroClip(`${ASSET}/clip-a.mp4`, "A"),
-                loadHeroClip(`${ASSET}/clip-b.mp4`, "B"),
-            ]).then(([a, b]) => {
-                if (disposed || !a || !b)
-                    return;
-                HV.A = a;
-                HV.B = b;
-                HV.ok = true;
-                forceHero = true;
-                lastSig = "";
-                cacheClipFrames(`${ASSET}/clip-a.mp4`, 0).then(() => {
-                    if (!disposed)
-                        cacheClipFrames(`${ASSET}/clip-b.mp4`, 1);
+            heroVidA.preload = "auto";
+            heroVidA.src = `${ASSET}/clip-a.mp4`;
+            heroVidA.load();
+            heroVidB.preload = "auto";
+            heroVidB.src = `${ASSET}/clip-b.mp4`;
+            heroVidB.load();
+        };
+        const tryPlay = (vid) => {
+            const p = vid.play();
+            if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                    heroPlayBlocked = true;
                 });
-            });
+            }
         };
-        const seekVid = (key, t) => {
-            const v = HV[key];
-            if (!v)
+        const startClipB = () => {
+            if (disposed || heroPhase === "B" || heroPhase === "done")
                 return;
-            const clamped = clamp(t, 0, Math.max(0, v.duration - 0.05));
-            HV.want[key] = clamped;
-            if (!v.seeking && Math.abs(v.currentTime - clamped) > 0.012) {
-                v.currentTime = clamped;
+            heroPhase = "B";
+            heroVidA.pause();
+            if (heroVidB.readyState >= 1)
+                heroVidB.currentTime = 0;
+            tryPlay(heroVidB);
+            if (heroVidB.readyState >= 2) {
+                heroVidB.style.opacity = "1";
+                heroVidA.style.opacity = "0";
+                heroImg.style.opacity = "0";
             }
         };
-        const needGlobalIdx = (p) => {
-            if (p < SPLIT) {
-                return Math.min(HV.nFrames[0] - 1, Math.floor((p / SPLIT) * HV.nFrames[0]));
-            }
-            return (HV.nFrames[0] +
-                Math.min(HV.nFrames[1] - 1, Math.floor(((p - SPLIT) / (1 - SPLIT)) * HV.nFrames[1])));
-        };
-        const blobOf = (g) => g < HV.nFrames[0] ? HV.blobs[0][g] : HV.blobs[1][g - HV.nFrames[0]];
-        const drawHeroDecor = (r) => {
-            heroCtx.save();
-            heroCtx.globalCompositeOperation = "screen";
-            const bl = heroCtx.createRadialGradient(VW * 0.18, VH * 0.08, 0, VW * 0.18, VH * 0.08, VH * 0.95);
-            bl.addColorStop(0, "rgba(255,224,160,.22)");
-            bl.addColorStop(1, "rgba(255,224,160,0)");
-            heroCtx.fillStyle = bl;
-            heroCtx.fillRect(0, 0, VW, VH);
-            heroCtx.restore();
-            if (grainPat) {
-                heroCtx.save();
-                heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                heroCtx.globalCompositeOperation = "overlay";
-                heroCtx.globalAlpha = 0.08;
-                heroCtx.fillStyle = grainPat;
-                heroCtx.fillRect(0, 0, VW, VH);
-                heroCtx.restore();
-            }
-            if (mobile) {
-                let g = heroCtx.createLinearGradient(0, r.y, 0, r.y + 90);
-                g.addColorStop(0, "#E6DCC8");
-                g.addColorStop(1, "rgba(230,220,200,0)");
-                heroCtx.fillStyle = g;
-                heroCtx.fillRect(0, r.y, VW, 90);
-                g = heroCtx.createLinearGradient(0, r.y + r.h - 90, 0, r.y + r.h);
-                g.addColorStop(0, "rgba(230,220,200,0)");
-                g.addColorStop(1, "#E6DCC8");
-                heroCtx.fillStyle = g;
-                heroCtx.fillRect(0, r.y + r.h - 90, VW, 90);
-            }
-        };
-        const paintHero = (src, r) => {
-            heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            heroCtx.fillStyle = "#E6DCC8";
-            heroCtx.fillRect(0, 0, VW, VH);
-            heroCtx.imageSmoothingQuality = "high";
-            heroCtx.drawImage(src, r.x, r.y, r.w, r.h);
-        };
-        const toClose = [];
-        let closeScheduled = false;
-        const flushClose = (dl) => {
-            closeScheduled = false;
-            while (toClose.length && (!dl || dl.timeRemaining() > 2 || disposed))
-                toClose.pop().close();
-            if (toClose.length)
-                scheduleClose();
-        };
-        const scheduleClose = () => {
-            if (closeScheduled)
+        const startClipA = () => {
+            if (disposed)
                 return;
-            closeScheduled = true;
-            if ("requestIdleCallback" in window)
-                requestIdleCallback(flushClose, { timeout: 4000 });
-            else
-                setTimeout(() => flushClose(), 500);
+            startHeroVideos();
+            heroPhase = "A";
+            heroPlayBlocked = false;
+            heroVidB.pause();
+            if (heroVidB.readyState >= 1)
+                heroVidB.currentTime = 0;
+            heroVidB.style.opacity = "0";
+            if (heroVidA.readyState >= 1)
+                heroVidA.currentTime = 0;
+            tryPlay(heroVidA);
         };
-        const closeLater = (bm) => {
-            toClose.push(bm);
-            scheduleClose();
+        const resetHero = () => {
+            heroPhase = "idle";
+            heroP = 0;
+            heroPlayBlocked = false;
+            heroVidA.pause();
+            heroVidB.pause();
+            if (heroVidA.readyState >= 1)
+                heroVidA.currentTime = 0;
+            if (heroVidB.readyState >= 1)
+                heroVidB.currentTime = 0;
+            heroVidA.style.opacity = "0";
+            heroVidB.style.opacity = "0";
+            heroImg.style.opacity = "1";
         };
+        const onVidAPlaying = () => {
+            if (disposed || heroPhase !== "A")
+                return;
+            heroPlayBlocked = false;
+            heroVidA.style.opacity = "1";
+            heroImg.style.opacity = "0";
+        };
+        const onVidAEnded = () => {
+            if (disposed || heroPhase !== "A")
+                return;
+            startClipB();
+        };
+        const onVidBPlaying = () => {
+            if (disposed || heroPhase !== "B")
+                return;
+            heroPlayBlocked = false;
+            heroVidB.style.opacity = "1";
+            heroVidA.style.opacity = "0";
+            heroImg.style.opacity = "0";
+        };
+        const onVidBEnded = () => {
+            if (disposed || heroPhase !== "B")
+                return;
+            heroPhase = "done";
+            heroP = 1;
+        };
+        heroVidA.addEventListener("playing", onVidAPlaying);
+        heroVidA.addEventListener("canplay", onVidAPlaying);
+        heroVidA.addEventListener("ended", onVidAEnded);
+        heroVidB.addEventListener("playing", onVidBPlaying);
+        heroVidB.addEventListener("canplay", onVidBPlaying);
+        heroVidB.addEventListener("ended", onVidBEnded);
+        const onUserUnlock = () => {
+            if (!heroPlayBlocked || disposed)
+                return;
+            heroPlayBlocked = false;
+            if (heroPhase === "A" && T < 0.45)
+                tryPlay(heroVidA);
+            else if (heroPhase === "B" && T < 0.45)
+                tryPlay(heroVidB);
+        };
+        window.addEventListener("pointerdown", onUserUnlock, { passive: true });
+        window.addEventListener("touchstart", onUserUnlock, { passive: true });
         const heroTick = () => {
-            if (T >= 0.45)
-                return;
-            const dp = T > 0 ? 1 : heroP;
-            const tp = T > 0 ? 1 : heroTarget;
-            const cur = needGlobalIdx(dp);
-            const tgt = needGlobalIdx(tp);
-            // Until the user has actually reached (pinned) the section, show only the
-            // exact first frame; never a "nearest" stand-in or a seeking video, so
-            // nothing appears to play before the section is on screen.
-            const resting = T === 0 && heroP === 0 && heroTarget === 0;
-            // Prefetch ImageBitmaps around current & target frame
-            const dir = tgt >= cur ? 1 : -1;
-            const ahead = Math.min(28, Math.abs(tgt - cur));
-            const want = [];
-            for (let k = 0; k <= Math.max(ahead, 16); k++)
-                want.push(cur + dir * k);
-            for (let k = 1; k <= 6; k++)
-                want.push(cur - dir * k);
-            const total = HV.nFrames[0] + HV.nFrames[1];
-            for (const g of want) {
-                if (g < 0 || g >= total || HV.bmps.has(g) || HV.loading.has(g))
-                    continue;
-                if (HV.loading.size >= 16)
-                    break;
-                const b = blobOf(g);
-                if (!b)
-                    continue;
-                HV.loading.add(g);
-                createImageBitmap(b)
-                    .then((bm) => {
-                    if (disposed) {
-                        bm.close();
-                        return;
-                    }
-                    HV.loading.delete(g);
-                    HV.bmps.set(g, bm);
-                })
-                    .catch(() => HV.loading.delete(g));
-            }
-            if (HV.bmps.size > 48) {
-                let evicted = 0;
-                for (const [k, bm] of HV.bmps) {
-                    if (Math.abs(k - cur) <= 20 || Math.abs(k - tgt) <= 20)
-                        continue;
-                    // close() blocks the main thread on GPU sync, so defer it to idle time
-                    closeLater(bm);
-                    HV.bmps.delete(k);
-                    if (k === HV.drawnG)
-                        HV.drawnG = -1;
-                    if (++evicted >= 4)
-                        break;
-                }
-            }
-            const exactBmp = HV.bmps.get(cur);
-            if (exactBmp) {
-                if (HV.drawnG !== cur || forceHero) {
-                    const r = frameRect();
-                    paintHero(exactBmp, r);
-                    drawHeroDecor(r);
-                    HV.drawnG = cur;
-                    drawnP = dp;
-                    forceHero = false;
-                    if (!heroDrawn) {
-                        heroDrawn = true;
-                        heroImg.style.display = "none";
-                    }
-                }
+            if (T >= 0.45) {
+                if (!heroVidA.paused)
+                    heroVidA.pause();
+                if (!heroVidB.paused)
+                    heroVidB.pause();
                 return;
             }
-            // Check nearest cached bitmap within the same clip (avoids seeking blink)
-            const clipStart = dp < SPLIT ? 0 : HV.nFrames[0];
-            const clipEnd = dp < SPLIT ? HV.nFrames[0] - 1 : total - 1;
-            let bestG = -1;
-            let bestDist = 14;
-            for (const g of HV.bmps.keys()) {
-                if (g < clipStart || g > clipEnd)
-                    continue;
-                const d = Math.abs(g - cur);
-                if (d < bestDist) {
-                    bestDist = d;
-                    bestG = g;
-                }
-            }
-            const nearOk = bestG >= 0 && bestDist <= 5;
-            if (resting)
+            const vh = window.innerHeight;
+            if (T === 0 && scrollYCached < outerTopDoc - vh) {
+                if (heroPhase !== "idle")
+                    resetHero();
                 return;
-            if (HV.ok && HV.A && HV.B) {
-                const ta = clamp(dp / SPLIT, 0, 1);
-                const tb = clamp((dp - SPLIT) / (1 - SPLIT), 0, 1);
-                seekVid("A", ta * HV.A.duration);
-                if (dp >= SPLIT)
-                    seekVid("B", tb * HV.B.duration);
-                const v = dp < SPLIT ? HV.A : HV.B;
-                if (!nearOk && v.readyState >= 2 && !v.seeking && v.videoWidth > 0) {
-                    if (forceHero || Math.abs(dp - drawnP) >= 1e-4) {
-                        const r = frameRect();
-                        paintHero(v, r);
-                        drawHeroDecor(r);
-                        drawnP = dp;
-                        HV.drawnG = -1;
-                        forceHero = false;
-                        if (!heroDrawn) {
-                            heroDrawn = true;
-                            heroImg.style.display = "none";
-                        }
-                    }
+            }
+            if (heroPhase === "idle") {
+                if (reduced) {
+                    heroPhase = "done";
+                    heroP = 1;
                     return;
                 }
+                if (scrollYCached >= outerTopDoc - 0.35 * vh) {
+                    startClipA();
+                }
+                return;
             }
-            if (bestG >= 0 && HV.drawnG !== bestG) {
-                const nearBmp = HV.bmps.get(bestG);
-                if (nearBmp) {
-                    const r = frameRect();
-                    paintHero(nearBmp, r);
-                    drawHeroDecor(r);
-                    HV.drawnG = bestG;
-                    drawnP = dp;
-                    forceHero = false;
-                    if (!heroDrawn) {
-                        heroDrawn = true;
-                        heroImg.style.display = "none";
+            if (heroPhase === "A") {
+                if (heroVidA.paused && !heroVidA.ended && !heroPlayBlocked)
+                    tryPlay(heroVidA);
+                if (heroVidA.readyState >= 2 && !heroVidA.paused) {
+                    if (heroVidA.style.opacity !== "1") {
+                        heroVidA.style.opacity = "1";
+                        heroImg.style.opacity = "0";
+                    }
+                    const durA = heroVidA.duration || 10.07;
+                    heroP = SPLIT * clamp(heroVidA.currentTime / durA);
+                    if (heroVidA.duration > 0 && heroVidA.currentTime >= heroVidA.duration - 0.04) {
+                        startClipB();
                     }
                 }
+                return;
             }
+            if (heroPhase === "B") {
+                if (heroVidB.paused && !heroVidB.ended && !heroPlayBlocked)
+                    tryPlay(heroVidB);
+                if (heroVidB.readyState >= 2 && !heroVidB.paused) {
+                    if (heroVidB.style.opacity !== "1") {
+                        heroVidB.style.opacity = "1";
+                        heroVidA.style.opacity = "0";
+                        heroImg.style.opacity = "0";
+                    }
+                    const durB = heroVidB.duration || 10.07;
+                    heroP = SPLIT + (1 - SPLIT) * clamp(heroVidB.currentTime / durB);
+                    if (heroVidB.duration > 0 && heroVidB.currentTime >= heroVidB.duration - 0.03) {
+                        heroPhase = "done";
+                        heroP = 1;
+                    }
+                }
+                return;
+            }
+            heroP = 1;
         };
         /* -------------------- 3D Jars (Three.js) -------------------- */
         let renderer = null;
@@ -701,12 +552,6 @@ export default function NavpranaScrollShowcase({ products, }) {
         let pmremRT = null;
         const jars = new Array(N).fill(null);
         let gheeTexForStory = null;
-        const photo = new Image();
-        photo.src = `${ASSET}/jar-photo.jpg`;
-        const photoReady = new Promise((res) => {
-            photo.onload = () => res(true);
-            photo.onerror = () => res(false);
-        });
         const radAt = (y) => {
             for (let i = 1; i < GHEE_PROFILE.length - 1; i++) {
                 if (y <= GHEE_PROFILE[i][1]) {
@@ -799,7 +644,16 @@ export default function NavpranaScrollShowcase({ products, }) {
         };
         const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
         const initAndLoadJars = async () => {
+            if (jarsStarted || disposed)
+                return;
+            jarsStarted = true;
             try {
+                const photo = new Image();
+                const photoReady = new Promise((res) => {
+                    photo.onload = () => res(true);
+                    photo.onerror = () => res(false);
+                });
+                photo.src = `${ASSET}/jar-photo.jpg`;
                 renderer = new THREE.WebGLRenderer({
                     canvas: glCv,
                     alpha: true,
@@ -810,7 +664,7 @@ export default function NavpranaScrollShowcase({ products, }) {
                 renderer.toneMappingExposure = 1.05;
                 renderer.outputColorSpace = THREE.SRGBColorSpace;
                 renderer.setClearColor(0x000000, 0);
-                renderer.localClippingEnabled = true;
+                renderer.localClippingEnabled = false;
                 scene = new THREE.Scene();
                 const pmrem = new THREE.PMREMGenerator(renderer);
                 const envScene = new RoomEnvironment();
@@ -1024,12 +878,14 @@ export default function NavpranaScrollShowcase({ products, }) {
         const renderGL = () => {
             if (!renderer || !scene || !camera)
                 return;
-            const op = ((1 - seg(T, LAST + 0.25, LAST + 0.45)) *
-                (HV.ok && T === 0 ? seg(heroP, 0.985, 0.999) : 1)).toFixed(3);
+            const heroVisFactor = T === 0
+                ? seg(heroP, 0.985, 0.999)
+                : Math.max(seg(heroP, 0.985, 0.999), easeOutCubic(seg(T, 0, 0.25)));
+            const op = ((1 - seg(T, LAST + 0.25, LAST + 0.45)) * heroVisFactor).toFixed(3);
             if (glCv.style.opacity !== op)
                 glCv.style.opacity = op;
             const rc = jars.reduce((n, j) => n + (j ? 1 : 0), 0);
-            const sig = `${T.toFixed(5)}|${T === 0 ? heroP.toFixed(4) : ""}|${VW}|${VH}|${rc}|${mobile}|${HV.ok ? 1 : 0}`;
+            const sig = `${T.toFixed(5)}|${T === 0 ? heroP.toFixed(4) : ""}|${VW}|${VH}|${rc}|${mobile}|${heroPhase}`;
             if (sig === lastSig)
                 return;
             lastSig = sig;
@@ -1045,7 +901,7 @@ export default function NavpranaScrollShowcase({ products, }) {
                 else if (i === 0) {
                     if (T === 0) {
                         // only on clip B's final frames: the camera is still pushing in before that
-                        if (HV.ok && heroP > 0.985) {
+                        if (heroP > 0.985) {
                             v = true;
                             const p = heroPose();
                             applyPose(j, p);
@@ -1163,14 +1019,12 @@ export default function NavpranaScrollShowcase({ products, }) {
             storyCv.height = h;
         };
         const sizeAll = () => {
-            heroCv.width = Math.round(VW * dpr);
-            heroCv.height = Math.round(VH * dpr);
+            positionHeroMedia();
             dissA.resize(VW, VH);
             dissB.resize(VW, VH);
             sizeGL();
             sizeStory();
             layout();
-            forceHero = true;
             lastSig = "";
             dirty = true;
         };
@@ -1185,12 +1039,12 @@ export default function NavpranaScrollShowcase({ products, }) {
                 lastBg = bc;
             }
             const nv = 1 - seg(T, 0, 0.3);
-            nav.style.opacity = nv.toFixed(3);
+            const nvStr = nv.toFixed(3);
+            if (nav.style.opacity !== nvStr)
+                nav.style.opacity = nvStr;
             vis(nav, nv > 0);
             const hv = T < 0.45;
-            vis(heroCv, hv);
-            if (!heroDrawn)
-                vis(heroImg, hv);
+            vis(heroWrap, hv);
             const hp = heroPose();
             if (T < 2) {
                 dissA.draw(easeInOutCubic(seg(T, 0, 0.45)), "#F7F3EA", hp.x, hp.y, reduced);
@@ -1345,12 +1199,6 @@ export default function NavpranaScrollShowcase({ products, }) {
         const syncFromScroll = () => {
             const p = clamp((scrollYCached - outerTopDoc) / maxScrollCached, 0, 1);
             const mapped = mapScrollToTargets(p, N);
-            if (mapped.Tt === 0 && T > 0) {
-                heroTarget = 0.97;
-            }
-            else {
-                heroTarget = mapped.heroTarget;
-            }
             Tt = mapped.Tt;
         };
         const frame = (now) => {
@@ -1364,9 +1212,7 @@ export default function NavpranaScrollShowcase({ products, }) {
             const dt = Math.min(0.1, (now - lastTime) / 1000);
             lastTime = now;
             syncFromScroll();
-            heroP += (heroTarget - heroP) * (1 - Math.exp(-14 * dt));
-            if (Math.abs(heroTarget - heroP) < 1e-4)
-                heroP = heroTarget;
+            heroTick();
             if (T !== Tt) {
                 const dir = Math.sign(Tt - T);
                 const s = dir > 0 ? Math.floor(T + 1e-9) : Math.ceil(T - 1e-9) - 1;
@@ -1378,11 +1224,10 @@ export default function NavpranaScrollShowcase({ products, }) {
                 T = nt;
             }
             if (T === 0 || prevT === 0) {
-                const ho = T > 0 ? "0" : (0.6 * (1 - seg(heroP, 0, 0.06))).toFixed(3);
+                const ho = T > 0 ? "0" : (heroPhase === "done" ? "0.820" : "0.550");
                 if (hint.style.opacity !== ho)
                     hint.style.opacity = ho;
             }
-            heroTick();
             if (T !== prevT || dirty || lastTxtLang !== langRef.current) {
                 updateUI();
                 prevT = T;
@@ -1408,16 +1253,11 @@ export default function NavpranaScrollShowcase({ products, }) {
             sizeAll();
         }
         window.addEventListener("resize", onResize);
-        // NOTE: there used to be non-passive wheel/touchmove listeners on window
-        // here that swallowed scrolling until the last state finished animating.
-        // A non-passive wheel listener takes scrolling off the compositor thread
-        // for the whole page (and each event read layout), which is what made
-        // scrolling feel laggy. Scrolling is now never blocked; the state machine
-        // already catches up on its own (see `catchup` in frame()).
-        // Preload videos when section approaches viewport
+        // Preload videos and 3D jars when section approaches viewport
         const preloadIO = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting) {
                 startHeroVideos();
+                initAndLoadJars();
                 preloadIO.disconnect();
             }
         }, { rootMargin: "1600px" });
@@ -1429,6 +1269,9 @@ export default function NavpranaScrollShowcase({ products, }) {
                 dirty = true;
                 startLoop();
             }
+            else if (T === 0 && scrollYCached < outerTopDoc - window.innerHeight * 0.9) {
+                resetHero();
+            }
         }, { rootMargin: "200px" });
         activeIO.observe(outer);
         sizeAll();
@@ -1436,32 +1279,31 @@ export default function NavpranaScrollShowcase({ products, }) {
             if (!disposed)
                 layout();
         });
-        initAndLoadJars();
         startLoop();
         return () => {
             disposed = true;
             if (rafId)
                 cancelAnimationFrame(rafId);
             window.removeEventListener("resize", onResize);
+            window.removeEventListener("pointerdown", onUserUnlock);
+            window.removeEventListener("touchstart", onUserUnlock);
             preloadIO.disconnect();
             activeIO.disconnect();
             layoutRO.disconnect();
             headerRO?.disconnect();
             window.removeEventListener("scroll", onScrollCache);
-            HV.bmps.forEach((bmp) => bmp.close());
-            toClose.forEach((bmp) => bmp.close());
-            toClose.length = 0;
-            HV.bmps.clear();
-            if (HV.A) {
-                HV.A.pause();
-                HV.A.removeAttribute("src");
-                HV.A.load();
-            }
-            if (HV.B) {
-                HV.B.pause();
-                HV.B.removeAttribute("src");
-                HV.B.load();
-            }
+            heroVidA.removeEventListener("playing", onVidAPlaying);
+            heroVidA.removeEventListener("canplay", onVidAPlaying);
+            heroVidA.removeEventListener("ended", onVidAEnded);
+            heroVidB.removeEventListener("playing", onVidBPlaying);
+            heroVidB.removeEventListener("canplay", onVidBPlaying);
+            heroVidB.removeEventListener("ended", onVidBEnded);
+            heroVidA.pause();
+            heroVidA.removeAttribute("src");
+            heroVidA.load();
+            heroVidB.pause();
+            heroVidB.removeAttribute("src");
+            heroVidB.load();
             pmremRT?.dispose();
             renderer?.dispose();
         };
@@ -1469,9 +1311,13 @@ export default function NavpranaScrollShowcase({ products, }) {
     return (<section id="bilona-story" ref={outerRef} aria-label="NavPrana A2 bilona ghee, from pour to jar" className="nvp-outer relative w-full" style={{ height: "920vh" }}>
       <div ref={stageRef} className="nvp-stage">
         <div ref={bgRef} className="nvp-bg nvp-layer"/>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={heroImgRef} aria-hidden="true" src={`${ASSET}/hero-poster.jpg`} alt="" className="nvp-hero-img nvp-layer" decoding="async"/>
-        <canvas ref={heroCvRef} className="nvp-layer"/>
+        <div ref={heroWrapRef} className="nvp-hero-wrap nvp-layer">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={heroImgRef} aria-hidden="true" src={`${ASSET}/hero-poster.jpg`} alt="" className="nvp-hero-media" decoding="async"/>
+          <video ref={heroVidARef} className="nvp-hero-media" muted playsInline preload="none" aria-hidden="true" style={{ opacity: 0 }}/>
+          <video ref={heroVidBRef} className="nvp-hero-media" muted playsInline preload="none" aria-hidden="true" style={{ opacity: 0 }}/>
+          <div className="nvp-hero-glow" aria-hidden="true"/>
+        </div>
 
         <div ref={storyRef} className="nvp-story nvp-layer">
           <canvas ref={storyCvRef} className="nvp-story-cv"/>

@@ -91,6 +91,49 @@ canvas.nvp-layer {
   background: var(--nvp-hero);
 }
 
+.nvp-hero-wrap {
+  overflow: hidden;
+  background: var(--nvp-hero);
+}
+
+.nvp-hero-media {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.nvp-stage.nvp-m .nvp-hero-media {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 90px,
+    #000 calc(100% - 90px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 90px,
+    #000 calc(100% - 90px),
+    transparent 100%
+  );
+}
+
+.nvp-hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    95cqh circle at 18% 8%,
+    rgba(255, 224, 160, 0.22) 0%,
+    rgba(255, 224, 160, 0) 100%
+  );
+  mix-blend-mode: screen;
+}
+
 .nvp-hero-img {
   width: 100%;
   height: 100%;

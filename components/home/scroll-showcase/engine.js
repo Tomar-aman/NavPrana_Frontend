@@ -159,10 +159,12 @@ export function stageColor(T, last = 8) {
 export class DissolveCanvas {
     constructor(cv) {
         this.key = "";
+        this.threshKey = "";
         this.cs = 12;
         this.cols = 0;
         this.rows = 0;
         this.rnd = new Float32Array(0);
+        this.thresh = new Float32Array(0);
         this.vw = 0;
         this.vh = 0;
         this.cv = cv;
@@ -182,11 +184,13 @@ export class DissolveCanvas {
         let seed = 7;
         const n = this.cols * this.rows;
         this.rnd = new Float32Array(n);
+        this.thresh = new Float32Array(n);
         for (let i = 0; i < n; i++) {
             seed = (seed * 16807) % 2147483647;
             this.rnd[i] = (seed - 1) / 2147483646;
         }
         this.key = "";
+        this.threshKey = "";
     }
     draw(p, color, cx, cy, reduced) {
         if (reduced)
@@ -195,22 +199,37 @@ export class DissolveCanvas {
             this.cv.style.visibility = "hidden";
             return;
         }
-        const key = `${p.toFixed(4)}|${color}|${cx | 0}|${cy | 0}`;
+        const cxI = cx | 0;
+        const cyI = cy | 0;
+        const key = `${p.toFixed(4)}|${color}|${cxI}|${cyI}`;
         if (key === this.key) {
             this.cv.style.visibility = "visible";
             return;
         }
         this.key = key;
-        const { ctx, cs, cols, rows, rnd, vw, vh } = this;
-        const maxD = Math.max(Math.hypot(cx, cy), Math.hypot(vw - cx, cy), Math.hypot(cx, vh - cy), Math.hypot(vw - cx, vh - cy));
+        const { ctx, cs, cols, rows, rnd, thresh, vw, vh } = this;
+        const tKey = `${cxI}|${cyI}`;
+        if (tKey !== this.threshKey) {
+            this.threshKey = tKey;
+            const maxD = Math.max(1, Math.hypot(cx, cy), Math.hypot(vw - cx, cy), Math.hypot(cx, vh - cy), Math.hypot(vw - cx, vh - cy));
+            for (let r = 0; r < rows; r++) {
+                const dy = (r + 0.5) * cs - cy;
+                const rowOff = r * cols;
+                for (let c = 0; c < cols; c++) {
+                    const d = Math.hypot((c + 0.5) * cs - cx, dy) / maxD;
+                    thresh[rowOff + c] = 0.6 * d + 0.4 * rnd[rowOff + c];
+                }
+            }
+        }
         ctx.clearRect(0, 0, vw, vh);
         ctx.fillStyle = color;
         ctx.beginPath();
         for (let r = 0; r < rows; r++) {
+            const rowOff = r * cols;
+            const y = r * cs;
             for (let c = 0; c < cols; c++) {
-                const d = Math.hypot((c + 0.5) * cs - cx, (r + 0.5) * cs - cy) / maxD;
-                if (0.6 * d + 0.4 * rnd[r * cols + c] < p) {
-                    ctx.rect(c * cs, r * cs, cs + 1, cs + 1);
+                if (thresh[rowOff + c] < p) {
+                    ctx.rect(c * cs, y, cs + 1, cs + 1);
                 }
             }
         }
@@ -873,7 +892,8 @@ function paintVariant(img, v) {
 /**
  * Unwraps the (variant-painted) product photo into a cylindrical texture for the
  * GLB jar: u = angle around the axis (front at u = .5), v = height (top row = lid top).
- * The front ±64° comes from the photo; the back is each row's own paper/ghee colour.
+ * The front ±64° comes from the photo and is repeated on the back; between the
+ * two labels each row keeps its own paper/ghee colour.
  */
 export function buildJarTexture(img, v) {
     const P = NP_PHOTO;
@@ -944,13 +964,16 @@ export function buildJarTexture(img, v) {
         const K = [med(rr), med(gg), med(bb)];
         for (let u = 0; u < TW; u++) {
             const th = ((u + 0.5) / TW - 0.5) * TAU;
-            const ath = Math.abs(th);
+            // The same label is printed on the back of the jar: for the far half,
+            // sample the photo at the angle measured from the back instead.
+            const tth = Math.abs(th) > Math.PI / 2 ? (th > 0 ? th - Math.PI : th + Math.PI) : th;
+            const ath = Math.abs(tth);
             const k = (v2 * TW + u) * 4;
             let R = K[0];
             let G = K[1];
             let B = K[2];
             if (ath <= lim && hw > 0) {
-                const fx = clamp(cxp + Math.sin(th) * hw, 0, W - 2);
+                const fx = clamp(cxp + Math.sin(tth) * hw, 0, W - 2);
                 const x0 = fx | 0;
                 const t = fx - x0;
                 const s0 = (sy * W + x0) * 4;

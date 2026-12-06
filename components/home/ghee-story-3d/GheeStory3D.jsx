@@ -93,6 +93,7 @@ export default function GheeStory3D() {
   const canvasRef = useRef(null);
   const railFillRef = useRef(null);
   const barFillRef = useRef(null);
+  const bottomBarRef = useRef(null);
   const sceneRef = useRef(null);
   const clockRef = useRef(0);
   const [step, setStep] = useState(0);
@@ -152,12 +153,13 @@ export default function GheeStory3D() {
       clockRef.current = now / 1000;
 
       target = Math.min(1, Math.max(0, (scrollY - top) / range));
-      cur = reduced ? target : cur + (target - cur) * (1 - Math.exp(-dt * 6));
+      cur = reduced ? target : cur + (target - cur) * (1 - Math.exp(-dt * 11));
       if (Math.abs(target - cur) < 1e-4) cur = target;
 
       const f = cur.toFixed(4);
       if (railFillRef.current) railFillRef.current.style.transform = `scaleY(${f})`;
       if (barFillRef.current) barFillRef.current.style.transform = `scaleX(${f})`;
+      if (bottomBarRef.current) bottomBarRef.current.style.transform = `scaleX(${f})`;
 
       // Text follows the scroll position itself, so it never trails behind.
       const s = Math.min(N - 1, Math.floor(target * N));
@@ -167,9 +169,7 @@ export default function GheeStory3D() {
       }
 
       if (scene) {
-        // Pose i sits in the middle of step i's scroll segment.
-        const poseP = Math.min(1, Math.max(0, (cur * N - 0.5) / (N - 1)));
-        scene.update(poseP, now / 1000);
+        scene.update(cur, now / 1000);
         scene.render();
       }
     };
@@ -264,7 +264,7 @@ export default function GheeStory3D() {
       id="ghee-story"
       aria-labelledby="ghee-story-heading"
       className="relative"
-      style={{ height: `${100 + STEPS.length * 80}vh` }}
+      style={{ height: `${100 + STEPS.length * 46}vh` }}
     >
       <div className="np-surface-dark np-on-dark np-grain sticky top-0 h-[100svh] overflow-hidden">
         {/* ambient light */}
@@ -421,12 +421,12 @@ export default function GheeStory3D() {
                     <article
                       key={st.n}
                       inert={!active}
-                      className={`absolute inset-0 flex flex-col justify-start lg:justify-center transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`absolute inset-0 flex flex-col justify-start lg:justify-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         active
                           ? "opacity-100 translate-y-0"
                           : i < step
-                            ? "opacity-0 -translate-y-8"
-                            : "opacity-0 translate-y-8"
+                            ? "opacity-0 -translate-y-4"
+                            : "opacity-0 translate-y-4"
                       }`}
                     >
                       <div className="flex items-baseline gap-4 mb-3 lg:mb-5">
@@ -475,6 +475,20 @@ export default function GheeStory3D() {
                 Scroll to follow the jar
               </p>
             )}
+          </div>
+        </div>
+
+        {/* Bottom reference-style hairline scroll progress bar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute inset-x-0 bottom-5 px-8"
+        >
+          <div className="container mx-auto max-w-7xl h-px bg-[#e2c47a]/15 overflow-hidden">
+            <div
+              ref={bottomBarRef}
+              className="h-full w-full origin-left bg-gradient-to-r from-[#b8913a] via-[#e2c47a] to-[#f0d790]"
+              style={{ transform: "scaleX(0)" }}
+            />
           </div>
         </div>
       </div>
