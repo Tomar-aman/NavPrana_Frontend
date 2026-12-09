@@ -6,8 +6,9 @@ import Image from "next/image";
 import pineappleImage from "@/assets/hero_3.png";
 import cowImage from "@/assets/img_3.png";
 import salesImage from "@/assets/hero_4.png";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import PondVideo from "./PondVideo";
 
 // Festive banner videos, played in this order ahead of the images while a
 // festival is on. Each poster is the clip's first frame, so the banner is
@@ -28,6 +29,20 @@ const FESTIVE_VIDEOS = [
     cta: "Shop Diwali ghee gifts",
   },
 ];
+// The brand film with the pond-ripple effect over it. It is a 15 s clip, so
+// its slide stays up for the length of the clip.
+const POND_SLIDE = {
+  pond: true,
+  src: "/navprana-showcase/hero-banner.mp4",
+  poster: "/navprana-showcase/hero-banner-poster.jpg",
+  alt: "NavPrana A2 bilona ghee being poured from a clay pot into a glass jar, with water ripples moving across the picture",
+  href: "/products",
+  cta: "Shop A2 bilona ghee",
+};
+const POND_MS = 15000;
+// The banner shows only the film for now. Flip this to bring the festive
+// videos and the artwork slides back into the rotation — nothing was removed.
+const ONLY_FILM = true;
 const SLIDE_MS = 5000;
 const VIDEO_LOOPS = 2; // the clips are 4s; let each play through twice before moving on
 
@@ -38,7 +53,8 @@ const Hero = ({ festiveVideo = false }) => {
 
   // The first poster is the first thing painted in the banner, so it is the
   // homepage LCP while the videos lead — fetch it early.
-  if (festiveVideo) preload(FESTIVE_VIDEOS[0].poster, { as: "image", fetchPriority: "high" });
+  if (festiveVideo && !ONLY_FILM) preload(FESTIVE_VIDEOS[0].poster, { as: "image", fetchPriority: "high" });
+  else preload(POND_SLIDE.poster, { as: "image", fetchPriority: "high" });
 
   // `festive: false` keeps a slide out of the banner during a festival, when
   // the videos already carry the same offer. Nothing is removed for good: they
@@ -65,15 +81,21 @@ const Hero = ({ festiveVideo = false }) => {
       festive: false, // keeps the festive rotation short
     }
   ];
-  const slides = festiveVideo
-    ? [...FESTIVE_VIDEOS, ...imageSlides.filter((s) => s.festive !== false)]
-    : imageSlides;
+  const slides = ONLY_FILM
+    ? [POND_SLIDE]
+    : festiveVideo
+      ? [...FESTIVE_VIDEOS, POND_SLIDE, ...imageSlides.filter((s) => s.festive !== false)]
+      : [POND_SLIDE, ...imageSlides];
 
   // One timeout per slide rather than a fixed interval, so a video slide can
   // stay up for the length of its clip instead of being cut at 5 seconds.
   const onVideoSlide = Boolean(slides[currentSlide]?.video);
   const slideCount = slides.length;
-  const holdMs = onVideoSlide ? videoMs[currentSlide] || 8000 : SLIDE_MS;
+  const holdMs = slides[currentSlide]?.pond
+    ? POND_MS
+    : onVideoSlide
+      ? videoMs[currentSlide] || 8000
+      : SLIDE_MS;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -105,14 +127,39 @@ const Hero = ({ festiveVideo = false }) => {
           them at any width. Kept full-bleed on purpose: a capped width left
           dead margins beside it while the header and the copy below run
           nearly edge to edge, which read as a mis-sized image. */}
-      <div className="relative w-full aspect-[16/9] overflow-hidden group">
+      <div data-pond-host className="relative w-full aspect-[16/9] overflow-hidden group">
         {slides.map((slide, index) => (
           <div
             key={index}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${currentSlide === index ? "opacity-100 z-10" : "opacity-0 z-0"
               }`}
           >
-            {slide.video ? (
+            {slide.pond ? (
+              <>
+                <PondVideo
+                  src={slide.src}
+                  poster={slide.poster}
+                  active={currentSlide === index}
+                  label={slide.alt}
+                />
+                {/* soft vignette + a gold call-to-action; the whole banner is the link */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_55%,rgba(18,32,26,0.35)_100%)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#12201a]/55 to-transparent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="np-btn-gold np-btn-sm absolute left-1/2 -translate-x-1/2 bottom-[7%] z-10 pointer-events-none text-[10px] sm:text-[11px]"
+                >
+                  Shop A2 bilona ghee
+                  <ArrowRight size={14} />
+                </span>
+              </>
+            ) : slide.video ? (
               <video
                 ref={(el) => {
                   videoRefs.current[index] = el;
@@ -163,6 +210,7 @@ const Hero = ({ festiveVideo = false }) => {
         </Link>
 
         {/* Navigation Arrows (Visible on hover on desktop) */}
+        {slides.length > 1 && (<>
         <button
           onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
           aria-label="Previous slide"
@@ -177,12 +225,13 @@ const Hero = ({ festiveVideo = false }) => {
         >
           <ChevronRight size={24} />
         </button>
+        </>)}
       </div>
 
       {/* Pagination dots sit under the banner rather than on it. White dots
           worked only because a dark gradient used to be painted over the photo;
           with the artwork left alone they would vanish into the cream slides. */}
-      <div className="flex justify-center items-center gap-2.5 pt-5 pb-2">
+      <div className={slides.length > 1 ? "flex justify-center items-center gap-2.5 pt-5 pb-2" : "hidden"}>
         {slides.map((_, index) => (
           <button
             key={index}

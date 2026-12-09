@@ -26,9 +26,9 @@ import LogoImage from "@/assets/logo-ghee.svg";
 import { logout } from "@/redux/features/authSlice";
 import { getProfile } from "@/redux/features/profileSlice";
 import { getCart } from "@/redux/features/cartSlice";
-import { usePricing } from "@/hooks/usePricing";
 import { activeFestival } from "@/lib/festival";
 import Toran from "./festive/Toran";
+import AnnouncementMarquee from "./AnnouncementMarquee";
 
 const NAV_LINKS = [
   { label: "Home", path: "/", icon: Home },
@@ -39,7 +39,6 @@ const NAV_LINKS = [
 ];
 
 const Header = () => {
-  const { pricing } = usePricing();
   // Read on the client after mount: the header is statically rendered, and a
   // build made before the festival starts must not hydrate into a mismatch.
   const [festival, setFestival] = useState(null);
@@ -47,6 +46,7 @@ const Header = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
   const [isOpen, setIsOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -124,53 +124,36 @@ const Header = () => {
       .toUpperCase() || "U";
 
   return (
-    <motion.header className="fixed top-0 w-full z-50">
-      {/* TOP BAR */}
+    <motion.header
+      className={
+        isHome
+          ? "fixed top-3 inset-x-3 md:inset-x-6 lg:inset-x-10 z-50"
+          : "fixed top-0 w-full z-50"
+      }
+    >
+      {/* TOP BAR — inner pages only; on the homepage the strip sits under the hero */}
       <AnimatePresence>
-        {!hideTopBar && (
+        {!isHome && !hideTopBar && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 32, opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             className="bg-[#12201a] border-b border-[#c9a148]/25 flex items-center overflow-hidden"
           >
-            {/* NOTE: this bar renders on EVERY page. It previously carried five
-                health claims — "Boosts Immunity", "Enhances Brain Health",
-                "Supports Heart Health" and so on. Claims like those need
-                substantiation under FSSAI's Advertising and Claims Regulations
-                2018, and unsubstantiated health claims on a food product are a
-                regulatory exposure, not a marketing choice. These replacements
-                are all facts stated elsewhere on the site — and free shipping
-                on every page converts better than a brain-health claim anyway.
-                Keep anything added here factual. */}
-            <div className="animate-marquee whitespace-nowrap text-[#f3e6c2] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em]">
-              {/* ✦ separators in gold, matching the homepage ribbon. */}
-              {[
-                ...(festival?.name === "Diwali"
-                  ? [
-                      "🪔 Shubh Deepavali from NavPrana",
-                      `Order by ${festival.orderBy} for delivery before Diwali`,
-                    ]
-                  : []),
-                `Free shipping above ₹${Math.round(pricing.free_shipping_threshold)}`,
-                "Hand-churned bilona method",
-                "Grass-fed, open grazing",
-                "FSSAI certified",
-                "One ingredient, nothing added",
-              ].map((text) => (
-                <span key={text} className="inline-flex items-center">
-                  <span className="mx-7">{text}</span>
-                  <span aria-hidden="true" className="text-[#c9a148]">✦</span>
-                </span>
-              ))}
-            </div>
+            <AnnouncementMarquee />
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* MAIN HEADER */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-[#b8913a]/15 shadow-[0_6px_28px_-14px_rgba(18,32,26,0.14)]">
-        <div className="container mx-auto px-6 py-3">
+      <div
+        className={
+          isHome
+            ? "bg-white/80 backdrop-blur-xl rounded-2xl border border-white/60 ring-1 ring-[#b8913a]/20 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.55)]"
+            : "bg-white/95 backdrop-blur-md border-b border-[#b8913a]/15 shadow-[0_6px_28px_-14px_rgba(18,32,26,0.14)]"
+        }
+      >
+        <div className={`container mx-auto px-6 ${isHome ? "py-2" : "py-3"}`}>
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link href="/" className="shrink-0">
@@ -368,7 +351,7 @@ const Header = () => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="md:hidden bg-[#fffdf8]/97 backdrop-blur-md border-b border-[#b8913a]/20 overflow-hidden"
+            className={`md:hidden bg-[#fffdf8]/97 backdrop-blur-md border-b border-[#b8913a]/20 overflow-hidden ${isHome ? "mt-2 rounded-2xl border" : ""}`}
           >
             <div className="px-4 py-3 space-y-1">
               {NAV_LINKS.map((item) => {

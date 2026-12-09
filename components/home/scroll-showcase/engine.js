@@ -923,7 +923,7 @@ export function buildJarTexture(img, v) {
         }
         half[y] = a >= 0 ? (b - a) / 2 : 0;
     }
-    const TW = 2560;
+    const TW = v.tw || 2560; // texture width; callers on the page pass a smaller one
     const y0 = P.top * SC;
     const y1 = P.bot * SC;
     const TH = Math.round(y1 - y0);

@@ -1,5 +1,6 @@
 import Benefits from "../../components/Benefits";
-import Hero from "../../components/Hero";
+import HeroScrollBanner from "../../components/home/HeroScrollBanner";
+import HomeInfoStrip from "../../components/home/HomeInfoStrip";
 import InstagramReels from "../../components/InstagramReels";
 import Products from "../../components/Products";
 import MilkChooser from "../../components/home/MilkChooser";
@@ -11,7 +12,7 @@ import { activeFestival } from "@/lib/festival";
 import DiwaliSection from "../../components/festive/DiwaliSection";
 import { homeDisplay } from "./home-fonts";
 import NavpranaScrollShowcase from "../../components/home/scroll-showcase/NavpranaScrollShowcase";
-import GheeStory3D from "../../components/home/ghee-story-3d/GheeStory3D";
+// import GheeStory3D from "../../components/home/ghee-story-3d/GheeStory3D"; // hidden for now
 
 // Generated so the free-shipping figure follows the admin threshold.
 export async function generateMetadata() {
@@ -61,7 +62,8 @@ const Page = async () => {
         {/* Order follows the question a visitor asks next:
             what do you sell → which one is for me → why does it cost this →
             what does it do for me → can I trust you → tell me more. */}
-        <Hero festiveVideo={festival?.name === "Diwali"} />
+        <HeroScrollBanner />
+        <HomeInfoStrip />
         {festival?.name === "Diwali" && (
           <DiwaliSection products={products} festival={festival} />
         )}
@@ -88,8 +90,9 @@ const Page = async () => {
         />
         </div>
         {/* ── STORY, OPTION 2 ── pinned section: the making of a jar on the
-            left, a 3D jar turning with the scroll on the right. */}
-        <GheeStory3D />
+            left, a 3D jar turning with the scroll on the right.
+            Hidden for now — uncomment the line below to bring it back. */}
+        {/* <GheeStory3D /> */}
         <InstagramReels initialReels={reels} />
         <BlogPreviewAndProof blogs={blogs} />
       </main>

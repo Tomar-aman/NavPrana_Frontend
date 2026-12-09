@@ -10,7 +10,7 @@ import { generateSlug } from "@/utils/slug";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import "./showcase.css";
-import { buildGheeTextureFromPhoto, buildJarTexture, durOf, NP_LID_Y, CALLOUTS, CALLOUTS_M, CHUNK_POS, clamp, createTiles, DissolveCanvas, drawStoryFrame, easeInOutCubic, easeOutBack, easeOutCubic, easeOutQuart, lerp, lerpPose, lerpThrough, makeOrbitSprites, makeStoryBackground, mixHex, SCALES, seg, SLOTS, SLOTS_M, SPLIT, stageColor, TAU, } from "./engine";
+import { buildGheeTextureFromPhoto, buildJarTexture, durOf, NP_LID_Y, CALLOUTS, CALLOUTS_M, CHUNK_POS, clamp, createTiles, DissolveCanvas, drawStoryFrame, easeInOutCubic, easeOutBack, easeOutCubic, easeOutQuart, lerp, lerpPose, lerpThrough, makeOrbitSprites, makeStoryBackground, mixHex, SCALES, seg, SLOTS, SLOTS_M, stageColor, TAU, } from "./engine";
 const GHEE_PROFILE = [
     [0, -0.484],
     [0.255, -0.484],
@@ -86,15 +86,20 @@ const CALLOUTS_HI = [
 ];
 // Every state plays inside the first STATES_END of the section's scroll; the
 // rest is a dwell so the final story stays pinned before the next section.
-const STATES_END = 0.8;
+// The story (last state) used to be followed by ~2.6 screens of pinned scrolling
+// before the page let go. Now it starts near the end and releases after about
+// half a screen; its animation runs on its own clock, so nobody has to scroll
+// to "play" it, and scrolling on is never held. Height and these constants
+// were changed together so every earlier state needs the same scroll as before.
+const STATES_END = 0.985;
 // Scroll (in state-space p) where the carousel starts and where the story starts
 const CAR_P0 = 0.44;
-const CAR_P1 = 0.85;
+const CAR_P1 = 0.93;
 /** States: 0 hero · 1 jar · 2 orbit · 3…(2+n) carousel · 3+n story. */
-// The pour video plays by itself (see heroTime in the frame loop) and no longer
-// consumes scroll. Only this short lead-in stays with the video; everything
-// after it is laid out exactly as before (the old video zone was 0..0.24).
-const HERO_SCROLL = 0.05;
+// The section opens on a pair of doors: the first HERO_SCROLL of the scroll
+// swings them open on the jar. Everything after that is laid out exactly as it
+// was (the old opening zone was 0..0.24).
+const HERO_SCROLL = 0.12;
 const OLD_HERO_END = 0.24;
 const toStateP = (p) => p <= HERO_SCROLL
     ? 0
@@ -165,6 +170,10 @@ export default function NavpranaScrollShowcase({ products, }) {
     const sBtnWrapRef = useRef(null);
     const navRef = useRef(null);
     const hintRef = useRef(null);
+    const spotRef = useRef(null);
+    const doorsRef = useRef(null);
+    const doorLRef = useRef(null);
+    const doorRRef = useRef(null);
     const [lang, setLang] = useState("en");
     const langRef = useRef("en");
     useEffect(() => {
@@ -250,11 +259,21 @@ export default function NavpranaScrollShowcase({ products, }) {
         const sBtnWrap = sBtnWrapRef.current;
         const nav = navRef.current;
         const hint = hintRef.current;
+        const spot = spotRef.current;
+        const doors = doorsRef.current;
+        const doorL = doorLRef.current;
+        const doorR = doorRRef.current;
+        // Opacities are set directly on these (not through CSS variables on the
+        // container, which re-styled every descendant on every scroll frame).
+        const doorDims = doors ? [...doors.querySelectorAll(".nvp-door-dim")] : [];
+        const doorSeam = doors ? doors.querySelector(".nvp-door-seam") : null;
+        const doorEmblem = doors ? doors.querySelector(".nvp-door-emblem") : null;
+        const doorGlow = doors ? doors.querySelector(".nvp-door-glow") : null;
         if (!outer || !stage || !bg || !heroWrap || !heroImg || !heroVidA || !heroVidB || !storyEl || !storyCv ||
             !dissACv || !glow || !orbitBack || !ring || !glCv || !orbitEl || !orbTitle ||
             !oT || !oS || !chunksEl || !dissBCv || !carEl || !carTop || !cT || !cS ||
             !carBot || !cName || !cDesc || !ctrl || !storyUI || !sTitle || !sSub ||
-            !sPara || !sRule || !stat0 || !stat1 || !stat2 || !sBtnWrap || !nav || !hint) {
+            !sPara || !sRule || !stat0 || !stat1 || !stat2 || !sBtnWrap || !nav || !hint || !spot || !doors || !doorL || !doorR) {
             return;
         }
         let disposed = false;
@@ -346,10 +365,11 @@ export default function NavpranaScrollShowcase({ products, }) {
         // GLB width / height (updated once the mesh is loaded)
         let jarAspect = 0.673;
         const heroPose = () => {
-            const r = frameRect();
-            // clip B ends on the jar: body width ≈ .298 of the frame, lid top at .196
-            const h = (0.298 * r.w) / jarAspect;
-            return { x: r.x + 0.502 * r.w, y: r.y + 0.196 * r.h + h / 2, h, rz: 0 };
+            // The jar stands centred behind the doors and eases forward a little
+            // as they open, then hands over to the orbit pose.
+            const e = easeInOutCubic(clamp(doorP));
+            const h = (mobile ? 0.5 * VH : 0.64 * VH) * (0.9 + 0.1 * e);
+            return { x: VW / 2, y: (mobile ? 0.5 : 0.5) * VH, h, rz: 0 };
         };
         const orbitPose = () => mobile
             ? { x: VW / 2, y: 0.4 * VH, h: 210 * uM, rz: -15 }
@@ -363,8 +383,14 @@ export default function NavpranaScrollShowcase({ products, }) {
         let T = 0;
         let Tt = 0;
         let prevT = -1;
-        let heroP = 0;
-        let heroPhase = "idle"; // "idle" | "A" | "B" | "done"
+        let heroP = 1;
+        // The opening video was replaced by the doors, so the hero is "done" from
+        // the start and the jar stands behind them. (The video helpers below are
+        // kept but never started.)
+        let heroPhase = "done"; // "idle" | "A" | "B" | "done"
+        let doorP = 0; // 0 closed … 1 open (smoothed)
+        let doorTarget = 0;
+        let lastDoorKey = "";
         let videosStarted = false;
         let jarsStarted = false;
         let heroPlayBlocked = false;
@@ -381,15 +407,17 @@ export default function NavpranaScrollShowcase({ products, }) {
             applyRect(heroVidB);
         };
         const startHeroVideos = () => {
+            // the opening video is gone: the doors open on the jar instead
+            if (true)
+                return;
             if (videosStarted || disposed)
                 return;
             videosStarted = true;
             heroVidA.preload = "auto";
-            heroVidA.src = `${ASSET}/clip-a.mp4`;
+            // One continuous clip (15 s): pour into the jar, ending on the jar
+            // centred on the table. The 3D jar takes over from its last frame.
+            heroVidA.src = `${ASSET}/hero.mp4`;
             heroVidA.load();
-            heroVidB.preload = "auto";
-            heroVidB.src = `${ASSET}/clip-b.mp4`;
-            heroVidB.load();
         };
         const tryPlay = (vid) => {
             const p = vid.play();
@@ -420,9 +448,8 @@ export default function NavpranaScrollShowcase({ products, }) {
             heroPhase = "A";
             heroPlayBlocked = false;
             heroVidB.pause();
-            if (heroVidB.readyState >= 1)
-                heroVidB.currentTime = 0;
             heroVidB.style.opacity = "0";
+            heroVidA.playbackRate = 1;
             if (heroVidA.readyState >= 1)
                 heroVidA.currentTime = 0;
             tryPlay(heroVidA);
@@ -431,6 +458,7 @@ export default function NavpranaScrollShowcase({ products, }) {
             heroPhase = "idle";
             heroP = 0;
             heroPlayBlocked = false;
+            heroVidA.playbackRate = 1;
             heroVidA.pause();
             heroVidB.pause();
             if (heroVidA.readyState >= 1)
@@ -448,10 +476,15 @@ export default function NavpranaScrollShowcase({ products, }) {
             heroVidA.style.opacity = "1";
             heroImg.style.opacity = "0";
         };
+        const finishHero = () => {
+            heroPhase = "done";
+            heroP = 1;
+            heroVidA.playbackRate = 1;
+        };
         const onVidAEnded = () => {
             if (disposed || heroPhase !== "A")
                 return;
-            startClipB();
+            finishHero();
         };
         const onVidBPlaying = () => {
             if (disposed || heroPhase !== "B")
@@ -517,28 +550,14 @@ export default function NavpranaScrollShowcase({ products, }) {
                         heroVidA.style.opacity = "1";
                         heroImg.style.opacity = "0";
                     }
-                    const durA = heroVidA.duration || 10.07;
-                    heroP = SPLIT * clamp(heroVidA.currentTime / durA);
+                    const durA = heroVidA.duration || 15.07;
+                    heroP = clamp(heroVidA.currentTime / durA);
+                    // someone scrolling on to the products gets the rest of the clip sped up
+                    const rate = wantsStates ? 3 : 1;
+                    if (heroVidA.playbackRate !== rate)
+                        heroVidA.playbackRate = rate;
                     if (heroVidA.duration > 0 && heroVidA.currentTime >= heroVidA.duration - 0.04) {
-                        startClipB();
-                    }
-                }
-                return;
-            }
-            if (heroPhase === "B") {
-                if (heroVidB.paused && !heroVidB.ended && !heroPlayBlocked)
-                    tryPlay(heroVidB);
-                if (heroVidB.readyState >= 2 && !heroVidB.paused) {
-                    if (heroVidB.style.opacity !== "1") {
-                        heroVidB.style.opacity = "1";
-                        heroVidA.style.opacity = "0";
-                        heroImg.style.opacity = "0";
-                    }
-                    const durB = heroVidB.duration || 10.07;
-                    heroP = SPLIT + (1 - SPLIT) * clamp(heroVidB.currentTime / durB);
-                    if (heroVidB.duration > 0 && heroVidB.currentTime >= heroVidB.duration - 0.03) {
-                        heroPhase = "done";
-                        heroP = 1;
+                        finishHero();
                     }
                 }
                 return;
@@ -643,6 +662,25 @@ export default function NavpranaScrollShowcase({ products, }) {
             camera.updateProjectionMatrix();
         };
         const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
+        // The texture builders walk every pixel in JavaScript. Working from a
+        // 1280px copy of the 1920px photo cuts that work by more than half; the
+        // jar is far smaller than that on screen.
+        const shrinkPhoto = (img, w) => new Promise((res) => {
+            const c = document.createElement("canvas");
+            const k = w / img.naturalWidth;
+            c.width = w;
+            c.height = Math.round(img.naturalHeight * k);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            c.toBlob((b) => {
+                if (!b)
+                    return res(img);
+                const u = URL.createObjectURL(b);
+                const im = new Image();
+                im.onload = () => { URL.revokeObjectURL(u); res(im); };
+                im.onerror = () => res(img);
+                im.src = u;
+            }, "image/png");
+        });
         const initAndLoadJars = async () => {
             if (jarsStarted || disposed)
                 return;
@@ -694,7 +732,8 @@ export default function NavpranaScrollShowcase({ products, }) {
                 }
                 if (disposed)
                     return;
-                const { gheeTex } = buildGheeTextureFromPhoto(photo);
+                const photoSm = await shrinkPhoto(photo, 1280);
+                const { gheeTex } = buildGheeTextureFromPhoto(photoSm);
                 gheeTexForStory = gheeTex;
                 // The jar: white_mesh.glb (positions only), normalised to height 1,
                 // split into body + lid, with a cylindrical UV for the photo texture.
@@ -760,7 +799,8 @@ export default function NavpranaScrollShowcase({ products, }) {
                     await nextFrame();
                     if (disposed || !scene)
                         return;
-                    const texCv = buildJarTexture(photo, {
+                    const texCv = buildJarTexture(photoSm, {
+                        tw: 1600,
                         buffalo: items[i].buffalo,
                         oneLitre: items[i].oneLitre,
                         fontFamily: fam,
@@ -885,7 +925,7 @@ export default function NavpranaScrollShowcase({ products, }) {
             if (glCv.style.opacity !== op)
                 glCv.style.opacity = op;
             const rc = jars.reduce((n, j) => n + (j ? 1 : 0), 0);
-            const sig = `${T.toFixed(5)}|${T === 0 ? heroP.toFixed(4) : ""}|${VW}|${VH}|${rc}|${mobile}|${heroPhase}`;
+            const sig = `${T.toFixed(5)}|${T === 0 ? doorP.toFixed(4) : ""}|${VW}|${VH}|${rc}|${mobile}|${heroPhase}`;
             if (sig === lastSig)
                 return;
             lastSig = sig;
@@ -1199,7 +1239,52 @@ export default function NavpranaScrollShowcase({ products, }) {
         const syncFromScroll = () => {
             const p = clamp((scrollYCached - outerTopDoc) / maxScrollCached, 0, 1);
             const mapped = mapScrollToTargets(p, N);
+            doorTarget = reduced ? 1 : clamp(p / STATES_END / HERO_SCROLL);
+            wantsStates = mapped.Tt > 0;
+            // The product states start once the doors are open (mapScrollToTargets
+            // holds state 0 for the first HERO_SCROLL of the scroll).
             Tt = mapped.Tt;
+        };
+        let wantsStates = false;
+        // Two doors hinged at the outer edges swing away into the scene; a dark
+        // wash and a fade finish them off. The spotlight behind the jar warms up
+        // as they open and gives way to the stage colours once the states begin.
+        const applyDoors = () => {
+            const e = easeInOutCubic(clamp(doorP));
+            const gone = doorP >= 0.995;
+            const key = `${doorP.toFixed(4)}|${T > 0 ? 1 : 0}|${gone ? 1 : 0}`;
+            outer.dataset.doors = gone ? "0" : "1";
+            if (key === lastDoorKey)
+                return;
+            lastDoorKey = key;
+            if (gone) {
+                if (doors.style.display !== "none")
+                    doors.style.display = "none";
+            }
+            else {
+                if (doors.style.display !== "block")
+                    doors.style.display = "block";
+                const ang = (e * 76).toFixed(2);
+                const slide = (e * 5).toFixed(2);
+                doorL.style.transform = `translateX(${-slide}%) rotateY(${ang}deg)`;
+                doorR.style.transform = `translateX(${slide}%) rotateY(${-ang}deg)`;
+                const o = (1 - seg(doorP, 0.9, 0.995)).toFixed(3);
+                doorL.style.opacity = o;
+                doorR.style.opacity = o;
+                const dim = (e * 0.62).toFixed(3);
+                for (const d of doorDims)
+                    d.style.opacity = dim;
+                const seam = (1 - seg(doorP, 0, 0.12)).toFixed(3);
+                if (doorSeam)
+                    doorSeam.style.opacity = seam;
+                if (doorEmblem)
+                    doorEmblem.style.opacity = seam;
+                if (doorGlow) {
+                    doorGlow.style.opacity = (Math.sin(Math.PI * Math.min(1, doorP * 0.8)) * 0.38).toFixed(3);
+                    doorGlow.style.transform = `translateX(-50%) scaleX(${(0.25 + e * 1.15).toFixed(3)})`;
+                }
+            }
+            spot.style.opacity = ((0.45 + 0.55 * e) * (1 - seg(T, 0, 1))).toFixed(3);
         };
         const frame = (now) => {
             if (disposed)
@@ -1212,7 +1297,10 @@ export default function NavpranaScrollShowcase({ products, }) {
             const dt = Math.min(0.1, (now - lastTime) / 1000);
             lastTime = now;
             syncFromScroll();
-            heroTick();
+            doorP += (doorTarget - doorP) * (1 - Math.exp(-6.5 * dt));
+            if (Math.abs(doorTarget - doorP) < 5e-4)
+                doorP = doorTarget;
+            applyDoors();
             if (T !== Tt) {
                 const dir = Math.sign(Tt - T);
                 const s = dir > 0 ? Math.floor(T + 1e-9) : Math.ceil(T - 1e-9) - 1;
@@ -1227,6 +1315,10 @@ export default function NavpranaScrollShowcase({ products, }) {
                 const ho = T > 0 ? "0" : (heroPhase === "done" ? "0.820" : "0.550");
                 if (hint.style.opacity !== ho)
                     hint.style.opacity = ho;
+            }
+            if (T !== prevT) {
+                lastDoorKey = "";
+                applyDoors();
             }
             if (T !== prevT || dirty || lastTxtLang !== langRef.current) {
                 updateUI();
@@ -1262,6 +1354,18 @@ export default function NavpranaScrollShowcase({ products, }) {
             }
         }, { rootMargin: "1600px" });
         preloadIO.observe(outer);
+        // ...but do not wait for that: building the jars is heavy, so do it in idle
+        // time shortly after load, long before anyone scrolls here. (Doing it on
+        // arrival froze the page for over a second.)
+        const warmTimer = setTimeout(() => {
+            if (disposed)
+                return;
+            const go = () => { if (!disposed) initAndLoadJars(); };
+            if ("requestIdleCallback" in window)
+                window.requestIdleCallback(go, { timeout: 8000 });
+            else
+                go();
+        }, 2500);
         // Pause RAF when section is completely offscreen
         const activeIO = new IntersectionObserver(([entry]) => {
             active = entry.isIntersecting;
@@ -1269,9 +1373,7 @@ export default function NavpranaScrollShowcase({ products, }) {
                 dirty = true;
                 startLoop();
             }
-            else if (T === 0 && scrollYCached < outerTopDoc - window.innerHeight * 0.9) {
-                resetHero();
-            }
+            // (nothing to rewind any more: the doors simply close again as you scroll back up)
         }, { rootMargin: "200px" });
         activeIO.observe(outer);
         sizeAll();
@@ -1287,6 +1389,7 @@ export default function NavpranaScrollShowcase({ products, }) {
             window.removeEventListener("resize", onResize);
             window.removeEventListener("pointerdown", onUserUnlock);
             window.removeEventListener("touchstart", onUserUnlock);
+            clearTimeout(warmTimer);
             preloadIO.disconnect();
             activeIO.disconnect();
             layoutRO.disconnect();
@@ -1308,12 +1411,14 @@ export default function NavpranaScrollShowcase({ products, }) {
             renderer?.dispose();
         };
     }, []);
-    return (<section id="bilona-story" ref={outerRef} aria-label="NavPrana A2 bilona ghee, from pour to jar" className="nvp-outer relative w-full" style={{ height: "920vh" }}>
+    return (<section id="bilona-story" ref={outerRef} aria-label="NavPrana A2 bilona ghee, from pour to jar" className="nvp-outer relative w-full" data-doors="1" style={{ height: "766vh" }}>
       <div ref={stageRef} className="nvp-stage">
         <div ref={bgRef} className="nvp-bg nvp-layer"/>
-        <div ref={heroWrapRef} className="nvp-hero-wrap nvp-layer">
+        {/* warm spotlight behind the jar while it stands behind the doors */}
+        <div ref={spotRef} className="nvp-spot nvp-layer" aria-hidden="true" style={{ opacity: 0.45 }}/>
+        <div ref={heroWrapRef} className="nvp-hero-wrap nvp-layer" style={{ display: "none" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={heroImgRef} aria-hidden="true" src={`${ASSET}/hero-poster.jpg`} alt="" className="nvp-hero-media" decoding="async"/>
+          <img ref={heroImgRef} aria-hidden="true" alt="" className="nvp-hero-media" style={{ display: "none" }}/>
           <video ref={heroVidARef} className="nvp-hero-media" muted playsInline preload="none" aria-hidden="true" style={{ opacity: 0 }}/>
           <video ref={heroVidBRef} className="nvp-hero-media" muted playsInline preload="none" aria-hidden="true" style={{ opacity: 0 }}/>
           <div className="nvp-hero-glow" aria-hidden="true"/>
@@ -1333,6 +1438,40 @@ export default function NavpranaScrollShowcase({ products, }) {
         </svg>
 
         <canvas ref={glCvRef} className="nvp-layer" style={{ visibility: "hidden" }}/>
+
+        {/* The doors: closed on arrival, they swing open as you scroll */}
+        <div ref={doorsRef} className="nvp-doors nvp-layer" aria-hidden="true">
+          {/* warm light spilling out of the gap as the doors part */}
+          <div className="nvp-door-glow"/>
+          {[
+            [doorLRef, "nvp-door--l", lang === "hi" ? "नव" : "NAV", lang === "hi" ? "A2 बिलोना" : "A2 BILONA",
+              "door-chambal.jpg", lang === "hi" ? "चंबल घाटी · मुरैना" : "CHAMBAL VALLEY · MORENA"],
+            [doorRRef, "nvp-door--r", lang === "hi" ? "प्राण" : "PRANA", lang === "hi" ? "घी" : "GHEE",
+              "door-bilona.jpg", lang === "hi" ? "हाथ से मथा · बिलोना" : "HAND-CHURNED · BILONA"],
+          ].map(([ref, side, word, sub, photo, cap]) => (<div key={side} ref={ref} className={`nvp-door ${side}`}>
+              <div className="nvp-door-frame"/>
+              <div className="nvp-door-panel nvp-door-panel--a"/>
+              <div className="nvp-door-panel nvp-door-panel--b"/>
+              <div className="nvp-door-photo" style={{ backgroundImage: `url(${ASSET}/${photo})` }}>
+                <span className="nvp-door-cap">{cap}</span>
+              </div>
+              <div className="nvp-door-studs"/>
+              <div className="nvp-door-hinges"><i/><i/><i/></div>
+              <div className="nvp-door-brand">
+                <span className="nvp-door-word nvp-serif">{word}</span>
+                <span className="nvp-door-sub">{sub}</span>
+              </div>
+              <span className="nvp-door-handle"/>
+              <span className="nvp-door-star nvp-door-star--tl">✦</span>
+              <span className="nvp-door-star nvp-door-star--bl">✦</span>
+              <div className="nvp-door-dim"/>
+            </div>))}
+          <div className="nvp-door-seam"/>
+          <div className="nvp-door-emblem">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/android-chrome-192x192.png" alt="" draggable={false}/>
+          </div>
+        </div>
 
         {/* Orbit layer */}
         <div ref={orbitRef} className="nvp-orbit nvp-layer">

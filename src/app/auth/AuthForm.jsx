@@ -14,6 +14,13 @@ import { normalizePhone } from "@/lib/validators";
 import { Leaf, Sparkles, MapPin, ShieldCheck } from "lucide-react";
 
 // Decorative brand notes for the dark panel beside the form (desktop only).
+// Chambal valley, the clay pot, ghee over a hot roti.
+const AUTH_PHOTOS = [
+  "/navprana-showcase/door-chambal.jpg",
+  "/navprana-showcase/door-bilona.jpg",
+  "/navprana-showcase/story-poster.jpg",
+];
+
 const BRAND_FACTS = [
   { icon: Sparkles, text: "Hand-churned bilona" },
   { icon: MapPin, text: "A2 milk, Chambal valley" },
@@ -159,6 +166,15 @@ const AuthForm = ({ initialTab = "signin" }) => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(900px_420px_at_50%_0%,rgba(226,196,122,0.25),transparent_70%)]"
       />
+      {/* faint gold lattice, faded out toward the middle, and warm corners */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.55] [mask-image:radial-gradient(ellipse_at_50%_45%,transparent_30%,#000_85%)] bg-[linear-gradient(45deg,transparent_47%,rgba(184,145,58,0.16)_49%,rgba(184,145,58,0.16)_51%,transparent_53%),linear-gradient(-45deg,transparent_47%,rgba(184,145,58,0.16)_49%,rgba(184,145,58,0.16)_51%,transparent_53%)] bg-[length:44px_44px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -right-24 w-[620px] h-[460px] rounded-full bg-[#e2c47a]/14 blur-3xl"
+      />
       <main className="relative flex-1 flex items-center justify-center pb-20 md:pb-28 px-4 sm:px-6">
         <div className="w-full max-w-md lg:max-w-5xl xl:max-w-6xl grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 xl:gap-x-14">
 
@@ -167,8 +183,20 @@ const AuthForm = ({ initialTab = "signin" }) => {
             aria-hidden="true"
             className="hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-2 np-surface-dark np-grain overflow-hidden rounded-[2rem] shadow-[0_40px_90px_-40px_rgba(18,32,26,0.7)]"
           >
+            {/* NavPrana photographs, fading slowly one into the next */}
+            {AUTH_PHOTOS.map((src, i) => (
+              <div
+                key={src}
+                className="np-auth-photo absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: `url(${src})`, animationDelay: `${i * 8}s` }}
+              />
+            ))}
+            {/* forest wash so the type stays readable: heavy at the top and bottom, lighter between */}
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,26,19,0.86)_0%,rgba(14,26,19,0.5)_34%,rgba(14,26,19,0.42)_55%,rgba(10,19,14,0.92)_100%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(14,26,19,0.55),transparent_70%)]" />
             <div className="pointer-events-none absolute -top-40 -left-24 w-[560px] h-[420px] rounded-full bg-[#e2c47a]/12 blur-3xl" />
-            <div className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-[#e2c47a]/15" />
+            <div className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-[#e2c47a]/30" />
+            <div className="pointer-events-none absolute inset-[18px] rounded-[1.35rem] border border-[#e2c47a]/12" />
           </div>
 
           {/* Brand */}

@@ -539,3 +539,385 @@ canvas.nvp-layer {
   opacity: 0.6;
   cursor: progress;
 }
+
+/* ---------------------------------------------------------------------------
+   Opening doors + spotlight. The doors are pure CSS: forest-green wood, gold
+   frame lines, raised panels, ring handles. Transforms/opacity only.
+   ------------------------------------------------------------------------- */
+.nvp-spot {
+  background:
+    radial-gradient(48% 52% at 50% 54%, rgba(255, 250, 233, 0.95) 0%, rgba(247, 233, 200, 0.7) 38%, rgba(230, 214, 178, 0) 74%),
+    radial-gradient(70% 22% at 50% 88%, rgba(120, 88, 40, 0.28), transparent 70%);
+}
+
+.nvp-doors {
+  perspective: 1900px;
+  perspective-origin: 50% 46%;
+  overflow: hidden;
+  pointer-events: none;
+  --nvp-door-dim: 0;
+  --nvp-door-seam: 1;
+}
+
+.nvp-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.15%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.32), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.18)),
+    radial-gradient(130% 70% at 50% 0%, rgba(226, 196, 122, 0.12), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #1c3526 0%, #13241a 52%, #0c1710 100%);
+  box-shadow: inset 0 0 0 1px rgba(226, 196, 122, 0.22);
+}
+.nvp-door--l { left: 0; transform-origin: 0 50%; }
+.nvp-door--r { right: 0; transform-origin: 100% 50%; }
+
+/* gold frame line, set in from the edge */
+.nvp-door-frame {
+  position: absolute;
+  inset: calc(24 * var(--nvp-u));
+  border: 1px solid rgba(226, 196, 122, 0.6);
+  box-shadow:
+    inset 0 0 0 calc(7 * var(--nvp-u)) rgba(12, 23, 16, 0.55),
+    inset 0 0 0 calc(8 * var(--nvp-u)) rgba(226, 196, 122, 0.22);
+}
+
+/* raised panels */
+.nvp-door-panel {
+  position: absolute;
+  left: calc(58 * var(--nvp-u));
+  right: calc(58 * var(--nvp-u));
+  border: 1px solid rgba(226, 196, 122, 0.3);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(0, 0, 0, 0.14)),
+    rgba(10, 20, 14, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    inset 0 calc(-10 * var(--nvp-u)) calc(22 * var(--nvp-u)) rgba(0, 0, 0, 0.3),
+    0 calc(8 * var(--nvp-u)) calc(18 * var(--nvp-u)) rgba(0, 0, 0, 0.28);
+}
+.nvp-door-panel--a { top: calc(64 * var(--nvp-u)); height: 31%; }
+.nvp-door-panel--b { bottom: calc(64 * var(--nvp-u)); height: 40%; }
+
+/* the two halves of the wordmark meet at the seam */
+.nvp-door-brand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(64 * var(--nvp-u) + 31% + 8% - 3.2em);
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--nvp-u));
+  pointer-events: none;
+}
+.nvp-door--l .nvp-door-brand { align-items: flex-end; padding-right: calc(34 * var(--nvp-u)); }
+.nvp-door--r .nvp-door-brand { align-items: flex-start; padding-left: calc(34 * var(--nvp-u)); }
+.nvp-door-word {
+  font-size: calc(46 * var(--nvp-u));
+  line-height: 1;
+  padding-left: 0;
+  background: linear-gradient(180deg, #fbe9b4 0%, #d9b25a 55%, #9a7426 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.nvp-door-sub {
+  font-size: calc(12.5 * var(--nvp-u));
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(240, 215, 144, 0.78);
+}
+.nvp-door--l .nvp-door-sub { padding-left: 0.34em; }
+
+/* ring handles on the meeting edges */
+.nvp-door-handle {
+  position: absolute;
+  top: 50%;
+  width: calc(58 * var(--nvp-u));
+  height: calc(58 * var(--nvp-u));
+  margin-top: calc(-29 * var(--nvp-u));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #0c1710 0 38%, transparent 40%),
+    radial-gradient(circle at 32% 28%, #fbe9b4 0%, #d9b25a 42%, #8a6420 100%);
+  box-shadow:
+    0 calc(6 * var(--nvp-u)) calc(14 * var(--nvp-u)) rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 244, 214, 0.35);
+}
+.nvp-door--l .nvp-door-handle { right: calc(40 * var(--nvp-u)); }
+.nvp-door--r .nvp-door-handle { left: calc(40 * var(--nvp-u)); }
+
+.nvp-door-star {
+  position: absolute;
+  font-size: calc(13 * var(--nvp-u));
+  color: rgba(226, 196, 122, 0.7);
+  line-height: 1;
+}
+.nvp-door--l .nvp-door-star--tl { left: calc(40 * var(--nvp-u)); top: calc(34 * var(--nvp-u)); }
+.nvp-door--l .nvp-door-star--bl { left: calc(40 * var(--nvp-u)); bottom: calc(34 * var(--nvp-u)); }
+.nvp-door--r .nvp-door-star--tl { right: calc(40 * var(--nvp-u)); top: calc(34 * var(--nvp-u)); }
+.nvp-door--r .nvp-door-star--bl { right: calc(40 * var(--nvp-u)); bottom: calc(34 * var(--nvp-u)); }
+
+/* darkens the doors as they swing away */
+.nvp-door-dim {
+  position: absolute;
+  inset: 0;
+  background: #060d09;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* thin gold line where the doors meet; fades as they part */
+.nvp-door-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, transparent, #f0d790 18%, #f0d790 82%, transparent);
+  box-shadow: 0 0 calc(18 * var(--nvp-u)) rgba(240, 215, 144, 0.7);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .nvp-door-word { font-size: calc(46 * var(--nvp-u) * 1.5); }
+  .nvp-door-sub { letter-spacing: 0.22em; font-size: calc(12.5 * var(--nvp-u) * 1.4); }
+  .nvp-door-panel { left: calc(36 * var(--nvp-u) * 1.4); right: calc(36 * var(--nvp-u) * 1.4); }
+}
+
+/* ---------------------------------------------------------------------------
+   Door refinement: layout without collisions, lattice (jali) panel, studs,
+   hinges, pull bars and a medallion where the doors meet.
+   ------------------------------------------------------------------------- */
+/* nav / hint sit on dark wood while the doors are shut */
+.nvp-outer[data-doors="1"] .nvp-nav { background: none; text-shadow: none; }
+.nvp-outer[data-doors="1"] .nvp-nav .l,
+.nvp-outer[data-doors="1"] .nvp-nav .r { color: #f0d790; text-shadow: none; opacity: 0.85; }
+.nvp-outer[data-doors="1"] .nvp-hint { color: #f0d790; background: none; text-shadow: none; }
+
+.nvp-door {
+  background:
+    linear-gradient(115deg, transparent 28%, rgba(255, 244, 214, 0.07) 44%, transparent 58%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.2)),
+    radial-gradient(120% 60% at 50% 0%, rgba(226, 196, 122, 0.14), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.016) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 11px),
+    linear-gradient(180deg, #1d3829 0%, #13251b 50%, #0b150f 100%);
+}
+
+.nvp-door-panel--a { top: calc(64 * var(--nvp-u)); height: 22%; }
+.nvp-door-panel--b { top: 60%; bottom: calc(64 * var(--nvp-u)); height: auto; }
+
+/* jali lattice in the upper panel */
+.nvp-door-panel--a::before {
+  content: "";
+  position: absolute;
+  inset: calc(10 * var(--nvp-u));
+  border: 1px solid rgba(226, 196, 122, 0.22);
+  background-image:
+    linear-gradient(45deg, transparent 46%, rgba(226, 196, 122, 0.2) 49%, rgba(226, 196, 122, 0.2) 51%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, rgba(226, 196, 122, 0.2) 49%, rgba(226, 196, 122, 0.2) 51%, transparent 54%);
+  background-size: calc(36 * var(--nvp-u)) calc(36 * var(--nvp-u));
+}
+
+/* lower panel: inner frame and a ringed medallion */
+.nvp-door-panel--b::before {
+  content: "";
+  position: absolute;
+  inset: calc(14 * var(--nvp-u));
+  border: 1px solid rgba(226, 196, 122, 0.2);
+}
+.nvp-door-panel--b::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(46%, 58cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(226, 196, 122, 0.3);
+  box-shadow:
+    inset 0 0 0 calc(12 * var(--nvp-u)) rgba(226, 196, 122, 0.05),
+    inset 0 0 0 calc(13 * var(--nvp-u)) rgba(226, 196, 122, 0.2),
+    inset 0 0 calc(40 * var(--nvp-u)) rgba(0, 0, 0, 0.35);
+  background: radial-gradient(circle, rgba(226, 196, 122, 0.09), transparent 66%);
+}
+
+/* brand sits in the band between the panels, clear of the handles */
+.nvp-door-brand { top: 30.5%; }
+.nvp-door-word { font-size: calc(50 * var(--nvp-u)); }
+.nvp-door-sub { font-size: calc(12 * var(--nvp-u)); letter-spacing: 0.38em; }
+.nvp-door-brand::after {
+  content: "";
+  display: block;
+  width: calc(120 * var(--nvp-u));
+  height: 1px;
+  margin-top: calc(6 * var(--nvp-u));
+  background: linear-gradient(90deg, rgba(240, 215, 144, 0.7), transparent);
+}
+.nvp-door--l .nvp-door-brand::after { background: linear-gradient(270deg, rgba(240, 215, 144, 0.7), transparent); }
+
+/* studs along the hinge side */
+.nvp-door-studs {
+  position: absolute;
+  top: calc(64 * var(--nvp-u));
+  bottom: calc(64 * var(--nvp-u));
+  width: calc(9 * var(--nvp-u));
+  background: radial-gradient(circle at 50% 50%, #f3dc9c 0 34%, #b8913a 40%, transparent 46%) 0 0 / calc(9 * var(--nvp-u)) calc(40 * var(--nvp-u)) repeat-y;
+  opacity: 0.85;
+}
+.nvp-door--l .nvp-door-studs { left: calc(38 * var(--nvp-u)); }
+.nvp-door--r .nvp-door-studs { right: calc(38 * var(--nvp-u)); }
+
+/* hinge plates on the outer edge */
+.nvp-door-hinges i {
+  position: absolute;
+  width: calc(14 * var(--nvp-u));
+  height: calc(72 * var(--nvp-u));
+  border-radius: calc(3 * var(--nvp-u));
+  background: linear-gradient(90deg, #8a6420, #e9cf8a 45%, #8a6420);
+  box-shadow: 0 calc(3 * var(--nvp-u)) calc(8 * var(--nvp-u)) rgba(0, 0, 0, 0.5);
+}
+.nvp-door-hinges i:nth-child(1) { top: 12%; }
+.nvp-door-hinges i:nth-child(2) { top: 48%; }
+.nvp-door-hinges i:nth-child(3) { top: 82%; }
+.nvp-door--l .nvp-door-hinges i { left: calc(5 * var(--nvp-u)); }
+.nvp-door--r .nvp-door-hinges i { right: calc(5 * var(--nvp-u)); }
+
+/* tall pull bars either side of the medallion */
+.nvp-door-handle {
+  width: calc(11 * var(--nvp-u));
+  height: calc(150 * var(--nvp-u));
+  margin-top: calc(-75 * var(--nvp-u));
+  border-radius: calc(6 * var(--nvp-u));
+  background: linear-gradient(90deg, #8a6420 0%, #f3dc9c 38%, #c9a148 62%, #7a5818 100%);
+  box-shadow:
+    0 calc(6 * var(--nvp-u)) calc(14 * var(--nvp-u)) rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 244, 214, 0.3);
+}
+.nvp-door--l .nvp-door-handle { right: calc(70 * var(--nvp-u)); }
+.nvp-door--r .nvp-door-handle { left: calc(70 * var(--nvp-u)); }
+
+/* the medallion where the two doors meet */
+.nvp-door-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(92 * var(--nvp-u));
+  height: calc(92 * var(--nvp-u));
+  margin: calc(-46 * var(--nvp-u)) 0 0 calc(-46 * var(--nvp-u));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle, #0c1710 0 58%, transparent 60%),
+    radial-gradient(circle at 32% 28%, #fbe9b4 0%, #d9b25a 44%, #8a6420 100%);
+  box-shadow:
+    0 calc(8 * var(--nvp-u)) calc(22 * var(--nvp-u)) rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 244, 214, 0.4);
+  opacity: 1;
+  color: #f0d790;
+  font-size: calc(30 * var(--nvp-u));
+  line-height: 1;
+}
+
+/* the old ring-handle sub-styles no longer apply */
+@media (max-width: 640px) {
+  .nvp-door-word { font-size: calc(50 * var(--nvp-u) * 1.5); }
+  .nvp-door-handle { height: calc(150 * var(--nvp-u) * 1.2); margin-top: calc(-75 * var(--nvp-u) * 1.2); }
+  .nvp-door-emblem { width: calc(92 * var(--nvp-u) * 1.3); height: calc(92 * var(--nvp-u) * 1.3); margin: calc(-46 * var(--nvp-u) * 1.3) 0 0 calc(-46 * var(--nvp-u) * 1.3); }
+}
+
+/* ---------------------------------------------------------------------------
+   Gallery doors: a framed photograph in each lower panel, a caption plaque,
+   and the NavPrana emblem where the doors meet.
+   ------------------------------------------------------------------------- */
+.nvp-door-panel--b::after { display: none; }
+.nvp-door-panel--b::before { display: none; }
+
+.nvp-door-photo {
+  position: absolute;
+  left: calc(74 * var(--nvp-u));
+  right: calc(74 * var(--nvp-u));
+  top: calc(60% + 16 * var(--nvp-u));
+  bottom: calc(64 * var(--nvp-u) + 16 * var(--nvp-u));
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(226, 196, 122, 0.7);
+  box-shadow:
+    0 0 0 calc(5 * var(--nvp-u)) rgba(12, 23, 16, 0.9),
+    0 0 0 calc(6 * var(--nvp-u)) rgba(226, 196, 122, 0.35),
+    inset 0 0 calc(40 * var(--nvp-u)) rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+/* warm grade so the photograph sits in the green and gold of the door */
+.nvp-door-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(12, 23, 16, 0.08) 0%, rgba(12, 23, 16, 0.18) 55%, rgba(8, 15, 11, 0.82) 100%),
+    linear-gradient(90deg, rgba(226, 196, 122, 0.1), transparent 40%);
+  mix-blend-mode: normal;
+}
+.nvp-door-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(14 * var(--nvp-u));
+  text-align: center;
+  font-size: calc(12 * var(--nvp-u));
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: #f0d790;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+.nvp-door-cap::before,
+.nvp-door-cap::after {
+  content: "✦";
+  margin: 0 0.9em;
+  font-size: 0.8em;
+  color: rgba(226, 196, 122, 0.8);
+}
+
+.nvp-door-emblem {
+  padding: calc(5 * var(--nvp-u));
+  background: radial-gradient(circle at 32% 28%, #fbe9b4 0%, #d9b25a 44%, #8a6420 100%);
+}
+.nvp-door-emblem img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  background: #0c1710;
+}
+@media (max-width: 640px) {
+  .nvp-door-cap { font-size: calc(12 * var(--nvp-u) * 1.4); letter-spacing: 0.2em; }
+  .nvp-door-photo { left: calc(50 * var(--nvp-u) * 1.4); right: calc(50 * var(--nvp-u) * 1.4); }
+}
+
+/* light spilling from between the doors */
+.nvp-door-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 46%;
+  transform: translateX(-50%) scaleX(0.25);
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 50% 50%, rgba(255, 236, 190, 0.8), rgba(240, 200, 120, 0.4) 40%, rgba(240, 200, 120, 0) 72%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}

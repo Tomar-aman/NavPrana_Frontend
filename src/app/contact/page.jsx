@@ -9,8 +9,6 @@ import { useDispatch } from "react-redux";
 import { showLoader, hideLoader } from "@/redux/features/uiSlice";
 import { toast } from "sonner";
 import { trackContact, trackLead } from "@/lib/meta-pixel";
-import contactUsImage from "@/assets/contact_us.png";
-import Image from "next/image";
 import PageHero from "../../../components/premium/PageHero";
 
 const Page = () => {
@@ -198,7 +196,7 @@ const Page = () => {
             </div>
 
             {/* Form */}
-            <div className="lg:col-span-7 lg:row-span-2 np-card p-6 sm:p-8 md:p-10">
+            <div className="lg:col-span-7 np-card p-6 sm:p-8 md:p-10">
               <div className="np-eyebrow np-eyebrow--left">Write to us</div>
               <h3 className="np-display text-2xl md:text-3xl mb-2">
                 Send us a <em>Message</em>
@@ -294,20 +292,6 @@ const Page = () => {
                   {loading ? "Sending..." : "Send Message"}
                 </button>
               </form>
-            </div>
-
-            {/* Image */}
-            <div className="lg:col-span-5 np-frame rounded-[2rem] mr-3 mb-3 md:mr-4 md:mb-4">
-              <div className="relative rounded-[2rem] overflow-hidden bg-[#fbfaf6] ring-1 ring-[#b8913a]/20 shadow-[0_40px_80px_-40px_rgba(60,45,20,0.6)] flex justify-center">
-                <Image
-                  src={contactUsImage}
-                  alt="Contact Us Illustration"
-                  width={380}
-                  height={400}
-                  className="w-full h-auto max-w-full object-contain"
-                  priority
-                />
-              </div>
             </div>
           </div>
         </section>

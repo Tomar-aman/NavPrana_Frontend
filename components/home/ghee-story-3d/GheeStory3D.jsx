@@ -83,10 +83,6 @@ const STEPS = [
   },
 ];
 
-const VARIANTS = [
-  ["cow", "A2 Cow"],
-  ["buffalo", "A2 Buffalo"],
-];
 
 export default function GheeStory3D() {
   const sectionRef = useRef(null);
@@ -99,7 +95,6 @@ export default function GheeStory3D() {
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [variant, setVariant] = useState("cow");
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -201,18 +196,9 @@ export default function GheeStory3D() {
         preIO.disconnect();
         (async () => {
           try {
-            const font = getComputedStyle(section).getPropertyValue("--font-inter").trim();
-            try {
-              await document.fonts.load(`600 40px ${font || "Inter"}`);
-            } catch {
-              /* label falls back to the system font */
-            }
             const { createGheeScene } = await import("./scene");
             if (disposed) return;
-            const s = await createGheeScene(canvas, {
-              reduced,
-              fontFamily: `${font || '"Inter"'}, system-ui, sans-serif`,
-            });
+            const s = await createGheeScene(canvas, { reduced });
             if (disposed) {
               s.dispose();
               return;
@@ -245,10 +231,6 @@ export default function GheeStory3D() {
     };
   }, []);
 
-  const chooseVariant = (v) => {
-    setVariant(v);
-    sceneRef.current?.setVariant(v, () => clockRef.current);
-  };
 
   const goTo = (i) => {
     const s = sectionRef.current;
@@ -303,7 +285,7 @@ export default function GheeStory3D() {
 
             <div
               role="img"
-              aria-label={`A NavPrana A2 ${variant === "cow" ? "desi cow" : "buffalo"} ghee jar, turning as you scroll`}
+              aria-label="A NavPrana A2 bilona cow ghee jar, turning as you scroll"
               className="absolute inset-0"
             >
               <canvas
@@ -331,30 +313,6 @@ export default function GheeStory3D() {
               </div>
             )}
 
-            {/* cow / buffalo switch */}
-            {ready && (
-              <div
-                role="group"
-                aria-label="Show cow or buffalo ghee"
-                className="absolute -bottom-1 lg:bottom-6 left-1/2 -translate-x-1/2 z-10 flex p-1 rounded-full ring-1 ring-[#e2c47a]/25 bg-[#12201a]/60 backdrop-blur-md"
-              >
-                {VARIANTS.map(([v, label]) => (
-                  <button
-                    key={v}
-                    type="button"
-                    aria-pressed={variant === v}
-                    onClick={() => chooseVariant(v)}
-                    className={`whitespace-nowrap px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] transition-all duration-300 cursor-pointer ${
-                      variant === v
-                        ? "bg-gradient-to-br from-[#f0d790] via-[#c9a148] to-[#a7822f] text-[#12201a] shadow-[0_8px_20px_-10px_rgba(226,196,122,0.8)]"
-                        : "text-[#e9e1cc]/70 hover:text-[#f0d790]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
           {/* ---------- story text ---------- */}
